@@ -133,23 +133,15 @@ export default function Navbar() {
         id="main-navbar"
       >
         {/* Main Header Row */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-4">
 
-          {/* Minimalist Bold Logo */}
-          <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0" id="logo-link">
+          {/* Brand Logo */}
+          <Link to="/" className="flex items-center group flex-shrink-0" id="logo-link" aria-label="Vision Eye Care Home">
             <img
-              src="/logo.svg"
+              src="/logo-full.png"
               alt="Vision Eye Care"
-              className="h-7 sm:h-8 w-auto"
+              className="h-10 sm:h-12 w-auto object-contain transition-opacity group-hover:opacity-80"
             />
-            <div className="flex flex-col leading-none font-logo">
-              <span className="font-extrabold text-sm sm:text-base text-black tracking-tight uppercase">
-                VISION EYE CARE
-              </span>
-              <span className="text-[9px] text-neutral-400 font-bold tracking-widest uppercase">
-                Bangladesh
-              </span>
-            </div>
           </Link>
 
           {/* Desktop Category Navigation Links (Single Row Center) */}

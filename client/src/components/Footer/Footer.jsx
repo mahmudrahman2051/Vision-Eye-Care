@@ -57,9 +57,13 @@ export default function Footer() {
         <div className="pb-12 mb-12 border-b border-neutral-200">
           <div className="flex flex-col md:flex-row items-start justify-between gap-8 mb-8">
             <div>
-              <h3 className="font-extrabold text-lg sm:text-2xl text-black tracking-tighter uppercase font-logo">
-                VISION EYE CARE
-              </h3>
+              <Link to="/" className="inline-block mb-2" aria-label="Vision Eye Care Home">
+                <img
+                  src="/logo-full.png"
+                  alt="Vision Eye Care"
+                  className="h-12 sm:h-14 w-auto object-contain"
+                />
+              </Link>
               <p className="text-[11px] text-neutral-500 uppercase tracking-widest mt-1">
                 BEYOND THE FRAME • BANGLADESH
               </p>

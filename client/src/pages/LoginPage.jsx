@@ -58,6 +58,11 @@ const LoginPage = () => {
         <div className="absolute top-0 left-0 right-0 h-1 bg-[#8B7355]"></div>
 
         <div className="text-center">
+          <img
+            src="/logo-full.png"
+            alt="Vision Eye Care"
+            className="h-12 w-auto mx-auto mb-4 object-contain"
+          />
           <h2 className="text-2xl sm:text-3xl font-bold text-[#1A1A1A] tracking-tight">
             Welcome Back
           </h2>

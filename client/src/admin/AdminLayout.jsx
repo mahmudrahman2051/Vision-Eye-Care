@@ -56,8 +56,13 @@ export default function AdminLayout() {
     <div className="min-h-screen bg-[#FAF7F2] font-sans text-[#1A1A1A] flex flex-col md:flex-row">
       {/* Mobile Top Header */}
       <div className="md:hidden bg-[#1A1A1A] text-white p-4 flex items-center justify-between border-b border-[#333]">
-        <div className="flex items-center gap-2">
-          <span className="font-extrabold tracking-wider text-sm">VISION EYE CARE ATELIER</span>
+        <div className="flex items-center gap-2.5">
+          <img
+            src="/vision-mark.svg"
+            alt="Vision Eye Care"
+            className="h-4 w-auto brightness-0 invert flex-shrink-0"
+          />
+          <span className="font-extrabold tracking-wider text-sm">VISION EYE CARE</span>
           <span className="text-[9px] font-bold bg-[#8B7355] px-1.5 py-0.5 rounded uppercase">Admin</span>
         </div>
         <button
@@ -77,11 +82,18 @@ export default function AdminLayout() {
         <div className="space-y-6">
           {/* Brand */}
           <div className="pb-5 border-b border-[#2D2D2D]">
-            <Link to="/admin" className="block">
-              <span className="font-black text-lg tracking-wider text-white">VISION EYE CARE</span>
-              <span className="text-[10px] block font-bold text-[#8B7355] tracking-widest uppercase mt-0.5">
-                Management Console
-              </span>
+            <Link to="/admin" className="flex items-center gap-3">
+              <img
+                src="/vision-mark.svg"
+                alt="Vision Eye Care"
+                className="h-6 w-auto brightness-0 invert flex-shrink-0"
+              />
+              <div>
+                <span className="font-black text-base tracking-wider text-white block leading-tight">VISION EYE CARE</span>
+                <span className="text-[10px] block font-bold text-[#8B7355] tracking-widest uppercase mt-0.5">
+                  Management Console
+                </span>
+              </div>
             </Link>
           </div>
 
