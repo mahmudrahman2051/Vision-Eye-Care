@@ -1,4 +1,4 @@
-// Real product catalog with selling prices from DRISHTI_with_selling_prices.xlsx
+// Real product catalog with selling prices from Vision_with_selling_prices.xlsx
 export const realProducts = [
   {
     "id": 1,
@@ -11,28 +11,64 @@ export const realProducts = [
     "memo_no": "27 no",
     "box": "",
     "size": "54-19-147",
-    "price": 600.0,
+    "price": 600,
     "compare_price": 780,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Metal & Acetate",
+    "frame_shape": "Oval",
+    "frame_color": "Gold & Burgundy",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "NON BRAND A2406 (Size: 54-19-147) - Product Code: MRM-001",
-    "description": "Authentic NON BRAND optical eyewear frame (Model: A2406). Product Code: MRM-001. Specifications - Size: 54-19-147, Stock Memo: 27 no. Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "NON BRAND A2406 (Gold & Burgundy, Size: 54-19-147) - Code: MRM-001",
+    "description": "Authentic NON BRAND eyewear frame (Model: A2406). Product Code: MRM-001. Specifications — Category: Sunglasses, Size: 54-19-147, Frame Shape: Oval, Material: Metal & Acetate, Color: Gold & Burgundy. Stock Reference: 27 no. Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-001/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-001/01.webp",
+    "images": [
+      {
+        "id": "mrm-001-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-001/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-001/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-001-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-001/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-001/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-001-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-001/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-001/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-001-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-001/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-001/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-001-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-001/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-001/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 18,
-    "wholesale_price": 300.0
+    "review_count": 18
   },
   {
     "id": 2,
@@ -45,28 +81,64 @@ export const realProducts = [
     "memo_no": "25 no",
     "box": "",
     "size": "51-19-148",
-    "price": 800.0,
+    "price": 800,
     "compare_price": 1040,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
-    "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
+    "gender": "women",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Translucent Purple",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "NON BRAND P322 (Size: 51-19-148) - Product Code: MRM-002",
-    "description": "Authentic NON BRAND optical eyewear frame (Model: P322). Product Code: MRM-002. Specifications - Size: 51-19-148, Stock Memo: 25 no. Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "NON BRAND P322 (Translucent Purple, Size: 51-19-148) - Code: MRM-002",
+    "description": "Authentic NON BRAND eyewear frame (Model: P322). Product Code: MRM-002. Specifications — Category: Sunglasses, Size: 51-19-148, Frame Shape: Square, Material: Handcrafted Acetate, Color: Translucent Purple. Stock Reference: 25 no. Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-002/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-002/01.webp",
+    "images": [
+      {
+        "id": "mrm-002-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-002/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-002/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-002-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-002/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-002/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-002-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-002/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-002/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-002-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-002/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-002/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-002-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-002/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-002/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 31,
-    "wholesale_price": 400.0
+    "review_count": 31
   },
   {
     "id": 3,
@@ -79,28 +151,78 @@ export const realProducts = [
     "memo_no": "26NO",
     "box": "",
     "size": "Standard",
-    "price": 340.0,
+    "price": 340,
     "compare_price": 442,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "women",
-    "frame_material": "Acetate",
-    "frame_shape": "Cat Eye",
-    "frame_color": "Classic Black",
+    "frame_material": "Acetate & Metal",
+    "frame_shape": "Square",
+    "frame_color": "Brown Amber & Gold",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "NON BRAND AMTHH70208 (Size: Standard) - Product Code: MRM-003",
-    "description": "Authentic NON BRAND optical eyewear frame (Model: AMTHH70208). Product Code: MRM-003. Specifications - Size: Standard, Stock Memo: 26NO. Frame Material: Acetate, Shape: Cat Eye, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "NON BRAND AMTHH70208 (Brown Amber & Gold, Size: Standard) - Code: MRM-003",
+    "description": "Authentic NON BRAND eyewear frame (Model: AMTHH70208). Product Code: MRM-003. Specifications — Category: Sunglasses, Size: Standard, Frame Shape: Square, Material: Acetate & Metal, Color: Brown Amber & Gold. Stock Reference: 26NO. Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/01.webp",
+    "images": [
+      {
+        "id": "mrm-003-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-003-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-003-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-003-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-003-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-003-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      },
+      {
+        "id": "mrm-003-7",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/07.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-003/07.webp",
+        "is_primary": false,
+        "sort_order": 6
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 44,
-    "wholesale_price": 170.0
+    "review_count": 44
   },
   {
     "id": 4,
@@ -113,28 +235,57 @@ export const realProducts = [
     "memo_no": "23 no",
     "box": "",
     "size": "62-14-140",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Rimless Metal & Acetate",
+    "frame_shape": "Geometric",
+    "frame_color": "Brown & Gold",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "HERMES 58149 C3 (Size: 62-14-140) - Product Code: MRM-004",
-    "description": "Authentic HERMES optical eyewear frame (Model: 58149 C3). Product Code: MRM-004. Specifications - Size: 62-14-140, Stock Memo: 23 no. Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "HERMES 58149 C3 (Brown & Gold, Size: 62-14-140) - Code: MRM-004",
+    "description": "Authentic HERMES eyewear frame (Model: 58149 C3). Product Code: MRM-004. Specifications — Category: Sunglasses, Size: 62-14-140, Frame Shape: Geometric, Material: Rimless Metal & Acetate, Color: Brown & Gold. Stock Reference: 23 no. Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-004/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-004/01.webp",
+    "images": [
+      {
+        "id": "mrm-004-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-004/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-004/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-004-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-004/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-004/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-004-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-004/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-004/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-004-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-004/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-004/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 12,
-    "wholesale_price": 420.0
+    "review_count": 12
   },
   {
     "id": 5,
@@ -147,28 +298,57 @@ export const realProducts = [
     "memo_no": "24 no(2)",
     "box": "samebox 2-12",
     "size": "52-18-145",
-    "price": 540.0,
+    "price": 540,
     "compare_price": 702,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
-    "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
+    "gender": "women",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Cat Eye",
+    "frame_color": "Champagne Peach",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "NON BRAND W90139 (Size: 52-18-145) - Product Code: MRM-005",
-    "description": "Authentic NON BRAND optical eyewear frame (Model: W90139). Product Code: MRM-005. Specifications - Size: 52-18-145, Stock Memo: 24 no(2), Box Ref: samebox 2-12. Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "NON BRAND W90139 (Champagne Peach, Size: 52-18-145) - Code: MRM-005",
+    "description": "Authentic NON BRAND eyewear frame (Model: W90139). Product Code: MRM-005. Specifications — Category: Sunglasses, Size: 52-18-145, Frame Shape: Cat Eye, Material: Handcrafted Acetate, Color: Champagne Peach. Stock Reference: 24 no(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-005/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-005/01.webp",
+    "images": [
+      {
+        "id": "mrm-005-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-005/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-005/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-005-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-005/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-005/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-005-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-005/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-005/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-005-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-005/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-005/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 25,
-    "wholesale_price": 270.0
+    "review_count": 25
   },
   {
     "id": 6,
@@ -181,28 +361,50 @@ export const realProducts = [
     "memo_no": "Sports(21)",
     "box": "A",
     "size": "60-18-130",
-    "price": 1100.0,
+    "price": 1100,
     "compare_price": 1430,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 1,
-    "category_name": "Sunglasses",
-    "category_slug": "sunglasses",
+    "category_id": 10,
+    "category_name": "Sports Eyewear",
+    "category_slug": "sports",
     "gender": "unisex",
-    "frame_material": "TR90 Nylon",
-    "frame_shape": "Sport",
-    "frame_color": "Classic Black",
+    "frame_material": "TR90 Ultra-Flex Nylon",
+    "frame_shape": "Wrap Sport",
+    "frame_color": "Crystal Clear & Fire Orange",
     "status": "active",
     "featured": true,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Oakley (USA) OO9528 3N (Size: 60-18-130) - Product Code: MRM-006",
-    "description": "Authentic Oakley (USA) optical eyewear frame (Model: OO9528 3N). Product Code: MRM-006. Specifications - Size: 60-18-130, Stock Memo: Sports(21), Box Ref: A. Frame Material: TR90 Nylon, Shape: Sport, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Oakley (USA) OO9528 3N (Crystal Clear & Fire Orange, Size: 60-18-130) - Code: MRM-006",
+    "description": "Authentic Oakley (USA) eyewear frame (Model: OO9528 3N). Product Code: MRM-006. Specifications — Category: Sports Eyewear, Size: 60-18-130, Frame Shape: Wrap Sport, Material: TR90 Ultra-Flex Nylon, Color: Crystal Clear & Fire Orange. Stock Reference: Sports(21). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-006/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-006/01.webp",
+    "images": [
+      {
+        "id": "mrm-006-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-006/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-006/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-006-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-006/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-006/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-006-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-006/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-006/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 38,
-    "wholesale_price": 550.0
+    "review_count": 38
   },
   {
     "id": 7,
@@ -215,28 +417,57 @@ export const realProducts = [
     "memo_no": "Sports(21)",
     "box": "",
     "size": "52-16",
-    "price": 1100.0,
+    "price": 1100,
     "compare_price": 1430,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 1,
-    "category_name": "Sunglasses",
-    "category_slug": "sunglasses",
+    "category_id": 10,
+    "category_name": "Sports Eyewear",
+    "category_slug": "sports",
     "gender": "unisex",
-    "frame_material": "TR90 Nylon",
-    "frame_shape": "Sport",
-    "frame_color": "Classic Black",
+    "frame_material": "TR90 Ultra-Flex Nylon",
+    "frame_shape": "Square",
+    "frame_color": "Matte Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Oakley (USA) OO9135-02 (Size: 52-16) - Product Code: MRM-007",
-    "description": "Authentic Oakley (USA) optical eyewear frame (Model: OO9135-02). Product Code: MRM-007. Specifications - Size: 52-16, Stock Memo: Sports(21). Frame Material: TR90 Nylon, Shape: Sport, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Oakley (USA) OO9135-02 (Matte Black, Size: 52-16) - Code: MRM-007",
+    "description": "Authentic Oakley (USA) eyewear frame (Model: OO9135-02). Product Code: MRM-007. Specifications — Category: Sports Eyewear, Size: 52-16, Frame Shape: Square, Material: TR90 Ultra-Flex Nylon, Color: Matte Black. Stock Reference: Sports(21). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-007/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-007/01.webp",
+    "images": [
+      {
+        "id": "mrm-007-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-007/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-007/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-007-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-007/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-007/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-007-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-007/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-007/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-007-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-007/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-007/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 6,
-    "wholesale_price": 550.0
+    "review_count": 6
   },
   {
     "id": 8,
@@ -248,29 +479,44 @@ export const realProducts = [
     "model_no": "1181",
     "memo_no": "Sports(21)",
     "box": "",
-    "size": "orange",
-    "price": 1100.0,
+    "size": "Standard Fit",
+    "price": 1100,
     "compare_price": 1430,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 1,
-    "category_name": "Sunglasses",
-    "category_slug": "sunglasses",
+    "category_id": 10,
+    "category_name": "Sports Eyewear",
+    "category_slug": "sports",
     "gender": "unisex",
-    "frame_material": "TR90 Nylon",
-    "frame_shape": "Sport",
-    "frame_color": "Orange",
+    "frame_material": "Impact-Resistant Polycarbonate",
+    "frame_shape": "Shield Sport",
+    "frame_color": "Black & Fire Orange",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Oakley (USA) 1181 (Size: orange) - Product Code: MRM-008",
-    "description": "Authentic Oakley (USA) optical eyewear frame (Model: 1181). Product Code: MRM-008. Specifications - Size: orange, Stock Memo: Sports(21). Frame Material: TR90 Nylon, Shape: Sport, Color Tone: Orange. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Oakley (USA) 1181 (Black & Fire Orange, Size: Standard Fit) - Code: MRM-008",
+    "description": "Authentic Oakley (USA) eyewear frame (Model: 1181). Product Code: MRM-008. Specifications — Category: Sports Eyewear, Size: Standard Fit, Frame Shape: Shield Sport, Material: Impact-Resistant Polycarbonate, Color: Black & Fire Orange. Stock Reference: Sports(21). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-008/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-008/01.webp",
+    "images": [
+      {
+        "id": "mrm-008-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-008/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-008/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-008-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-008/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-008/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 19,
-    "wholesale_price": 550.0
+    "review_count": 19
   },
   {
     "id": 9,
@@ -282,29 +528,44 @@ export const realProducts = [
     "model_no": "1181",
     "memo_no": "Sports(21)",
     "box": "",
-    "size": "blue",
-    "price": 1100.0,
+    "size": "Standard Fit",
+    "price": 1100,
     "compare_price": 1430,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 1,
-    "category_name": "Sunglasses",
-    "category_slug": "sunglasses",
+    "category_id": 10,
+    "category_name": "Sports Eyewear",
+    "category_slug": "sports",
     "gender": "unisex",
-    "frame_material": "TR90 Nylon",
-    "frame_shape": "Sport",
-    "frame_color": "Blue",
+    "frame_material": "Impact-Resistant Polycarbonate",
+    "frame_shape": "Shield Sport",
+    "frame_color": "Black & Ice Blue",
     "status": "active",
     "featured": true,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Oakley (USA) 1181 (Size: blue) - Product Code: MRM-009",
-    "description": "Authentic Oakley (USA) optical eyewear frame (Model: 1181). Product Code: MRM-009. Specifications - Size: blue, Stock Memo: Sports(21). Frame Material: TR90 Nylon, Shape: Sport, Color Tone: Blue. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Oakley (USA) 1181 (Black & Ice Blue, Size: Standard Fit) - Code: MRM-009",
+    "description": "Authentic Oakley (USA) eyewear frame (Model: 1181). Product Code: MRM-009. Specifications — Category: Sports Eyewear, Size: Standard Fit, Frame Shape: Shield Sport, Material: Impact-Resistant Polycarbonate, Color: Black & Ice Blue. Stock Reference: Sports(21). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-009/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-009/01.webp",
+    "images": [
+      {
+        "id": "mrm-009-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-009/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-009/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-009-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-009/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-009/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 32,
-    "wholesale_price": 550.0
+    "review_count": 32
   },
   {
     "id": 10,
@@ -316,29 +577,44 @@ export const realProducts = [
     "model_no": "1181",
     "memo_no": "Sports(21)",
     "box": "",
-    "size": "green",
-    "price": 1100.0,
+    "size": "Standard Fit",
+    "price": 1100,
     "compare_price": 1430,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 1,
-    "category_name": "Sunglasses",
-    "category_slug": "sunglasses",
+    "category_id": 10,
+    "category_name": "Sports Eyewear",
+    "category_slug": "sports",
     "gender": "unisex",
-    "frame_material": "TR90 Nylon",
-    "frame_shape": "Sport",
-    "frame_color": "Green",
+    "frame_material": "Impact-Resistant Polycarbonate",
+    "frame_shape": "Shield Sport",
+    "frame_color": "Black & Volt Green",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Oakley (USA) 1181 (Size: green) - Product Code: MRM-010",
-    "description": "Authentic Oakley (USA) optical eyewear frame (Model: 1181). Product Code: MRM-010. Specifications - Size: green, Stock Memo: Sports(21). Frame Material: TR90 Nylon, Shape: Sport, Color Tone: Green. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Oakley (USA) 1181 (Black & Volt Green, Size: Standard Fit) - Code: MRM-010",
+    "description": "Authentic Oakley (USA) eyewear frame (Model: 1181). Product Code: MRM-010. Specifications — Category: Sports Eyewear, Size: Standard Fit, Frame Shape: Shield Sport, Material: Impact-Resistant Polycarbonate, Color: Black & Volt Green. Stock Reference: Sports(21). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-010/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-010/01.webp",
+    "images": [
+      {
+        "id": "mrm-010-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-010/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-010/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-010-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-010/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-010/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 45,
-    "wholesale_price": 550.0
+    "review_count": 45
   },
   {
     "id": 11,
@@ -350,29 +626,51 @@ export const realProducts = [
     "model_no": "1118",
     "memo_no": "Sports(21)",
     "box": "",
-    "size": "red-black",
-    "price": 1100.0,
+    "size": "Standard Fit",
+    "price": 1100,
     "compare_price": 1430,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 1,
-    "category_name": "Sunglasses",
-    "category_slug": "sunglasses",
+    "category_id": 10,
+    "category_name": "Sports Eyewear",
+    "category_slug": "sports",
     "gender": "unisex",
-    "frame_material": "TR90 Nylon",
-    "frame_shape": "Sport",
-    "frame_color": "Red",
+    "frame_material": "Impact-Resistant Polycarbonate",
+    "frame_shape": "Rimless Shield",
+    "frame_color": "Red-Black & Brown",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "CONPOLSHE 1118 (Size: red-black) - Product Code: MRM-011",
-    "description": "Authentic CONPOLSHE optical eyewear frame (Model: 1118). Product Code: MRM-011. Specifications - Size: red-black, Stock Memo: Sports(21). Frame Material: TR90 Nylon, Shape: Sport, Color Tone: Red. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "CONPOLSHE 1118 (Red-Black & Brown, Size: Standard Fit) - Code: MRM-011",
+    "description": "Authentic CONPOLSHE eyewear frame (Model: 1118). Product Code: MRM-011. Specifications — Category: Sports Eyewear, Size: Standard Fit, Frame Shape: Rimless Shield, Material: Impact-Resistant Polycarbonate, Color: Red-Black & Brown. Stock Reference: Sports(21). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-011/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-011/01.webp",
+    "images": [
+      {
+        "id": "mrm-011-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-011/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-011/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-011-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-011/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-011/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-011-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-011/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-011/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 13,
-    "wholesale_price": 550.0
+    "review_count": 13
   },
   {
     "id": 12,
@@ -385,28 +683,57 @@ export const realProducts = [
     "memo_no": "1no(20 )",
     "box": "",
     "size": "52-17-143",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Rimless Stainless Steel",
+    "frame_shape": "Geometric",
+    "frame_color": "Gold & Brown Gradient",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Versace M013 (Size: 52-17-143) - Product Code: MRM-012",
-    "description": "Authentic Versace optical eyewear frame (Model: M013). Product Code: MRM-012. Specifications - Size: 52-17-143, Stock Memo: 1no(20 ). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Versace M013 (Gold & Brown Gradient, Size: 52-17-143) - Code: MRM-012",
+    "description": "Authentic Versace eyewear frame (Model: M013). Product Code: MRM-012. Specifications — Category: Sunglasses, Size: 52-17-143, Frame Shape: Geometric, Material: Rimless Stainless Steel, Color: Gold & Brown Gradient. Stock Reference: 1no(20 ). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-012/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-012/01.webp",
+    "images": [
+      {
+        "id": "mrm-012-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-012/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-012/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-012-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-012/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-012/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-012-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-012/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-012/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-012-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-012/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-012/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 26,
-    "wholesale_price": 380.0
+    "review_count": 26
   },
   {
     "id": 13,
@@ -418,29 +745,65 @@ export const realProducts = [
     "model_no": "local",
     "memo_no": "1no(20 )",
     "box": "",
-    "size": "(different)",
-    "price": 760.0,
+    "size": "Standard Fit",
+    "price": 760,
     "compare_price": 988,
     "stock": 2,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Titanium / Metal Alloy",
+    "frame_shape": "Geometric",
+    "frame_color": "Champagne Gold & Navy",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Dior local (Size: (different)) - Product Code: MRM-013",
-    "description": "Authentic Dior optical eyewear frame (Model: local). Product Code: MRM-013. Specifications - Size: (different), Stock Memo: 1no(20 ). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Dior local (Champagne Gold & Navy, Size: Standard Fit) - Code: MRM-013",
+    "description": "Authentic Dior eyewear frame (Model: local). Product Code: MRM-013. Specifications — Category: Sunglasses, Size: Standard Fit, Frame Shape: Geometric, Material: Titanium / Metal Alloy, Color: Champagne Gold & Navy. Stock Reference: 1no(20 ). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-013/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-013/01.webp",
+    "images": [
+      {
+        "id": "mrm-013-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-013/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-013/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-013-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-013/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-013/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-013-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-013/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-013/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-013-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-013/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-013/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-013-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-013/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-013/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 39,
-    "wholesale_price": 380.0
+    "review_count": 39
   },
   {
     "id": 14,
@@ -453,28 +816,64 @@ export const realProducts = [
     "memo_no": "1no(20 )",
     "box": "",
     "size": "57-15-145",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Stainless Steel / Alloy",
+    "frame_shape": "Square",
+    "frame_color": "Matte Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Prada CF58463 (Size: 57-15-145) - Product Code: MRM-014",
-    "description": "Authentic Prada optical eyewear frame (Model: CF58463). Product Code: MRM-014. Specifications - Size: 57-15-145, Stock Memo: 1no(20 ). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Prada CF58463 (Matte Black, Size: 57-15-145) - Code: MRM-014",
+    "description": "Authentic Prada eyewear frame (Model: CF58463). Product Code: MRM-014. Specifications — Category: Sunglasses, Size: 57-15-145, Frame Shape: Square, Material: Stainless Steel / Alloy, Color: Matte Black. Stock Reference: 1no(20 ). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-014/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-014/01.webp",
+    "images": [
+      {
+        "id": "mrm-014-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-014/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-014/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-014-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-014/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-014/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-014-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-014/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-014/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-014-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-014/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-014/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-014-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-014/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-014/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 7,
-    "wholesale_price": 380.0
+    "review_count": 7
   },
   {
     "id": 15,
@@ -487,28 +886,57 @@ export const realProducts = [
     "memo_no": "1no(20 )",
     "box": "",
     "size": "55-16-145",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Dark Tortoise Brown",
     "status": "active",
     "featured": true,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Tom Ford 9821 (Size: 55-16-145) - Product Code: MRM-015",
-    "description": "Authentic Tom Ford optical eyewear frame (Model: 9821). Product Code: MRM-015. Specifications - Size: 55-16-145, Stock Memo: 1no(20 ). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Tom Ford 9821 (Dark Tortoise Brown, Size: 55-16-145) - Code: MRM-015",
+    "description": "Authentic Tom Ford eyewear frame (Model: 9821). Product Code: MRM-015. Specifications — Category: Sunglasses, Size: 55-16-145, Frame Shape: Square, Material: Handcrafted Acetate, Color: Dark Tortoise Brown. Stock Reference: 1no(20 ). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-015/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-015/01.webp",
+    "images": [
+      {
+        "id": "mrm-015-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-015/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-015/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-015-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-015/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-015/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-015-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-015/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-015/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-015-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-015/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-015/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 20,
-    "wholesale_price": 380.0
+    "review_count": 20
   },
   {
     "id": 16,
@@ -521,7 +949,7 @@ export const realProducts = [
     "memo_no": "1no(20 )",
     "box": "",
     "size": "18-58-148",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -529,20 +957,42 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Wayfarer",
-    "frame_color": "Classic Black",
+    "frame_material": "Acetate & Metal",
+    "frame_shape": "Aviator",
+    "frame_color": "Smoke Gray & Gunmetal",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Ray-Ban 4# (Size: 18-58-148) - Product Code: MRM-016",
-    "description": "Authentic Ray-Ban optical eyewear frame (Model: 4#). Product Code: MRM-016. Specifications - Size: 18-58-148, Stock Memo: 1no(20 ). Frame Material: Acetate, Shape: Wayfarer, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Ray-Ban 4# (Smoke Gray & Gunmetal, Size: 18-58-148) - Code: MRM-016",
+    "description": "Authentic Ray-Ban eyewear frame (Model: 4#). Product Code: MRM-016. Specifications — Category: Sunglasses, Size: 18-58-148, Frame Shape: Aviator, Material: Acetate & Metal, Color: Smoke Gray & Gunmetal. Stock Reference: 1no(20 ). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-016/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-016/01.webp",
+    "images": [
+      {
+        "id": "mrm-016-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-016/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-016/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-016-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-016/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-016/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-016-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-016/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-016/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 33,
-    "wholesale_price": 380.0
+    "review_count": 33
   },
   {
     "id": 17,
@@ -555,28 +1005,57 @@ export const realProducts = [
     "memo_no": "1no(20 )",
     "box": "Samebox 13-30",
     "size": "55-18-143",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Translucent Slate Gray",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Maybach 3489-1 (Size: 55-18-143) - Product Code: MRM-017",
-    "description": "Authentic Maybach optical eyewear frame (Model: 3489-1). Product Code: MRM-017. Specifications - Size: 55-18-143, Stock Memo: 1no(20 ), Box Ref: Samebox 13-30. Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Maybach 3489-1 (Translucent Slate Gray, Size: 55-18-143) - Code: MRM-017",
+    "description": "Authentic Maybach eyewear frame (Model: 3489-1). Product Code: MRM-017. Specifications — Category: Sunglasses, Size: 55-18-143, Frame Shape: Square, Material: Handcrafted Acetate, Color: Translucent Slate Gray. Stock Reference: 1no(20 ). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-017/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-017/01.webp",
+    "images": [
+      {
+        "id": "mrm-017-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-017/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-017/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-017-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-017/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-017/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-017-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-017/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-017/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-017-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-017/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-017/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 46,
-    "wholesale_price": 380.0
+    "review_count": 46
   },
   {
     "id": 18,
@@ -589,7 +1068,7 @@ export const realProducts = [
     "memo_no": "1no(20 )",
     "box": "B",
     "size": "52-18-142",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -597,20 +1076,56 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Wayfarer",
-    "frame_color": "Classic Black",
+    "frame_color": "Translucent Smoke Gray",
     "status": "active",
     "featured": true,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot M11-44 C6 (Size: 52-18-142) - Product Code: MRM-018",
-    "description": "Authentic Moscot optical eyewear frame (Model: M11-44 C6). Product Code: MRM-018. Specifications - Size: 52-18-142, Stock Memo: 1no(20 ), Box Ref: B. Frame Material: Acetate, Shape: Wayfarer, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot M11-44 C6 (Translucent Smoke Gray, Size: 52-18-142) - Code: MRM-018",
+    "description": "Authentic Moscot eyewear frame (Model: M11-44 C6). Product Code: MRM-018. Specifications — Category: Sunglasses, Size: 52-18-142, Frame Shape: Wayfarer, Material: Handcrafted Acetate, Color: Translucent Smoke Gray. Stock Reference: 1no(20 ). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-018/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-018/01.webp",
+    "images": [
+      {
+        "id": "mrm-018-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-018/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-018/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-018-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-018/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-018/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-018-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-018/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-018/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-018-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-018/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-018/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-018-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-018/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-018/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 14,
-    "wholesale_price": 380.0
+    "review_count": 14
   },
   {
     "id": 19,
@@ -623,28 +1138,71 @@ export const realProducts = [
     "memo_no": "1no(20)",
     "box": "",
     "size": "48-24-142",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Matte Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Marc Jacobs M11-43 (Size: 48-24-142) - Product Code: MRM-019",
-    "description": "Authentic Marc Jacobs optical eyewear frame (Model: M11-43). Product Code: MRM-019. Specifications - Size: 48-24-142, Stock Memo: 1no(20). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Marc Jacobs M11-43 (Matte Black, Size: 48-24-142) - Code: MRM-019",
+    "description": "Authentic Marc Jacobs eyewear frame (Model: M11-43). Product Code: MRM-019. Specifications — Category: Sunglasses, Size: 48-24-142, Frame Shape: Square, Material: Handcrafted Acetate, Color: Matte Black. Stock Reference: 1no(20). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/01.webp",
+    "images": [
+      {
+        "id": "mrm-019-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-019-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-019-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-019-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-019-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-019-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-019/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 27,
-    "wholesale_price": 380.0
+    "review_count": 27
   },
   {
     "id": 20,
@@ -657,28 +1215,50 @@ export const realProducts = [
     "memo_no": "1no(20)",
     "box": "",
     "size": "57-18-143",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Acetate & Metal",
     "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_color": "Crystal Clear & Gold",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot 34113 (Size: 57-18-143) - Product Code: MRM-020",
-    "description": "Authentic Moscot optical eyewear frame (Model: 34113). Product Code: MRM-020. Specifications - Size: 57-18-143, Stock Memo: 1no(20). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot 34113 (Crystal Clear & Gold, Size: 57-18-143) - Code: MRM-020",
+    "description": "Authentic Moscot eyewear frame (Model: 34113). Product Code: MRM-020. Specifications — Category: Sunglasses, Size: 57-18-143, Frame Shape: Rectangle, Material: Acetate & Metal, Color: Crystal Clear & Gold. Stock Reference: 1no(20). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-020/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-020/01.webp",
+    "images": [
+      {
+        "id": "mrm-020-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-020/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-020/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-020-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-020/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-020/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-020-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-020/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-020/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 40,
-    "wholesale_price": 380.0
+    "review_count": 40
   },
   {
     "id": 21,
@@ -691,28 +1271,64 @@ export const realProducts = [
     "memo_no": "1no(20)",
     "box": "",
     "size": "52-19-145",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Wayfarer",
+    "frame_color": "Matte Black & Clear",
     "status": "active",
     "featured": true,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot 60001 C2 (Size: 52-19-145) - Product Code: MRM-021",
-    "description": "Authentic Moscot optical eyewear frame (Model: 60001 C2). Product Code: MRM-021. Specifications - Size: 52-19-145, Stock Memo: 1no(20). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot 60001 C2 (Matte Black & Clear, Size: 52-19-145) - Code: MRM-021",
+    "description": "Authentic Moscot eyewear frame (Model: 60001 C2). Product Code: MRM-021. Specifications — Category: Sunglasses, Size: 52-19-145, Frame Shape: Wayfarer, Material: Handcrafted Acetate, Color: Matte Black & Clear. Stock Reference: 1no(20). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-021/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-021/01.webp",
+    "images": [
+      {
+        "id": "mrm-021-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-021/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-021/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-021-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-021/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-021/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-021-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-021/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-021/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-021-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-021/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-021/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-021-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-021/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-021/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 8,
-    "wholesale_price": 380.0
+    "review_count": 8
   },
   {
     "id": 22,
@@ -725,28 +1341,57 @@ export const realProducts = [
     "memo_no": "1no(20)",
     "box": "",
     "size": "50-18-142",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Acetate & Metal",
+    "frame_shape": "Square",
+    "frame_color": "Tortoise & Gold",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Balmain ZS98086 (Size: 50-18-142) - Product Code: MRM-022",
-    "description": "Authentic Balmain optical eyewear frame (Model: ZS98086). Product Code: MRM-022. Specifications - Size: 50-18-142, Stock Memo: 1no(20). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Balmain ZS98086 (Tortoise & Gold, Size: 50-18-142) - Code: MRM-022",
+    "description": "Authentic Balmain eyewear frame (Model: ZS98086). Product Code: MRM-022. Specifications — Category: Sunglasses, Size: 50-18-142, Frame Shape: Square, Material: Acetate & Metal, Color: Tortoise & Gold. Stock Reference: 1no(20). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-022/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-022/01.webp",
+    "images": [
+      {
+        "id": "mrm-022-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-022/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-022/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-022-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-022/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-022/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-022-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-022/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-022/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-022-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-022/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-022/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 21,
-    "wholesale_price": 380.0
+    "review_count": 21
   },
   {
     "id": 23,
@@ -759,28 +1404,71 @@ export const realProducts = [
     "memo_no": "1no(20)",
     "box": "",
     "size": "52-22-143",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
+    "frame_material": "Acetate & Metal",
+    "frame_shape": "Square",
     "frame_color": "Classic Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Dior MJ-514 C1 (Size: 52-22-143) - Product Code: MRM-023",
-    "description": "Authentic Dior optical eyewear frame (Model: MJ-514 C1). Product Code: MRM-023. Specifications - Size: 52-22-143, Stock Memo: 1no(20). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Dior MJ-514 C1 (Classic Black, Size: 52-22-143) - Code: MRM-023",
+    "description": "Authentic Dior eyewear frame (Model: MJ-514 C1). Product Code: MRM-023. Specifications — Category: Sunglasses, Size: 52-22-143, Frame Shape: Square, Material: Acetate & Metal, Color: Classic Black. Stock Reference: 1no(20). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/01.webp",
+    "images": [
+      {
+        "id": "mrm-023-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-023-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-023-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-023-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-023-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-023-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-023/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 34,
-    "wholesale_price": 380.0
+    "review_count": 34
   },
   {
     "id": 24,
@@ -793,28 +1481,57 @@ export const realProducts = [
     "memo_no": "1no(20)",
     "box": "",
     "size": "54-21-142",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Crystal Clear",
     "status": "active",
     "featured": true,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot 3492 (Size: 54-21-142) - Product Code: MRM-024",
-    "description": "Authentic Moscot optical eyewear frame (Model: 3492). Product Code: MRM-024. Specifications - Size: 54-21-142, Stock Memo: 1no(20). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot 3492 (Crystal Clear, Size: 54-21-142) - Code: MRM-024",
+    "description": "Authentic Moscot eyewear frame (Model: 3492). Product Code: MRM-024. Specifications — Category: Sunglasses, Size: 54-21-142, Frame Shape: Square, Material: Handcrafted Acetate, Color: Crystal Clear. Stock Reference: 1no(20). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-024/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-024/01.webp",
+    "images": [
+      {
+        "id": "mrm-024-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-024/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-024/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-024-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-024/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-024/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-024-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-024/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-024/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-024-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-024/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-024/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 47,
-    "wholesale_price": 380.0
+    "review_count": 47
   },
   {
     "id": 25,
@@ -827,28 +1544,71 @@ export const realProducts = [
     "memo_no": "1no(20)",
     "box": "",
     "size": "52-18-144",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Metal & Acetate",
+    "frame_shape": "Aviator",
+    "frame_color": "Matte Black",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Dior MJ544 C1 (Size: 52-18-144) - Product Code: MRM-025",
-    "description": "Authentic Dior optical eyewear frame (Model: MJ544 C1). Product Code: MRM-025. Specifications - Size: 52-18-144, Stock Memo: 1no(20). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Dior MJ544 C1 (Matte Black, Size: 52-18-144) - Code: MRM-025",
+    "description": "Authentic Dior eyewear frame (Model: MJ544 C1). Product Code: MRM-025. Specifications — Category: Sunglasses, Size: 52-18-144, Frame Shape: Aviator, Material: Metal & Acetate, Color: Matte Black. Stock Reference: 1no(20). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/01.webp",
+    "images": [
+      {
+        "id": "mrm-025-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-025-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-025-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-025-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-025-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-025-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-025/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 15,
-    "wholesale_price": 380.0
+    "review_count": 15
   },
   {
     "id": 26,
@@ -861,28 +1621,50 @@ export const realProducts = [
     "memo_no": "1no(20)",
     "box": "",
     "size": "54-15-143",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Acetate & Metal",
+    "frame_shape": "Geometric",
+    "frame_color": "Black & Gold",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Tom Ford 9813 (Size: 54-15-143) - Product Code: MRM-026",
-    "description": "Authentic Tom Ford optical eyewear frame (Model: 9813). Product Code: MRM-026. Specifications - Size: 54-15-143, Stock Memo: 1no(20). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Tom Ford 9813 (Black & Gold, Size: 54-15-143) - Code: MRM-026",
+    "description": "Authentic Tom Ford eyewear frame (Model: 9813). Product Code: MRM-026. Specifications — Category: Sunglasses, Size: 54-15-143, Frame Shape: Geometric, Material: Acetate & Metal, Color: Black & Gold. Stock Reference: 1no(20). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-026/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-026/01.webp",
+    "images": [
+      {
+        "id": "mrm-026-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-026/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-026/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-026-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-026/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-026/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-026-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-026/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-026/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 28,
-    "wholesale_price": 380.0
+    "review_count": 28
   },
   {
     "id": 27,
@@ -895,28 +1677,64 @@ export const realProducts = [
     "memo_no": "1no(20)",
     "box": "",
     "size": "50-21-144",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Titanium / Metal Alloy",
+    "frame_shape": "Browline",
+    "frame_color": "Champagne Gold & Navy",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Dita KSL98295 C6 (Size: 50-21-144) - Product Code: MRM-027",
-    "description": "Authentic Dita optical eyewear frame (Model: KSL98295 C6). Product Code: MRM-027. Specifications - Size: 50-21-144, Stock Memo: 1no(20). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Dita KSL98295 C6 (Champagne Gold & Navy, Size: 50-21-144) - Code: MRM-027",
+    "description": "Authentic Dita eyewear frame (Model: KSL98295 C6). Product Code: MRM-027. Specifications — Category: Sunglasses, Size: 50-21-144, Frame Shape: Browline, Material: Titanium / Metal Alloy, Color: Champagne Gold & Navy. Stock Reference: 1no(20). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-027/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-027/01.webp",
+    "images": [
+      {
+        "id": "mrm-027-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-027/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-027/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-027-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-027/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-027/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-027-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-027/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-027/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-027-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-027/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-027/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-027-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-027/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-027/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 41,
-    "wholesale_price": 380.0
+    "review_count": 41
   },
   {
     "id": 28,
@@ -929,28 +1747,57 @@ export const realProducts = [
     "memo_no": "1no(20)",
     "box": "",
     "size": "54-21-142",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Matte Black",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot 3492 (Size: 54-21-142) - Product Code: MRM-028",
-    "description": "Authentic Moscot optical eyewear frame (Model: 3492). Product Code: MRM-028. Specifications - Size: 54-21-142, Stock Memo: 1no(20). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot 3492 (Matte Black, Size: 54-21-142) - Code: MRM-028",
+    "description": "Authentic Moscot eyewear frame (Model: 3492). Product Code: MRM-028. Specifications — Category: Sunglasses, Size: 54-21-142, Frame Shape: Square, Material: Handcrafted Acetate, Color: Matte Black. Stock Reference: 1no(20). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-028/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-028/01.webp",
+    "images": [
+      {
+        "id": "mrm-028-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-028/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-028/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-028-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-028/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-028/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-028-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-028/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-028/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-028-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-028/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-028/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 9,
-    "wholesale_price": 380.0
+    "review_count": 9
   },
   {
     "id": 29,
@@ -963,28 +1810,57 @@ export const realProducts = [
     "memo_no": "1no(20)",
     "box": "",
     "size": "N/A",
-    "price": 760.0,
+    "price": 760,
     "compare_price": 988,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 2,
-    "category_name": "Prescription Glasses",
-    "category_slug": "prescription-glasses",
+    "category_id": 1,
+    "category_name": "Sunglasses",
+    "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Glossy Black & Gold",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Louis Vuitton N/A (Size: N/A) - Product Code: MRM-029",
-    "description": "Authentic Louis Vuitton optical eyewear frame (Model: N/A). Product Code: MRM-029. Specifications - Size: N/A, Stock Memo: 1no(20). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Louis Vuitton Classic Optical Frame (Glossy Black & Gold, Size: N/A) - Code: MRM-029",
+    "description": "Authentic Louis Vuitton eyewear frame (Model: N/A). Product Code: MRM-029. Specifications — Category: Sunglasses, Size: N/A, Frame Shape: Square, Material: Handcrafted Acetate, Color: Glossy Black & Gold. Stock Reference: 1no(20). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-029/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-029/01.webp",
+    "images": [
+      {
+        "id": "mrm-029-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-029/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-029/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-029-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-029/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-029/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-029-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-029/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-029/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-029-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-029/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-029/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 22,
-    "wholesale_price": 380.0
+    "review_count": 22
   },
   {
     "id": 30,
@@ -997,7 +1873,7 @@ export const realProducts = [
     "memo_no": "15no(5)",
     "box": "",
     "size": "50-17-146",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1005,20 +1881,56 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "thin",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Round",
+    "frame_color": "Translucent Gray & Amber",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Danmac P8169 (thin)Brown (Size: 50-17-146) - Product Code: MRM-030",
-    "description": "Authentic Danmac optical eyewear frame (Model: P8169 (thin)Brown). Product Code: MRM-030. Specifications - Size: 50-17-146, Stock Memo: 15no(5). Frame Material: Acetate, Shape: Rectangle, Color Tone: thin. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Danmac P8169 (thin)Brown (Translucent Gray & Amber, Size: 50-17-146) - Code: MRM-030",
+    "description": "Authentic Danmac eyewear frame (Model: P8169 (thin)Brown). Product Code: MRM-030. Specifications — Category: Prescription Glasses, Size: 50-17-146, Frame Shape: Round, Material: Handcrafted Acetate, Color: Translucent Gray & Amber. Stock Reference: 15no(5). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/01.webp",
+    "images": [
+      {
+        "id": "mrm-030-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-030-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-030-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-030-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-030-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 35,
-    "wholesale_price": 260.0
+    "review_count": 35
   },
   {
     "id": 31,
@@ -1031,28 +1943,64 @@ export const realProducts = [
     "memo_no": "15no(5)",
     "box": "",
     "size": "50-18-142",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
     "category_id": 2,
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
-    "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "fat",
+    "gender": "women",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Cat Eye",
+    "frame_color": "Maroon Red",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Danmac P8005 (fat)Red (Size: 50-18-142) - Product Code: MRM-031",
-    "description": "Authentic Danmac optical eyewear frame (Model: P8005 (fat)Red). Product Code: MRM-031. Specifications - Size: 50-18-142, Stock Memo: 15no(5). Frame Material: Acetate, Shape: Rectangle, Color Tone: fat. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Danmac P8005 (fat)Red (Maroon Red, Size: 50-18-142) - Code: MRM-031",
+    "description": "Authentic Danmac eyewear frame (Model: P8005 (fat)Red). Product Code: MRM-031. Specifications — Category: Prescription Glasses, Size: 50-18-142, Frame Shape: Cat Eye, Material: Handcrafted Acetate, Color: Maroon Red. Stock Reference: 15no(5). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-031/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-031/01.webp",
+    "images": [
+      {
+        "id": "mrm-031-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-031/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-031/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-031-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-031/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-031/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-031-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-031/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-031/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-031-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-031/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-031/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-031-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-031/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-031/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 48,
-    "wholesale_price": 260.0
+    "review_count": 48
   },
   {
     "id": 32,
@@ -1065,28 +2013,64 @@ export const realProducts = [
     "memo_no": "15no(5)",
     "box": "",
     "size": "50-20-145",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Acetate",
-    "frame_shape": "Cat Eye",
-    "frame_color": "thine",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Round",
+    "frame_color": "Deep Burgundy Red",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Danmac 5802(thine)Red (Size: 50-20-145) - Product Code: MRM-032",
-    "description": "Authentic Danmac optical eyewear frame (Model: 5802(thine)Red). Product Code: MRM-032. Specifications - Size: 50-20-145, Stock Memo: 15no(5). Frame Material: Acetate, Shape: Cat Eye, Color Tone: thine. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Danmac 5802(thine)Red (Deep Burgundy Red, Size: 50-20-145) - Code: MRM-032",
+    "description": "Authentic Danmac eyewear frame (Model: 5802(thine)Red). Product Code: MRM-032. Specifications — Category: Prescription Glasses, Size: 50-20-145, Frame Shape: Round, Material: Handcrafted Acetate, Color: Deep Burgundy Red. Stock Reference: 15no(5). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-032/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-032/01.webp",
+    "images": [
+      {
+        "id": "mrm-032-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-032/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-032/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-032-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-032/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-032/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-032-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-032/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-032/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-032-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-032/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-032/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-032-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-032/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-032/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 16,
-    "wholesale_price": 260.0
+    "review_count": 16
   },
   {
     "id": 33,
@@ -1099,7 +2083,7 @@ export const realProducts = [
     "memo_no": "15no(5)",
     "box": "Samebox 31-48",
     "size": "50-18-142",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1107,20 +2091,56 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "fat",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Cat Eye",
+    "frame_color": "Classic Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Danmac P8005 (fat)black (Size: 50-18-142) - Product Code: MRM-033",
-    "description": "Authentic Danmac optical eyewear frame (Model: P8005 (fat)black). Product Code: MRM-033. Specifications - Size: 50-18-142, Stock Memo: 15no(5), Box Ref: Samebox 31-48. Frame Material: Acetate, Shape: Rectangle, Color Tone: fat. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Danmac P8005 (fat)black (Classic Black, Size: 50-18-142) - Code: MRM-033",
+    "description": "Authentic Danmac eyewear frame (Model: P8005 (fat)black). Product Code: MRM-033. Specifications — Category: Prescription Glasses, Size: 50-18-142, Frame Shape: Cat Eye, Material: Handcrafted Acetate, Color: Classic Black. Stock Reference: 15no(5). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-033/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-033/01.webp",
+    "images": [
+      {
+        "id": "mrm-033-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-033/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-033/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-033-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-033/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-033/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-033-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-033/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-033/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-033-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-033/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-033/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-033-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-033/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-033/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 29,
-    "wholesale_price": 260.0
+    "review_count": 29
   },
   {
     "id": 34,
@@ -1133,28 +2153,71 @@ export const realProducts = [
     "memo_no": "15no(5)",
     "box": "C",
     "size": "50-20-145",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
     "category_id": 2,
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
-    "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "thine",
+    "gender": "women",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Round",
+    "frame_color": "Translucent Pink",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Danmac 5802(thine)Pink (Size: 50-20-145) - Product Code: MRM-034",
-    "description": "Authentic Danmac optical eyewear frame (Model: 5802(thine)Pink). Product Code: MRM-034. Specifications - Size: 50-20-145, Stock Memo: 15no(5), Box Ref: C. Frame Material: Acetate, Shape: Rectangle, Color Tone: thine. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Danmac 5802(thine)Pink (Translucent Pink, Size: 50-20-145) - Code: MRM-034",
+    "description": "Authentic Danmac eyewear frame (Model: 5802(thine)Pink). Product Code: MRM-034. Specifications — Category: Prescription Glasses, Size: 50-20-145, Frame Shape: Round, Material: Handcrafted Acetate, Color: Translucent Pink. Stock Reference: 15no(5). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/01.webp",
+    "images": [
+      {
+        "id": "mrm-034-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-034-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-034-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-034-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-034-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-034-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-034/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 42,
-    "wholesale_price": 260.0
+    "review_count": 42
   },
   {
     "id": 35,
@@ -1167,28 +2230,57 @@ export const realProducts = [
     "memo_no": "16no(2)",
     "box": "",
     "size": "54-16-145",
-    "price": 640.0,
+    "price": 640,
     "compare_price": 832,
     "stock": 1,
     "low_stock_threshold": 1,
     "category_id": 2,
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
-    "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "gender": "women",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Cat Eye",
+    "frame_color": "Translucent Champagne",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Dior 8489 C4 (Size: 54-16-145) - Product Code: MRM-035",
-    "description": "Authentic Dior optical eyewear frame (Model: 8489 C4). Product Code: MRM-035. Specifications - Size: 54-16-145, Stock Memo: 16no(2). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Dior 8489 C4 (Translucent Champagne, Size: 54-16-145) - Code: MRM-035",
+    "description": "Authentic Dior eyewear frame (Model: 8489 C4). Product Code: MRM-035. Specifications — Category: Prescription Glasses, Size: 54-16-145, Frame Shape: Cat Eye, Material: Handcrafted Acetate, Color: Translucent Champagne. Stock Reference: 16no(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-035/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-035/01.webp",
+    "images": [
+      {
+        "id": "mrm-035-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-035/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-035/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-035-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-035/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-035/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-035-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-035/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-035/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-035-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-035/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-035/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 10,
-    "wholesale_price": 320.0
+    "review_count": 10
   },
   {
     "id": 36,
@@ -1201,28 +2293,64 @@ export const realProducts = [
     "memo_no": "16no(2)",
     "box": "",
     "size": "55-16-145",
-    "price": 640.0,
+    "price": 640,
     "compare_price": 832,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Cat Eye",
-    "frame_color": "Classic Black",
+    "frame_color": "Translucent Olive Brown",
     "status": "active",
     "featured": true,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Dior 8488 C5 (Size: 55-16-145) - Product Code: MRM-036",
-    "description": "Authentic Dior optical eyewear frame (Model: 8488 C5). Product Code: MRM-036. Specifications - Size: 55-16-145, Stock Memo: 16no(2). Frame Material: Acetate, Shape: Cat Eye, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Dior 8488 C5 (Translucent Olive Brown, Size: 55-16-145) - Code: MRM-036",
+    "description": "Authentic Dior eyewear frame (Model: 8488 C5). Product Code: MRM-036. Specifications — Category: Prescription Glasses, Size: 55-16-145, Frame Shape: Cat Eye, Material: Handcrafted Acetate, Color: Translucent Olive Brown. Stock Reference: 16no(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-036/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-036/01.webp",
+    "images": [
+      {
+        "id": "mrm-036-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-036/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-036/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-036-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-036/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-036/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-036-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-036/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-036/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-036-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-036/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-036/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-036-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-036/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-036/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 23,
-    "wholesale_price": 320.0
+    "review_count": 23
   },
   {
     "id": 37,
@@ -1235,7 +2363,7 @@ export const realProducts = [
     "memo_no": "17no(1)",
     "box": "",
     "size": "48-22-148",
-    "price": 900.0,
+    "price": 900,
     "compare_price": 1170,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1243,20 +2371,56 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Round",
+    "frame_color": "Translucent Mauve Brown",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Smeir 18892 (Size: 48-22-148) - Product Code: MRM-037",
-    "description": "Authentic Smeir optical eyewear frame (Model: 18892). Product Code: MRM-037. Specifications - Size: 48-22-148, Stock Memo: 17no(1). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Smeir 18892 (Translucent Mauve Brown, Size: 48-22-148) - Code: MRM-037",
+    "description": "Authentic Smeir eyewear frame (Model: 18892). Product Code: MRM-037. Specifications — Category: Prescription Glasses, Size: 48-22-148, Frame Shape: Round, Material: Handcrafted Acetate, Color: Translucent Mauve Brown. Stock Reference: 17no(1). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-037/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-037/01.webp",
+    "images": [
+      {
+        "id": "mrm-037-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-037/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-037/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-037-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-037/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-037/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-037-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-037/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-037/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-037-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-037/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-037/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-037-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-037/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-037/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 36,
-    "wholesale_price": 450.0
+    "review_count": 36
   },
   {
     "id": 38,
@@ -1269,28 +2433,57 @@ export const realProducts = [
     "memo_no": "18no(1)",
     "box": "",
     "size": "52-19-142",
-    "price": 540.0,
+    "price": 540,
     "compare_price": 702,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 4,
-    "category_name": "Men",
-    "category_slug": "men",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "men",
-    "frame_material": "TR90 Lightweight",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "TR90 Ultra-Flex Nylon",
+    "frame_shape": "Browline",
+    "frame_color": "Black & Silver",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Porsche TR90 C2 (Size: 52-19-142) - Product Code: MRM-038",
-    "description": "Authentic Porsche optical eyewear frame (Model: TR90 C2). Product Code: MRM-038. Specifications - Size: 52-19-142, Stock Memo: 18no(1). Frame Material: TR90 Lightweight, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Porsche TR90 C2 (Black & Silver, Size: 52-19-142) - Code: MRM-038",
+    "description": "Authentic Porsche eyewear frame (Model: TR90 C2). Product Code: MRM-038. Specifications — Category: Prescription Glasses, Size: 52-19-142, Frame Shape: Browline, Material: TR90 Ultra-Flex Nylon, Color: Black & Silver. Stock Reference: 18no(1). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-038/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-038/01.webp",
+    "images": [
+      {
+        "id": "mrm-038-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-038/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-038/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-038-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-038/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-038/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-038-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-038/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-038/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-038-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-038/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-038/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 49,
-    "wholesale_price": 270.0
+    "review_count": 49
   },
   {
     "id": 39,
@@ -1303,7 +2496,7 @@ export const realProducts = [
     "memo_no": "13no(6)",
     "box": "",
     "size": "52-20-147",
-    "price": 660.0,
+    "price": 660,
     "compare_price": 858,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1311,20 +2504,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Ultem / Metal Alloy",
+    "frame_shape": "Browline",
+    "frame_color": "Translucent Gray & Silver",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Chihao CH1666 (Size: 52-20-147) - Product Code: MRM-039",
-    "description": "Authentic Chihao optical eyewear frame (Model: CH1666). Product Code: MRM-039. Specifications - Size: 52-20-147, Stock Memo: 13no(6). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Chihao CH1666 (Translucent Gray & Silver, Size: 52-20-147) - Code: MRM-039",
+    "description": "Authentic Chihao eyewear frame (Model: CH1666). Product Code: MRM-039. Specifications — Category: Prescription Glasses, Size: 52-20-147, Frame Shape: Browline, Material: Ultem / Metal Alloy, Color: Translucent Gray & Silver. Stock Reference: 13no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-039/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-039/01.webp",
+    "images": [
+      {
+        "id": "mrm-039-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-039/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-039/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-039-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-039/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-039/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-039-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-039/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-039/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-039-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-039/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-039/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 17,
-    "wholesale_price": 330.0
+    "review_count": 17
   },
   {
     "id": 40,
@@ -1337,28 +2559,57 @@ export const realProducts = [
     "memo_no": "13no(6)",
     "box": "",
     "size": "55-19-150",
-    "price": 660.0,
+    "price": 660,
     "compare_price": 858,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 4,
-    "category_name": "Men",
-    "category_slug": "men",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "men",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Acetate & Metal",
+    "frame_shape": "Browline",
+    "frame_color": "Black & Silver",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Diyiyan 52219 C2 (Size: 55-19-150) - Product Code: MRM-040",
-    "description": "Authentic Diyiyan optical eyewear frame (Model: 52219 C2). Product Code: MRM-040. Specifications - Size: 55-19-150, Stock Memo: 13no(6). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Diyiyan 52219 C2 (Black & Silver, Size: 55-19-150) - Code: MRM-040",
+    "description": "Authentic Diyiyan eyewear frame (Model: 52219 C2). Product Code: MRM-040. Specifications — Category: Prescription Glasses, Size: 55-19-150, Frame Shape: Browline, Material: Acetate & Metal, Color: Black & Silver. Stock Reference: 13no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-040/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-040/01.webp",
+    "images": [
+      {
+        "id": "mrm-040-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-040/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-040/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-040-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-040/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-040/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-040-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-040/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-040/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-040-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-040/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-040/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 30,
-    "wholesale_price": 330.0
+    "review_count": 30
   },
   {
     "id": 41,
@@ -1371,7 +2622,7 @@ export const realProducts = [
     "memo_no": "13no(6)",
     "box": "",
     "size": "55-19-150",
-    "price": 660.0,
+    "price": 660,
     "compare_price": 858,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1379,20 +2630,42 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Titanium & Metal",
-    "frame_shape": "Rectangle",
-    "frame_color": "Gold",
+    "frame_material": "Acetate & Metal",
+    "frame_shape": "Browline",
+    "frame_color": "Black & Gold",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Proya 52219 C1(Gold) (Size: 55-19-150) - Product Code: MRM-041",
-    "description": "Authentic Proya optical eyewear frame (Model: 52219 C1(Gold)). Product Code: MRM-041. Specifications - Size: 55-19-150, Stock Memo: 13no(6). Frame Material: Titanium & Metal, Shape: Rectangle, Color Tone: Gold. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Proya 52219 C1(Gold) (Black & Gold, Size: 55-19-150) - Code: MRM-041",
+    "description": "Authentic Proya eyewear frame (Model: 52219 C1(Gold)). Product Code: MRM-041. Specifications — Category: Prescription Glasses, Size: 55-19-150, Frame Shape: Browline, Material: Acetate & Metal, Color: Black & Gold. Stock Reference: 13no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-041/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-041/01.webp",
+    "images": [
+      {
+        "id": "mrm-041-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-041/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-041/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-041-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-041/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-041/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-041-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-041/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-041/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 43,
-    "wholesale_price": 330.0
+    "review_count": 43
   },
   {
     "id": 42,
@@ -1405,28 +2678,57 @@ export const realProducts = [
     "memo_no": "19no(1)",
     "box": "",
     "size": "50-17-143",
-    "price": 700.0,
+    "price": 700,
     "compare_price": 910,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 4,
-    "category_name": "Men",
-    "category_slug": "men",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "men",
-    "frame_material": "TR90 Lightweight",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Stainless Steel / Alloy",
+    "frame_shape": "Geometric",
+    "frame_color": "Brushed Silver",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "ESCAPE TR2071 (Size: 50-17-143) - Product Code: MRM-042",
-    "description": "Authentic ESCAPE optical eyewear frame (Model: TR2071). Product Code: MRM-042. Specifications - Size: 50-17-143, Stock Memo: 19no(1). Frame Material: TR90 Lightweight, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "ESCAPE TR2071 (Brushed Silver, Size: 50-17-143) - Code: MRM-042",
+    "description": "Authentic ESCAPE eyewear frame (Model: TR2071). Product Code: MRM-042. Specifications — Category: Prescription Glasses, Size: 50-17-143, Frame Shape: Geometric, Material: Stainless Steel / Alloy, Color: Brushed Silver. Stock Reference: 19no(1). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-042/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-042/01.webp",
+    "images": [
+      {
+        "id": "mrm-042-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-042/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-042/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-042-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-042/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-042/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-042-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-042/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-042/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-042-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-042/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-042/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 11,
-    "wholesale_price": 350.0
+    "review_count": 11
   },
   {
     "id": 43,
@@ -1439,28 +2741,57 @@ export const realProducts = [
     "memo_no": "14no(7)",
     "box": "",
     "size": "51-20-145",
-    "price": 700.0,
+    "price": 700,
     "compare_price": 910,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 4,
-    "category_name": "Men",
-    "category_slug": "men",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "men",
-    "frame_material": "Acetate",
+    "frame_material": "TR90 / Acetate",
     "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_color": "Glossy Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Porsche 2345 C1 (Size: 51-20-145) - Product Code: MRM-043",
-    "description": "Authentic Porsche optical eyewear frame (Model: 2345 C1). Product Code: MRM-043. Specifications - Size: 51-20-145, Stock Memo: 14no(7). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Porsche 2345 C1 (Glossy Black, Size: 51-20-145) - Code: MRM-043",
+    "description": "Authentic Porsche eyewear frame (Model: 2345 C1). Product Code: MRM-043. Specifications — Category: Prescription Glasses, Size: 51-20-145, Frame Shape: Rectangle, Material: TR90 / Acetate, Color: Glossy Black. Stock Reference: 14no(7). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-043/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-043/01.webp",
+    "images": [
+      {
+        "id": "mrm-043-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-043/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-043/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-043-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-043/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-043/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-043-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-043/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-043/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-043-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-043/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-043/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 24,
-    "wholesale_price": 350.0
+    "review_count": 24
   },
   {
     "id": 44,
@@ -1473,28 +2804,64 @@ export const realProducts = [
     "memo_no": "14no(7)",
     "box": "",
     "size": "50-18-146",
-    "price": 700.0,
+    "price": 700,
     "compare_price": 910,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 4,
-    "category_name": "Men",
-    "category_slug": "men",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "men",
-    "frame_material": "Titanium & Metal",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_color": "Matte Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Charmant 8418 C2 (Size: 50-18-146) - Product Code: MRM-044",
-    "description": "Authentic Charmant optical eyewear frame (Model: 8418 C2). Product Code: MRM-044. Specifications - Size: 50-18-146, Stock Memo: 14no(7). Frame Material: Titanium & Metal, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Charmant 8418 C2 (Matte Black, Size: 50-18-146) - Code: MRM-044",
+    "description": "Authentic Charmant eyewear frame (Model: 8418 C2). Product Code: MRM-044. Specifications — Category: Prescription Glasses, Size: 50-18-146, Frame Shape: Rectangle, Material: Handcrafted Acetate, Color: Matte Black. Stock Reference: 14no(7). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-044/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-044/01.webp",
+    "images": [
+      {
+        "id": "mrm-044-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-044/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-044/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-044-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-044/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-044/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-044-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-044/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-044/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-044-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-044/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-044/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-044-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-044/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-044/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 37,
-    "wholesale_price": 350.0
+    "review_count": 37
   },
   {
     "id": 45,
@@ -1507,28 +2874,57 @@ export const realProducts = [
     "memo_no": "14no(7)",
     "box": "",
     "size": "53-18-145",
-    "price": 700.0,
+    "price": 700,
     "compare_price": 910,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 4,
-    "category_name": "Men",
-    "category_slug": "men",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "men",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "TR90 / Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Glossy Black",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Porsche 8448 C1 (Size: 53-18-145) - Product Code: MRM-045",
-    "description": "Authentic Porsche optical eyewear frame (Model: 8448 C1). Product Code: MRM-045. Specifications - Size: 53-18-145, Stock Memo: 14no(7). Frame Material: Acetate, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Porsche 8448 C1 (Glossy Black, Size: 53-18-145) - Code: MRM-045",
+    "description": "Authentic Porsche eyewear frame (Model: 8448 C1). Product Code: MRM-045. Specifications — Category: Prescription Glasses, Size: 53-18-145, Frame Shape: Square, Material: TR90 / Acetate, Color: Glossy Black. Stock Reference: 14no(7). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-045/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-045/01.webp",
+    "images": [
+      {
+        "id": "mrm-045-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-045/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-045/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-045-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-045/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-045/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-045-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-045/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-045/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-045-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-045/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-045/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 5,
-    "wholesale_price": 350.0
+    "review_count": 5
   },
   {
     "id": 46,
@@ -1541,28 +2937,71 @@ export const realProducts = [
     "memo_no": "14no(7)",
     "box": "",
     "size": "52-19-146",
-    "price": 700.0,
+    "price": 700,
     "compare_price": 910,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 4,
-    "category_name": "Men",
-    "category_slug": "men",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "men",
-    "frame_material": "Titanium & Metal",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Glossy Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Charmant 8423 C1 Glossy (Size: 52-19-146) - Product Code: MRM-046",
-    "description": "Authentic Charmant optical eyewear frame (Model: 8423 C1 Glossy). Product Code: MRM-046. Specifications - Size: 52-19-146, Stock Memo: 14no(7). Frame Material: Titanium & Metal, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Charmant 8423 C1 Glossy (Glossy Black, Size: 52-19-146) - Code: MRM-046",
+    "description": "Authentic Charmant eyewear frame (Model: 8423 C1 Glossy). Product Code: MRM-046. Specifications — Category: Prescription Glasses, Size: 52-19-146, Frame Shape: Square, Material: Handcrafted Acetate, Color: Glossy Black. Stock Reference: 14no(7). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/01.webp",
+    "images": [
+      {
+        "id": "mrm-046-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-046-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-046-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-046-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-046-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-046-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-046/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 18,
-    "wholesale_price": 350.0
+    "review_count": 18
   },
   {
     "id": 47,
@@ -1575,28 +3014,64 @@ export const realProducts = [
     "memo_no": "14no(7)",
     "box": "",
     "size": "52-19-146",
-    "price": 700.0,
+    "price": 700,
     "compare_price": 910,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 4,
-    "category_name": "Men",
-    "category_slug": "men",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "men",
-    "frame_material": "Titanium & Metal",
-    "frame_shape": "Rectangle",
-    "frame_color": "Classic Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Matte Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Charmant 8423 C1 Matt (Size: 52-19-146) - Product Code: MRM-047",
-    "description": "Authentic Charmant optical eyewear frame (Model: 8423 C1 Matt). Product Code: MRM-047. Specifications - Size: 52-19-146, Stock Memo: 14no(7). Frame Material: Titanium & Metal, Shape: Rectangle, Color Tone: Classic Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Charmant 8423 C1 Matt (Matte Black, Size: 52-19-146) - Code: MRM-047",
+    "description": "Authentic Charmant eyewear frame (Model: 8423 C1 Matt). Product Code: MRM-047. Specifications — Category: Prescription Glasses, Size: 52-19-146, Frame Shape: Square, Material: Handcrafted Acetate, Color: Matte Black. Stock Reference: 14no(7). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-047/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-047/01.webp",
+    "images": [
+      {
+        "id": "mrm-047-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-047/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-047/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-047-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-047/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-047/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-047-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-047/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-047/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-047-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-047/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-047/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-047-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-047/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-047/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 31,
-    "wholesale_price": 350.0
+    "review_count": 31
   },
   {
     "id": 48,
@@ -1609,7 +3084,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "",
     "size": "52-18-145",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1617,20 +3092,49 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Wayfarer",
-    "frame_color": "black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Glossy Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Off-White ZS98595(black) (Size: 52-18-145) - Product Code: MRM-048",
-    "description": "Authentic Off-White optical eyewear frame (Model: ZS98595(black)). Product Code: MRM-048. Specifications - Size: 52-18-145, Stock Memo: 2no(13). Frame Material: Acetate, Shape: Wayfarer, Color Tone: black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Off-White ZS98595(black) (Glossy Black, Size: 52-18-145) - Code: MRM-048",
+    "description": "Authentic Off-White eyewear frame (Model: ZS98595(black)). Product Code: MRM-048. Specifications — Category: Sunglasses, Size: 52-18-145, Frame Shape: Square, Material: Handcrafted Acetate, Color: Glossy Black. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-048/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-048/01.webp",
+    "images": [
+      {
+        "id": "mrm-048-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-048/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-048/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-048-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-048/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-048/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-048-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-048/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-048/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-048-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-048/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-048/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 44,
-    "wholesale_price": 420.0
+    "review_count": 44
   },
   {
     "id": 49,
@@ -1643,7 +3147,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "",
     "size": "53-21-147",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1651,20 +3155,28 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Wayfarer",
-    "frame_color": "Blak",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Matte Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Celine KK66-28 C2(Blak) (Size: 53-21-147) - Product Code: MRM-049",
-    "description": "Authentic Celine optical eyewear frame (Model: KK66-28 C2(Blak)). Product Code: MRM-049. Specifications - Size: 53-21-147, Stock Memo: 2no(13). Frame Material: Acetate, Shape: Wayfarer, Color Tone: Blak. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Celine KK66-28 C2(Blak) (Matte Black, Size: 53-21-147) - Code: MRM-049",
+    "description": "Authentic Celine eyewear frame (Model: KK66-28 C2(Blak)). Product Code: MRM-049. Specifications — Category: Sunglasses, Size: 53-21-147, Frame Shape: Square, Material: Handcrafted Acetate, Color: Matte Black. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-049/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-049/01.webp",
+    "images": [
+      {
+        "id": "mrm-049-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-049/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-049/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 12,
-    "wholesale_price": 420.0
+    "review_count": 12
   },
   {
     "id": 50,
@@ -1677,7 +3189,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "",
     "size": "55-17-147",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1685,20 +3197,49 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Wayfarer",
-    "frame_color": "Gray",
+    "frame_color": "Frosted Gray",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Armani KK66-19 C3(Gray) (Size: 55-17-147) - Product Code: MRM-050",
-    "description": "Authentic Armani optical eyewear frame (Model: KK66-19 C3(Gray)). Product Code: MRM-050. Specifications - Size: 55-17-147, Stock Memo: 2no(13). Frame Material: Acetate, Shape: Wayfarer, Color Tone: Gray. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Armani KK66-19 C3(Gray) (Frosted Gray, Size: 55-17-147) - Code: MRM-050",
+    "description": "Authentic Armani eyewear frame (Model: KK66-19 C3(Gray)). Product Code: MRM-050. Specifications — Category: Sunglasses, Size: 55-17-147, Frame Shape: Wayfarer, Material: Handcrafted Acetate, Color: Frosted Gray. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-050/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-050/01.webp",
+    "images": [
+      {
+        "id": "mrm-050-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-050/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-050/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-050-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-050/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-050/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-050-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-050/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-050/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-050-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-050/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-050/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 25,
-    "wholesale_price": 420.0
+    "review_count": 25
   },
   {
     "id": 51,
@@ -1711,7 +3252,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "",
     "size": "53-22-147",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1719,20 +3260,49 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Wayfarer",
-    "frame_color": "Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Matte Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Prada KK66-25 C2(Black) (Size: 53-22-147) - Product Code: MRM-051",
-    "description": "Authentic Prada optical eyewear frame (Model: KK66-25 C2(Black)). Product Code: MRM-051. Specifications - Size: 53-22-147, Stock Memo: 2no(13). Frame Material: Acetate, Shape: Wayfarer, Color Tone: Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Prada KK66-25 C2(Black) (Matte Black, Size: 53-22-147) - Code: MRM-051",
+    "description": "Authentic Prada eyewear frame (Model: KK66-25 C2(Black)). Product Code: MRM-051. Specifications — Category: Sunglasses, Size: 53-22-147, Frame Shape: Square, Material: Handcrafted Acetate, Color: Matte Black. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-051/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-051/01.webp",
+    "images": [
+      {
+        "id": "mrm-051-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-051/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-051/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-051-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-051/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-051/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-051-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-051/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-051/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-051-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-051/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-051/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 38,
-    "wholesale_price": 420.0
+    "review_count": 38
   },
   {
     "id": 52,
@@ -1745,7 +3315,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "",
     "size": "52-18-145",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1753,20 +3323,49 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Wayfarer",
-    "frame_color": "gray",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Translucent Gray",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Off-White ZS98595(gray) (Size: 52-18-145) - Product Code: MRM-052",
-    "description": "Authentic Off-White optical eyewear frame (Model: ZS98595(gray)). Product Code: MRM-052. Specifications - Size: 52-18-145, Stock Memo: 2no(13). Frame Material: Acetate, Shape: Wayfarer, Color Tone: gray. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Off-White ZS98595(gray) (Translucent Gray, Size: 52-18-145) - Code: MRM-052",
+    "description": "Authentic Off-White eyewear frame (Model: ZS98595(gray)). Product Code: MRM-052. Specifications — Category: Sunglasses, Size: 52-18-145, Frame Shape: Square, Material: Handcrafted Acetate, Color: Translucent Gray. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-052/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-052/01.webp",
+    "images": [
+      {
+        "id": "mrm-052-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-052/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-052/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-052-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-052/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-052/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-052-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-052/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-052/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-052-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-052/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-052/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 6,
-    "wholesale_price": 420.0
+    "review_count": 6
   },
   {
     "id": 53,
@@ -1779,7 +3378,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "Same Box 49-61",
     "size": "54-20-145",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1787,20 +3386,49 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Wayfarer",
-    "frame_color": "clear",
+    "frame_material": "Acetate & Metal",
+    "frame_shape": "Browline",
+    "frame_color": "Crystal Clear & Gold",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Dita ZS98560 C9 (clear) (Size: 54-20-145) - Product Code: MRM-053",
-    "description": "Authentic Dita optical eyewear frame (Model: ZS98560 C9 (clear)). Product Code: MRM-053. Specifications - Size: 54-20-145, Stock Memo: 2no(13), Box Ref: Same Box 49-61. Frame Material: Acetate, Shape: Wayfarer, Color Tone: clear. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Dita ZS98560 C9 (clear) (Crystal Clear & Gold, Size: 54-20-145) - Code: MRM-053",
+    "description": "Authentic Dita eyewear frame (Model: ZS98560 C9 (clear)). Product Code: MRM-053. Specifications — Category: Sunglasses, Size: 54-20-145, Frame Shape: Browline, Material: Acetate & Metal, Color: Crystal Clear & Gold. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-053/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-053/01.webp",
+    "images": [
+      {
+        "id": "mrm-053-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-053/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-053/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-053-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-053/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-053/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-053-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-053/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-053/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-053-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-053/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-053/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 19,
-    "wholesale_price": 420.0
+    "review_count": 19
   },
   {
     "id": 54,
@@ -1813,7 +3441,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "D",
     "size": "51-22-146",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1821,20 +3449,49 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Wayfarer",
-    "frame_color": "Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Glossy Black & Tortoise",
     "status": "active",
     "featured": true,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Dior KK66-1 C5 (Black) (Size: 51-22-146) - Product Code: MRM-054",
-    "description": "Authentic Dior optical eyewear frame (Model: KK66-1 C5 (Black)). Product Code: MRM-054. Specifications - Size: 51-22-146, Stock Memo: 2no(13), Box Ref: D. Frame Material: Acetate, Shape: Wayfarer, Color Tone: Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Dior KK66-1 C5 (Black) (Glossy Black & Tortoise, Size: 51-22-146) - Code: MRM-054",
+    "description": "Authentic Dior eyewear frame (Model: KK66-1 C5 (Black)). Product Code: MRM-054. Specifications — Category: Sunglasses, Size: 51-22-146, Frame Shape: Square, Material: Handcrafted Acetate, Color: Glossy Black & Tortoise. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-054/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-054/01.webp",
+    "images": [
+      {
+        "id": "mrm-054-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-054/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-054/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-054-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-054/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-054/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-054-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-054/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-054/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-054-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-054/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-054/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 32,
-    "wholesale_price": 420.0
+    "review_count": 32
   },
   {
     "id": 55,
@@ -1847,7 +3504,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "",
     "size": "61-21-142",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1855,20 +3512,56 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Wayfarer",
-    "frame_color": "Black&white",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Browline",
+    "frame_color": "Black & White",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Burberry BU2821(Black&white) (Size: 61-21-142) - Product Code: MRM-055",
-    "description": "Authentic Burberry optical eyewear frame (Model: BU2821(Black&white)). Product Code: MRM-055. Specifications - Size: 61-21-142, Stock Memo: 2no(13). Frame Material: Acetate, Shape: Wayfarer, Color Tone: Black&white. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Burberry BU2821(Black&white) (Black & White, Size: 61-21-142) - Code: MRM-055",
+    "description": "Authentic Burberry eyewear frame (Model: BU2821(Black&white)). Product Code: MRM-055. Specifications — Category: Sunglasses, Size: 61-21-142, Frame Shape: Browline, Material: Handcrafted Acetate, Color: Black & White. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-055/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-055/01.webp",
+    "images": [
+      {
+        "id": "mrm-055-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-055/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-055/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-055-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-055/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-055/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-055-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-055/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-055/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-055-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-055/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-055/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-055-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-055/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-055/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 45,
-    "wholesale_price": 420.0
+    "review_count": 45
   },
   {
     "id": 56,
@@ -1881,7 +3574,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "",
     "size": "52-17-142",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1889,20 +3582,70 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Titanium & Metal",
-    "frame_shape": "Wayfarer",
-    "frame_color": "GrayGolden",
+    "frame_material": "Acetate & Metal",
+    "frame_shape": "Browline",
+    "frame_color": "Frosted Gray & Gold",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Balmain ZS98123(GrayGolden) (Size: 52-17-142) - Product Code: MRM-056",
-    "description": "Authentic Balmain optical eyewear frame (Model: ZS98123(GrayGolden)). Product Code: MRM-056. Specifications - Size: 52-17-142, Stock Memo: 2no(13). Frame Material: Titanium & Metal, Shape: Wayfarer, Color Tone: GrayGolden. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Balmain ZS98123(GrayGolden) (Frosted Gray & Gold, Size: 52-17-142) - Code: MRM-056",
+    "description": "Authentic Balmain eyewear frame (Model: ZS98123(GrayGolden)). Product Code: MRM-056. Specifications — Category: Sunglasses, Size: 52-17-142, Frame Shape: Browline, Material: Acetate & Metal, Color: Frosted Gray & Gold. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/01.webp",
+    "images": [
+      {
+        "id": "mrm-056-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-056-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-056-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-056-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-056-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-056-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      },
+      {
+        "id": "mrm-056-7",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/07.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-056/07.webp",
+        "is_primary": false,
+        "sort_order": 6
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 13,
-    "wholesale_price": 420.0
+    "review_count": 13
   },
   {
     "id": 57,
@@ -1915,7 +3658,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "",
     "size": "51-22-146",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1923,20 +3666,49 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Wayfarer",
-    "frame_color": "Gray",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Translucent Smoke Gray",
     "status": "active",
     "featured": true,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Dior KK66-1 C3 (Gray) (Size: 51-22-146) - Product Code: MRM-057",
-    "description": "Authentic Dior optical eyewear frame (Model: KK66-1 C3 (Gray)). Product Code: MRM-057. Specifications - Size: 51-22-146, Stock Memo: 2no(13). Frame Material: Acetate, Shape: Wayfarer, Color Tone: Gray. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Dior KK66-1 C3 (Gray) (Translucent Smoke Gray, Size: 51-22-146) - Code: MRM-057",
+    "description": "Authentic Dior eyewear frame (Model: KK66-1 C3 (Gray)). Product Code: MRM-057. Specifications — Category: Sunglasses, Size: 51-22-146, Frame Shape: Square, Material: Handcrafted Acetate, Color: Translucent Smoke Gray. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-057/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-057/01.webp",
+    "images": [
+      {
+        "id": "mrm-057-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-057/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-057/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-057-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-057/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-057/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-057-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-057/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-057/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-057-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-057/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-057/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 26,
-    "wholesale_price": 420.0
+    "review_count": 26
   },
   {
     "id": 58,
@@ -1949,7 +3721,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "",
     "size": "55-19-147",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1957,20 +3729,42 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Wayfarer",
-    "frame_color": "Mat BLACK",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Matte Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Dior KK66-22 C2 (Mat BLACK) (Size: 55-19-147) - Product Code: MRM-058",
-    "description": "Authentic Dior optical eyewear frame (Model: KK66-22 C2 (Mat BLACK)). Product Code: MRM-058. Specifications - Size: 55-19-147, Stock Memo: 2no(13). Frame Material: Acetate, Shape: Wayfarer, Color Tone: Mat BLACK. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Dior KK66-22 C2 (Mat BLACK) (Matte Black, Size: 55-19-147) - Code: MRM-058",
+    "description": "Authentic Dior eyewear frame (Model: KK66-22 C2 (Mat BLACK)). Product Code: MRM-058. Specifications — Category: Sunglasses, Size: 55-19-147, Frame Shape: Square, Material: Handcrafted Acetate, Color: Matte Black. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-058/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-058/01.webp",
+    "images": [
+      {
+        "id": "mrm-058-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-058/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-058/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-058-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-058/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-058/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-058-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-058/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-058/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 39,
-    "wholesale_price": 420.0
+    "review_count": 39
   },
   {
     "id": 59,
@@ -1983,7 +3777,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "",
     "size": "51-18-142",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -1991,20 +3785,42 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Titanium & Metal",
-    "frame_shape": "Wayfarer",
-    "frame_color": "Black Golden",
+    "frame_material": "Stainless Steel / Acetate",
+    "frame_shape": "Aviator",
+    "frame_color": "Black & Gold",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Louis Vuitton 2611(Black Golden) (Size: 51-18-142) - Product Code: MRM-059",
-    "description": "Authentic Louis Vuitton optical eyewear frame (Model: 2611(Black Golden)). Product Code: MRM-059. Specifications - Size: 51-18-142, Stock Memo: 2no(13). Frame Material: Titanium & Metal, Shape: Wayfarer, Color Tone: Black Golden. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Louis Vuitton 2611(Black Golden) (Black & Gold, Size: 51-18-142) - Code: MRM-059",
+    "description": "Authentic Louis Vuitton eyewear frame (Model: 2611(Black Golden)). Product Code: MRM-059. Specifications — Category: Sunglasses, Size: 51-18-142, Frame Shape: Aviator, Material: Stainless Steel / Acetate, Color: Black & Gold. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-059/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-059/01.webp",
+    "images": [
+      {
+        "id": "mrm-059-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-059/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-059/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-059-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-059/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-059/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-059-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-059/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-059/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 7,
-    "wholesale_price": 420.0
+    "review_count": 7
   },
   {
     "id": 60,
@@ -2017,7 +3833,7 @@ export const realProducts = [
     "memo_no": "2no(13)",
     "box": "",
     "size": "54-18-144",
-    "price": 840.0,
+    "price": 840,
     "compare_price": 1092,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2025,20 +3841,42 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Wayfarer",
-    "frame_color": "Black",
+    "frame_material": "Acetate & Metal",
+    "frame_shape": "Browline",
+    "frame_color": "Matte Black & Gold",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Louis Vuitton Z2596U(Black) (Size: 54-18-144) - Product Code: MRM-060",
-    "description": "Authentic Louis Vuitton optical eyewear frame (Model: Z2596U(Black)). Product Code: MRM-060. Specifications - Size: 54-18-144, Stock Memo: 2no(13). Frame Material: Acetate, Shape: Wayfarer, Color Tone: Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Louis Vuitton Z2596U(Black) (Matte Black & Gold, Size: 54-18-144) - Code: MRM-060",
+    "description": "Authentic Louis Vuitton eyewear frame (Model: Z2596U(Black)). Product Code: MRM-060. Specifications — Category: Sunglasses, Size: 54-18-144, Frame Shape: Browline, Material: Acetate & Metal, Color: Matte Black & Gold. Stock Reference: 2no(13). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-060/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-060/01.webp",
+    "images": [
+      {
+        "id": "mrm-060-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-060/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-060/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-060-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-060/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-060/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-060-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-060/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-060/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 20,
-    "wholesale_price": 420.0
+    "review_count": 20
   },
   {
     "id": 61,
@@ -2051,7 +3889,7 @@ export const realProducts = [
     "memo_no": "5NO(2)",
     "box": "",
     "size": "50-22-150",
-    "price": 2600.0,
+    "price": 2600,
     "compare_price": 3380,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2059,20 +3897,56 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Wayfarer",
-    "frame_color": "Tiger Black",
+    "frame_color": "Tiger Tortoise",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Ray-Ban RB2140 902/51 3N(Tiger Black) (Size: 50-22-150) - Product Code: MRM-061",
-    "description": "Authentic Ray-Ban optical eyewear frame (Model: RB2140 902/51 3N(Tiger Black)). Product Code: MRM-061. Specifications - Size: 50-22-150, Stock Memo: 5NO(2). Frame Material: Acetate, Shape: Wayfarer, Color Tone: Tiger Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Ray-Ban RB2140 902/51 3N(Tiger Black) (Tiger Tortoise, Size: 50-22-150) - Code: MRM-061",
+    "description": "Authentic Ray-Ban eyewear frame (Model: RB2140 902/51 3N(Tiger Black)). Product Code: MRM-061. Specifications — Category: Sunglasses, Size: 50-22-150, Frame Shape: Wayfarer, Material: Handcrafted Acetate, Color: Tiger Tortoise. Stock Reference: 5NO(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-061/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-061/01.webp",
+    "images": [
+      {
+        "id": "mrm-061-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-061/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-061/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-061-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-061/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-061/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-061-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-061/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-061/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-061-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-061/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-061/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-061-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-061/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-061/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 33,
-    "wholesale_price": 1300.0
+    "review_count": 33
   },
   {
     "id": 62,
@@ -2085,7 +3959,7 @@ export const realProducts = [
     "memo_no": "5NO(2)",
     "box": "",
     "size": "50-22-150",
-    "price": 2600.0,
+    "price": 2600,
     "compare_price": 3380,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2093,20 +3967,56 @@ export const realProducts = [
     "category_name": "Sunglasses",
     "category_slug": "sunglasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Wayfarer",
-    "frame_color": "Black",
+    "frame_color": "Glossy Black & Blue",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Ray-Ban RB2140 901/17 3N(Black) (Size: 50-22-150) - Product Code: MRM-062",
-    "description": "Authentic Ray-Ban optical eyewear frame (Model: RB2140 901/17 3N(Black)). Product Code: MRM-062. Specifications - Size: 50-22-150, Stock Memo: 5NO(2). Frame Material: Acetate, Shape: Wayfarer, Color Tone: Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Ray-Ban RB2140 901/17 3N(Black) (Glossy Black & Blue, Size: 50-22-150) - Code: MRM-062",
+    "description": "Authentic Ray-Ban eyewear frame (Model: RB2140 901/17 3N(Black)). Product Code: MRM-062. Specifications — Category: Sunglasses, Size: 50-22-150, Frame Shape: Wayfarer, Material: Handcrafted Acetate, Color: Glossy Black & Blue. Stock Reference: 5NO(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-062/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-062/01.webp",
+    "images": [
+      {
+        "id": "mrm-062-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-062/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-062/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-062-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-062/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-062/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-062-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-062/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-062/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-062-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-062/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-062/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-062-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-062/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-062/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 46,
-    "wholesale_price": 1300.0
+    "review_count": 46
   },
   {
     "id": 63,
@@ -2119,7 +4029,7 @@ export const realProducts = [
     "memo_no": "7no(6)",
     "box": "",
     "size": "53-19-146",
-    "price": 440.0,
+    "price": 440,
     "compare_price": 572,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2127,20 +4037,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Rectangle",
-    "frame_color": "Transparent",
+    "frame_color": "Transparent Crystal",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Podcast EP815 (Transparent)Rectangle (Size: 53-19-146) - Product Code: MRM-063",
-    "description": "Authentic Podcast optical eyewear frame (Model: EP815 (Transparent)Rectangle). Product Code: MRM-063. Specifications - Size: 53-19-146, Stock Memo: 7no(6). Frame Material: Acetate, Shape: Rectangle, Color Tone: Transparent. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Podcast EP815 (Transparent)Rectangle (Transparent Crystal, Size: 53-19-146) - Code: MRM-063",
+    "description": "Authentic Podcast eyewear frame (Model: EP815 (Transparent)Rectangle). Product Code: MRM-063. Specifications — Category: Prescription Glasses, Size: 53-19-146, Frame Shape: Rectangle, Material: Handcrafted Acetate, Color: Transparent Crystal. Stock Reference: 7no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-063/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-063/01.webp",
+    "images": [
+      {
+        "id": "mrm-063-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-063/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-063/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-063-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-063/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-063/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-063-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-063/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-063/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-063-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-063/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-063/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 14,
-    "wholesale_price": 220.0
+    "review_count": 14
   },
   {
     "id": 64,
@@ -2153,7 +4092,7 @@ export const realProducts = [
     "memo_no": "7no(6)",
     "box": "",
     "size": "53-19-146",
-    "price": 440.0,
+    "price": 440,
     "compare_price": 572,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2161,20 +4100,56 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Square",
-    "frame_color": "Transparent",
+    "frame_color": "Frosted Transparent Crystal",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Podcast EP814 (Transparent)Square (Size: 53-19-146) - Product Code: MRM-064",
-    "description": "Authentic Podcast optical eyewear frame (Model: EP814 (Transparent)Square). Product Code: MRM-064. Specifications - Size: 53-19-146, Stock Memo: 7no(6). Frame Material: Acetate, Shape: Square, Color Tone: Transparent. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Podcast EP814 (Transparent)Square (Frosted Transparent Crystal, Size: 53-19-146) - Code: MRM-064",
+    "description": "Authentic Podcast eyewear frame (Model: EP814 (Transparent)Square). Product Code: MRM-064. Specifications — Category: Prescription Glasses, Size: 53-19-146, Frame Shape: Square, Material: Handcrafted Acetate, Color: Frosted Transparent Crystal. Stock Reference: 7no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-064/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-064/01.webp",
+    "images": [
+      {
+        "id": "mrm-064-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-064/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-064/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-064-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-064/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-064/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-064-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-064/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-064/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-064-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-064/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-064/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-064-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-064/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-064/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 27,
-    "wholesale_price": 220.0
+    "review_count": 27
   },
   {
     "id": 65,
@@ -2187,7 +4162,7 @@ export const realProducts = [
     "memo_no": "7no(6)",
     "box": "",
     "size": "48-24-146",
-    "price": 440.0,
+    "price": 440,
     "compare_price": 572,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2195,20 +4170,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Round",
-    "frame_color": "Transparent",
+    "frame_color": "Frosted Transparent Crystal",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Podcast EP814 (Transparent)Round (Size: 48-24-146) - Product Code: MRM-065",
-    "description": "Authentic Podcast optical eyewear frame (Model: EP814 (Transparent)Round). Product Code: MRM-065. Specifications - Size: 48-24-146, Stock Memo: 7no(6). Frame Material: Acetate, Shape: Round, Color Tone: Transparent. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Podcast EP814 (Transparent)Round (Frosted Transparent Crystal, Size: 48-24-146) - Code: MRM-065",
+    "description": "Authentic Podcast eyewear frame (Model: EP814 (Transparent)Round). Product Code: MRM-065. Specifications — Category: Prescription Glasses, Size: 48-24-146, Frame Shape: Round, Material: Handcrafted Acetate, Color: Frosted Transparent Crystal. Stock Reference: 7no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-065/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-065/01.webp",
+    "images": [
+      {
+        "id": "mrm-065-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-065/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-065/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-065-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-065/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-065/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-065-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-065/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-065/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-065-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-065/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-065/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 40,
-    "wholesale_price": 220.0
+    "review_count": 40
   },
   {
     "id": 66,
@@ -2221,7 +4225,7 @@ export const realProducts = [
     "memo_no": "7no(6)",
     "box": "",
     "size": "54-20-146",
-    "price": 440.0,
+    "price": 440,
     "compare_price": 572,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2229,20 +4233,42 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Square",
-    "frame_color": "Trans Brown",
+    "frame_color": "Transparent Olive Brown",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Podcast EP802(Trans Brown)Square (Size: 54-20-146) - Product Code: MRM-066",
-    "description": "Authentic Podcast optical eyewear frame (Model: EP802(Trans Brown)Square). Product Code: MRM-066. Specifications - Size: 54-20-146, Stock Memo: 7no(6). Frame Material: Acetate, Shape: Square, Color Tone: Trans Brown. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Podcast EP802(Trans Brown)Square (Transparent Olive Brown, Size: 54-20-146) - Code: MRM-066",
+    "description": "Authentic Podcast eyewear frame (Model: EP802(Trans Brown)Square). Product Code: MRM-066. Specifications — Category: Prescription Glasses, Size: 54-20-146, Frame Shape: Square, Material: Handcrafted Acetate, Color: Transparent Olive Brown. Stock Reference: 7no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-066/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-066/01.webp",
+    "images": [
+      {
+        "id": "mrm-066-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-066/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-066/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-066-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-066/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-066/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-066-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-066/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-066/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 8,
-    "wholesale_price": 220.0
+    "review_count": 8
   },
   {
     "id": 67,
@@ -2255,7 +4281,7 @@ export const realProducts = [
     "memo_no": "7no(6)",
     "box": "",
     "size": "52-19-146",
-    "price": 440.0,
+    "price": 440,
     "compare_price": 572,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2263,20 +4289,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Mad Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Matte Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Podcast EP814( Mad Black) (Size: 52-19-146) - Product Code: MRM-067",
-    "description": "Authentic Podcast optical eyewear frame (Model: EP814( Mad Black)). Product Code: MRM-067. Specifications - Size: 52-19-146, Stock Memo: 7no(6). Frame Material: Acetate, Shape: Rectangle, Color Tone: Mad Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Podcast EP814( Mad Black) (Matte Black, Size: 52-19-146) - Code: MRM-067",
+    "description": "Authentic Podcast eyewear frame (Model: EP814( Mad Black)). Product Code: MRM-067. Specifications — Category: Prescription Glasses, Size: 52-19-146, Frame Shape: Square, Material: Handcrafted Acetate, Color: Matte Black. Stock Reference: 7no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-067/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-067/01.webp",
+    "images": [
+      {
+        "id": "mrm-067-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-067/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-067/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-067-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-067/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-067/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-067-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-067/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-067/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-067-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-067/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-067/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 21,
-    "wholesale_price": 220.0
+    "review_count": 21
   },
   {
     "id": 68,
@@ -2289,7 +4344,7 @@ export const realProducts = [
     "memo_no": "7no(6)",
     "box": "Samebox 62-81",
     "size": "50-21-146",
-    "price": 440.0,
+    "price": 440,
     "compare_price": 572,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2297,20 +4352,70 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Round",
-    "frame_color": "Trans Brown",
+    "frame_color": "Transparent Olive Brown",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Podcast EP805(Trans Brown)Round (Size: 50-21-146) - Product Code: MRM-068",
-    "description": "Authentic Podcast optical eyewear frame (Model: EP805(Trans Brown)Round). Product Code: MRM-068. Specifications - Size: 50-21-146, Stock Memo: 7no(6), Box Ref: Samebox 62-81. Frame Material: Acetate, Shape: Round, Color Tone: Trans Brown. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Podcast EP805(Trans Brown)Round (Transparent Olive Brown, Size: 50-21-146) - Code: MRM-068",
+    "description": "Authentic Podcast eyewear frame (Model: EP805(Trans Brown)Round). Product Code: MRM-068. Specifications — Category: Prescription Glasses, Size: 50-21-146, Frame Shape: Round, Material: Handcrafted Acetate, Color: Transparent Olive Brown. Stock Reference: 7no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/01.webp",
+    "images": [
+      {
+        "id": "mrm-068-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-068-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-068-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-068-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-068-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-068-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      },
+      {
+        "id": "mrm-068-7",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/07.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-068/07.webp",
+        "is_primary": false,
+        "sort_order": 6
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 34,
-    "wholesale_price": 220.0
+    "review_count": 34
   },
   {
     "id": 69,
@@ -2323,7 +4428,7 @@ export const realProducts = [
     "memo_no": "3no(2)",
     "box": "E",
     "size": "53-21-145",
-    "price": 2100.0,
+    "price": 2100,
     "compare_price": 2730,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2331,20 +4436,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Rectangle",
-    "frame_color": "Trans Black",
+    "frame_color": "Translucent Smoke Black",
     "status": "active",
     "featured": true,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot YD1452 C3 (Trans Black) (Size: 53-21-145) - Product Code: MRM-069",
-    "description": "Authentic Moscot optical eyewear frame (Model: YD1452 C3 (Trans Black)). Product Code: MRM-069. Specifications - Size: 53-21-145, Stock Memo: 3no(2), Box Ref: E. Frame Material: Acetate, Shape: Rectangle, Color Tone: Trans Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot YD1452 C3 (Trans Black) (Translucent Smoke Black, Size: 53-21-145) - Code: MRM-069",
+    "description": "Authentic Moscot eyewear frame (Model: YD1452 C3 (Trans Black)). Product Code: MRM-069. Specifications — Category: Prescription Glasses, Size: 53-21-145, Frame Shape: Rectangle, Material: Handcrafted Acetate, Color: Translucent Smoke Black. Stock Reference: 3no(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-069/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-069/01.webp",
+    "images": [
+      {
+        "id": "mrm-069-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-069/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-069/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-069-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-069/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-069/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-069-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-069/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-069/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-069-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-069/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-069/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 47,
-    "wholesale_price": 1050.0
+    "review_count": 47
   },
   {
     "id": 70,
@@ -2357,7 +4491,7 @@ export const realProducts = [
     "memo_no": "3no(2)",
     "box": "",
     "size": "53-21-145",
-    "price": 2100.0,
+    "price": 2100,
     "compare_price": 2730,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2365,20 +4499,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Rectangle",
-    "frame_color": "Tiger Black",
+    "frame_color": "Tiger Tortoise",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot YD1452 C2 (Tiger Black) (Size: 53-21-145) - Product Code: MRM-070",
-    "description": "Authentic Moscot optical eyewear frame (Model: YD1452 C2 (Tiger Black)). Product Code: MRM-070. Specifications - Size: 53-21-145, Stock Memo: 3no(2). Frame Material: Acetate, Shape: Rectangle, Color Tone: Tiger Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot YD1452 C2 (Tiger Black) (Tiger Tortoise, Size: 53-21-145) - Code: MRM-070",
+    "description": "Authentic Moscot eyewear frame (Model: YD1452 C2 (Tiger Black)). Product Code: MRM-070. Specifications — Category: Prescription Glasses, Size: 53-21-145, Frame Shape: Rectangle, Material: Handcrafted Acetate, Color: Tiger Tortoise. Stock Reference: 3no(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-070/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-070/01.webp",
+    "images": [
+      {
+        "id": "mrm-070-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-070/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-070/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-070-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-070/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-070/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-070-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-070/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-070/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-070-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-070/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-070/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 15,
-    "wholesale_price": 1050.0
+    "review_count": 15
   },
   {
     "id": 71,
@@ -2391,7 +4554,7 @@ export const realProducts = [
     "memo_no": "4no(2)",
     "box": "",
     "size": "54-20-145",
-    "price": 1900.0,
+    "price": 1900,
     "compare_price": 2470,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2399,20 +4562,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Rectangle",
     "frame_color": "Glossy Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Tom Ford FT1179 C001(Glossy Black) (Size: 54-20-145) - Product Code: MRM-071",
-    "description": "Authentic Tom Ford optical eyewear frame (Model: FT1179 C001(Glossy Black)). Product Code: MRM-071. Specifications - Size: 54-20-145, Stock Memo: 4no(2). Frame Material: Acetate, Shape: Rectangle, Color Tone: Glossy Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Tom Ford FT1179 C001(Glossy Black) (Glossy Black, Size: 54-20-145) - Code: MRM-071",
+    "description": "Authentic Tom Ford eyewear frame (Model: FT1179 C001(Glossy Black)). Product Code: MRM-071. Specifications — Category: Prescription Glasses, Size: 54-20-145, Frame Shape: Rectangle, Material: Handcrafted Acetate, Color: Glossy Black. Stock Reference: 4no(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-071/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-071/01.webp",
+    "images": [
+      {
+        "id": "mrm-071-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-071/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-071/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-071-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-071/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-071/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-071-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-071/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-071/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-071-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-071/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-071/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 28,
-    "wholesale_price": 950.0
+    "review_count": 28
   },
   {
     "id": 72,
@@ -2425,7 +4617,7 @@ export const realProducts = [
     "memo_no": "4no(2)",
     "box": "",
     "size": "50-19-145",
-    "price": 1900.0,
+    "price": 1900,
     "compare_price": 2470,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2433,20 +4625,56 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Titanium & Metal",
+    "frame_material": "Acetate & Metal",
     "frame_shape": "Rectangle",
-    "frame_color": "Glossy black",
+    "frame_color": "Glossy Black & Gold",
     "status": "active",
     "featured": true,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Balmain 120509 J(Glossy black)Gold Strip (Size: 50-19-145) - Product Code: MRM-072",
-    "description": "Authentic Balmain optical eyewear frame (Model: 120509 J(Glossy black)Gold Strip). Product Code: MRM-072. Specifications - Size: 50-19-145, Stock Memo: 4no(2). Frame Material: Titanium & Metal, Shape: Rectangle, Color Tone: Glossy black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Balmain 120509 J(Glossy black)Gold Strip (Glossy Black & Gold, Size: 50-19-145) - Code: MRM-072",
+    "description": "Authentic Balmain eyewear frame (Model: 120509 J(Glossy black)Gold Strip). Product Code: MRM-072. Specifications — Category: Prescription Glasses, Size: 50-19-145, Frame Shape: Rectangle, Material: Acetate & Metal, Color: Glossy Black & Gold. Stock Reference: 4no(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-072/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-072/01.webp",
+    "images": [
+      {
+        "id": "mrm-072-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-072/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-072/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-072-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-072/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-072/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-072-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-072/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-072/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-072-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-072/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-072/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-072-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-072/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-072/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 41,
-    "wholesale_price": 950.0
+    "review_count": 41
   },
   {
     "id": 73,
@@ -2459,7 +4687,7 @@ export const realProducts = [
     "memo_no": "6no(9)",
     "box": "",
     "size": "53-17-148",
-    "price": 560.0,
+    "price": 560,
     "compare_price": 728,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2467,20 +4695,63 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Rectangle",
-    "frame_color": "Transparent",
+    "frame_color": "Transparent Gray",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot 2704 (Transparent) (Size: 53-17-148) - Product Code: MRM-073",
-    "description": "Authentic Moscot optical eyewear frame (Model: 2704 (Transparent)). Product Code: MRM-073. Specifications - Size: 53-17-148, Stock Memo: 6no(9). Frame Material: Acetate, Shape: Rectangle, Color Tone: Transparent. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot 2704 (Transparent) (Transparent Gray, Size: 53-17-148) - Code: MRM-073",
+    "description": "Authentic Moscot eyewear frame (Model: 2704 (Transparent)). Product Code: MRM-073. Specifications — Category: Prescription Glasses, Size: 53-17-148, Frame Shape: Rectangle, Material: Handcrafted Acetate, Color: Transparent Gray. Stock Reference: 6no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/01.webp",
+    "images": [
+      {
+        "id": "mrm-073-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-073-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-073-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-073-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-073-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-073-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-073/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 9,
-    "wholesale_price": 280.0
+    "review_count": 9
   },
   {
     "id": 74,
@@ -2493,7 +4764,7 @@ export const realProducts = [
     "memo_no": "6no(9)",
     "box": "",
     "size": "54-19-149",
-    "price": 560.0,
+    "price": 560,
     "compare_price": 728,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2501,20 +4772,56 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Mad Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Navigator",
+    "frame_color": "Matte Black",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot BY002(Mad Black) (Size: 54-19-149) - Product Code: MRM-074",
-    "description": "Authentic Moscot optical eyewear frame (Model: BY002(Mad Black)). Product Code: MRM-074. Specifications - Size: 54-19-149, Stock Memo: 6no(9). Frame Material: Acetate, Shape: Rectangle, Color Tone: Mad Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot BY002(Mad Black) (Matte Black, Size: 54-19-149) - Code: MRM-074",
+    "description": "Authentic Moscot eyewear frame (Model: BY002(Mad Black)). Product Code: MRM-074. Specifications — Category: Prescription Glasses, Size: 54-19-149, Frame Shape: Navigator, Material: Handcrafted Acetate, Color: Matte Black. Stock Reference: 6no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-074/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-074/01.webp",
+    "images": [
+      {
+        "id": "mrm-074-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-074/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-074/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-074-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-074/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-074/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-074-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-074/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-074/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-074-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-074/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-074/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-074-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-074/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-074/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 22,
-    "wholesale_price": 280.0
+    "review_count": 22
   },
   {
     "id": 75,
@@ -2527,7 +4834,7 @@ export const realProducts = [
     "memo_no": "6no(9)",
     "box": "",
     "size": "52-18-145",
-    "price": 560.0,
+    "price": 560,
     "compare_price": 728,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2535,20 +4842,63 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Rectangle",
-    "frame_color": "Tiger Blackk",
+    "frame_color": "Tiger Tortoise",
     "status": "active",
     "featured": true,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Tom Ford 21058 (Tiger Blackk) (Size: 52-18-145) - Product Code: MRM-075",
-    "description": "Authentic Tom Ford optical eyewear frame (Model: 21058 (Tiger Blackk)). Product Code: MRM-075. Specifications - Size: 52-18-145, Stock Memo: 6no(9). Frame Material: Acetate, Shape: Rectangle, Color Tone: Tiger Blackk. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Tom Ford 21058 (Tiger Blackk) (Tiger Tortoise, Size: 52-18-145) - Code: MRM-075",
+    "description": "Authentic Tom Ford eyewear frame (Model: 21058 (Tiger Blackk)). Product Code: MRM-075. Specifications — Category: Prescription Glasses, Size: 52-18-145, Frame Shape: Rectangle, Material: Handcrafted Acetate, Color: Tiger Tortoise. Stock Reference: 6no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/01.webp",
+    "images": [
+      {
+        "id": "mrm-075-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-075-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-075-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-075-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-075-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-075-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-075/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 35,
-    "wholesale_price": 280.0
+    "review_count": 35
   },
   {
     "id": 76,
@@ -2561,7 +4911,7 @@ export const realProducts = [
     "memo_no": "6no(9)",
     "box": "",
     "size": "53-18-142",
-    "price": 560.0,
+    "price": 560,
     "compare_price": 728,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2569,20 +4919,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Rectangle",
     "frame_color": "Glossy Black",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot P83284(Glossy Black) (Size: 53-18-142) - Product Code: MRM-076",
-    "description": "Authentic Moscot optical eyewear frame (Model: P83284(Glossy Black)). Product Code: MRM-076. Specifications - Size: 53-18-142, Stock Memo: 6no(9). Frame Material: Acetate, Shape: Rectangle, Color Tone: Glossy Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot P83284(Glossy Black) (Glossy Black, Size: 53-18-142) - Code: MRM-076",
+    "description": "Authentic Moscot eyewear frame (Model: P83284(Glossy Black)). Product Code: MRM-076. Specifications — Category: Prescription Glasses, Size: 53-18-142, Frame Shape: Rectangle, Material: Handcrafted Acetate, Color: Glossy Black. Stock Reference: 6no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-076/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-076/01.webp",
+    "images": [
+      {
+        "id": "mrm-076-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-076/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-076/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-076-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-076/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-076/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-076-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-076/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-076/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-076-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-076/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-076/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 48,
-    "wholesale_price": 280.0
+    "review_count": 48
   },
   {
     "id": 77,
@@ -2595,7 +4974,7 @@ export const realProducts = [
     "memo_no": "6no(9)",
     "box": "",
     "size": "53-17-148",
-    "price": 560.0,
+    "price": 560,
     "compare_price": 728,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2603,20 +4982,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Rectangle",
     "frame_color": "Glossy Black",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot 2704(Glossy Black) (Size: 53-17-148) - Product Code: MRM-077",
-    "description": "Authentic Moscot optical eyewear frame (Model: 2704(Glossy Black)). Product Code: MRM-077. Specifications - Size: 53-17-148, Stock Memo: 6no(9). Frame Material: Acetate, Shape: Rectangle, Color Tone: Glossy Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot 2704(Glossy Black) (Glossy Black, Size: 53-17-148) - Code: MRM-077",
+    "description": "Authentic Moscot eyewear frame (Model: 2704(Glossy Black)). Product Code: MRM-077. Specifications — Category: Prescription Glasses, Size: 53-17-148, Frame Shape: Rectangle, Material: Handcrafted Acetate, Color: Glossy Black. Stock Reference: 6no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-077/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-077/01.webp",
+    "images": [
+      {
+        "id": "mrm-077-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-077/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-077/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-077-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-077/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-077/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-077-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-077/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-077/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-077-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-077/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-077/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 16,
-    "wholesale_price": 280.0
+    "review_count": 16
   },
   {
     "id": 78,
@@ -2629,7 +5037,7 @@ export const realProducts = [
     "memo_no": "6no(9)",
     "box": "",
     "size": "49-19-14",
-    "price": 560.0,
+    "price": 560,
     "compare_price": 728,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2637,20 +5045,63 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Glossy Brown",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Glossy Dark Brown",
     "status": "active",
     "featured": true,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot 8801(Glossy Brown) (Size: 49-19-14) - Product Code: MRM-078",
-    "description": "Authentic Moscot optical eyewear frame (Model: 8801(Glossy Brown)). Product Code: MRM-078. Specifications - Size: 49-19-14, Stock Memo: 6no(9). Frame Material: Acetate, Shape: Rectangle, Color Tone: Glossy Brown. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot 8801(Glossy Brown) (Glossy Dark Brown, Size: 49-19-14) - Code: MRM-078",
+    "description": "Authentic Moscot eyewear frame (Model: 8801(Glossy Brown)). Product Code: MRM-078. Specifications — Category: Prescription Glasses, Size: 49-19-14, Frame Shape: Square, Material: Handcrafted Acetate, Color: Glossy Dark Brown. Stock Reference: 6no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/01.webp",
+    "images": [
+      {
+        "id": "mrm-078-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-078-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-078-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-078-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-078-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-078-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-078/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 29,
-    "wholesale_price": 280.0
+    "review_count": 29
   },
   {
     "id": 79,
@@ -2663,7 +5114,7 @@ export const realProducts = [
     "memo_no": "6no(9)",
     "box": "",
     "size": "52-18-145",
-    "price": 560.0,
+    "price": 560,
     "compare_price": 728,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2671,20 +5122,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "TranspRENT Black",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Transparent Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Tom Ford 21057(TranspRENT Black) (Size: 52-18-145) - Product Code: MRM-079",
-    "description": "Authentic Tom Ford optical eyewear frame (Model: 21057(TranspRENT Black)). Product Code: MRM-079. Specifications - Size: 52-18-145, Stock Memo: 6no(9). Frame Material: Acetate, Shape: Rectangle, Color Tone: TranspRENT Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Tom Ford 21057(TranspRENT Black) (Transparent Black, Size: 52-18-145) - Code: MRM-079",
+    "description": "Authentic Tom Ford eyewear frame (Model: 21057(TranspRENT Black)). Product Code: MRM-079. Specifications — Category: Prescription Glasses, Size: 52-18-145, Frame Shape: Square, Material: Handcrafted Acetate, Color: Transparent Black. Stock Reference: 6no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-079/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-079/01.webp",
+    "images": [
+      {
+        "id": "mrm-079-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-079/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-079/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-079-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-079/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-079/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-079-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-079/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-079/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-079-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-079/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-079/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 42,
-    "wholesale_price": 280.0
+    "review_count": 42
   },
   {
     "id": 80,
@@ -2697,7 +5177,7 @@ export const realProducts = [
     "memo_no": "6no(9)",
     "box": "",
     "size": "54-19-149",
-    "price": 560.0,
+    "price": 560,
     "compare_price": 728,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2705,20 +5185,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Acetate",
-    "frame_shape": "Rectangle",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Navigator",
     "frame_color": "Glossy Black",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Moscot BY002(Glossy Black) (Size: 54-19-149) - Product Code: MRM-080",
-    "description": "Authentic Moscot optical eyewear frame (Model: BY002(Glossy Black)). Product Code: MRM-080. Specifications - Size: 54-19-149, Stock Memo: 6no(9). Frame Material: Acetate, Shape: Rectangle, Color Tone: Glossy Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Moscot BY002(Glossy Black) (Glossy Black, Size: 54-19-149) - Code: MRM-080",
+    "description": "Authentic Moscot eyewear frame (Model: BY002(Glossy Black)). Product Code: MRM-080. Specifications — Category: Prescription Glasses, Size: 54-19-149, Frame Shape: Navigator, Material: Handcrafted Acetate, Color: Glossy Black. Stock Reference: 6no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-080/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-080/01.webp",
+    "images": [
+      {
+        "id": "mrm-080-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-080/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-080/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-080-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-080/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-080/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-080-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-080/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-080/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-080-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-080/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-080/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 10,
-    "wholesale_price": 280.0
+    "review_count": 10
   },
   {
     "id": 81,
@@ -2731,28 +5240,57 @@ export const realProducts = [
     "memo_no": "11no(3)",
     "box": "",
     "size": "52-16-142",
-    "price": 360.0,
+    "price": 360,
     "compare_price": 468,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Titanium & Metal",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Cat Eye",
-    "frame_color": "Transparent Pink",
+    "frame_color": "Transparent Champagne Pink",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Titan 5704 C6(Transparent Pink) (Size: 52-16-142) - Product Code: MRM-081",
-    "description": "Authentic Titan optical eyewear frame (Model: 5704 C6(Transparent Pink)). Product Code: MRM-081. Specifications - Size: 52-16-142, Stock Memo: 11no(3). Frame Material: Titanium & Metal, Shape: Cat Eye, Color Tone: Transparent Pink. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Titan 5704 C6(Transparent Pink) (Transparent Champagne Pink, Size: 52-16-142) - Code: MRM-081",
+    "description": "Authentic Titan eyewear frame (Model: 5704 C6(Transparent Pink)). Product Code: MRM-081. Specifications — Category: Prescription Glasses, Size: 52-16-142, Frame Shape: Cat Eye, Material: Handcrafted Acetate, Color: Transparent Champagne Pink. Stock Reference: 11no(3). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-081/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-081/01.webp",
+    "images": [
+      {
+        "id": "mrm-081-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-081/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-081/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-081-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-081/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-081/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-081-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-081/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-081/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-081-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-081/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-081/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 23,
-    "wholesale_price": 180.0
+    "review_count": 23
   },
   {
     "id": 82,
@@ -2765,28 +5303,64 @@ export const realProducts = [
     "memo_no": "11no(3)",
     "box": "",
     "size": "52-16-142",
-    "price": 360.0,
+    "price": 360,
     "compare_price": 468,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Titanium & Metal",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Cat Eye",
-    "frame_color": "Brown",
+    "frame_color": "Tortoise Brown",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Titan 5704 C6(Brown) (Size: 52-16-142) - Product Code: MRM-082",
-    "description": "Authentic Titan optical eyewear frame (Model: 5704 C6(Brown)). Product Code: MRM-082. Specifications - Size: 52-16-142, Stock Memo: 11no(3). Frame Material: Titanium & Metal, Shape: Cat Eye, Color Tone: Brown. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Titan 5704 C6(Brown) (Tortoise Brown, Size: 52-16-142) - Code: MRM-082",
+    "description": "Authentic Titan eyewear frame (Model: 5704 C6(Brown)). Product Code: MRM-082. Specifications — Category: Prescription Glasses, Size: 52-16-142, Frame Shape: Cat Eye, Material: Handcrafted Acetate, Color: Tortoise Brown. Stock Reference: 11no(3). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-082/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-082/01.webp",
+    "images": [
+      {
+        "id": "mrm-082-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-082/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-082/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-082-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-082/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-082/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-082-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-082/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-082/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-082-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-082/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-082/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-082-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-082/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-082/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 36,
-    "wholesale_price": 180.0
+    "review_count": 36
   },
   {
     "id": 83,
@@ -2799,28 +5373,57 @@ export const realProducts = [
     "memo_no": "11no(3)",
     "box": "",
     "size": "50-18-143",
-    "price": 360.0,
+    "price": 360,
     "compare_price": 468,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Titanium & Metal",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Cat Eye",
-    "frame_color": "pink",
+    "frame_color": "Translucent Blush Pink",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Titan 2003 C3(pink) (Size: 50-18-143) - Product Code: MRM-083",
-    "description": "Authentic Titan optical eyewear frame (Model: 2003 C3(pink)). Product Code: MRM-083. Specifications - Size: 50-18-143, Stock Memo: 11no(3). Frame Material: Titanium & Metal, Shape: Cat Eye, Color Tone: pink. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Titan 2003 C3(pink) (Translucent Blush Pink, Size: 50-18-143) - Code: MRM-083",
+    "description": "Authentic Titan eyewear frame (Model: 2003 C3(pink)). Product Code: MRM-083. Specifications — Category: Prescription Glasses, Size: 50-18-143, Frame Shape: Cat Eye, Material: Handcrafted Acetate, Color: Translucent Blush Pink. Stock Reference: 11no(3). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-083/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-083/01.webp",
+    "images": [
+      {
+        "id": "mrm-083-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-083/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-083/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-083-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-083/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-083/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-083-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-083/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-083/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-083-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-083/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-083/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 49,
-    "wholesale_price": 180.0
+    "review_count": 49
   },
   {
     "id": 84,
@@ -2833,7 +5436,7 @@ export const realProducts = [
     "memo_no": "8no(9)",
     "box": "",
     "size": "52-16-143",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2841,20 +5444,42 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Wood & Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Wooden Olive",
+    "frame_material": "Natural Wood & Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Olive Wood",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Balenciaga 5183(Wooden Olive) (Size: 52-16-143) - Product Code: MRM-084",
-    "description": "Authentic Balenciaga optical eyewear frame (Model: 5183(Wooden Olive)). Product Code: MRM-084. Specifications - Size: 52-16-143, Stock Memo: 8no(9). Frame Material: Wood & Acetate, Shape: Rectangle, Color Tone: Wooden Olive. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Balenciaga 5183(Wooden Olive) (Olive Wood, Size: 52-16-143) - Code: MRM-084",
+    "description": "Authentic Balenciaga eyewear frame (Model: 5183(Wooden Olive)). Product Code: MRM-084. Specifications — Category: Prescription Glasses, Size: 52-16-143, Frame Shape: Square, Material: Natural Wood & Acetate, Color: Olive Wood. Stock Reference: 8no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-084/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-084/01.webp",
+    "images": [
+      {
+        "id": "mrm-084-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-084/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-084/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-084-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-084/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-084/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-084-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-084/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-084/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 17,
-    "wholesale_price": 260.0
+    "review_count": 17
   },
   {
     "id": 85,
@@ -2867,7 +5492,7 @@ export const realProducts = [
     "memo_no": "8no(9)",
     "box": "",
     "size": "49-21-146",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2875,20 +5500,70 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Wood & Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Wooden Glossy T Black",
+    "frame_material": "Natural Wood & Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Translucent Smoke Wood",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Montblanc 570876(Wooden Glossy T Black) (Size: 49-21-146) - Product Code: MRM-085",
-    "description": "Authentic Montblanc optical eyewear frame (Model: 570876(Wooden Glossy T Black)). Product Code: MRM-085. Specifications - Size: 49-21-146, Stock Memo: 8no(9). Frame Material: Wood & Acetate, Shape: Rectangle, Color Tone: Wooden Glossy T Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Montblanc 570876(Wooden Glossy T Black) (Translucent Smoke Wood, Size: 49-21-146) - Code: MRM-085",
+    "description": "Authentic Montblanc eyewear frame (Model: 570876(Wooden Glossy T Black)). Product Code: MRM-085. Specifications — Category: Prescription Glasses, Size: 49-21-146, Frame Shape: Square, Material: Natural Wood & Acetate, Color: Translucent Smoke Wood. Stock Reference: 8no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/01.webp",
+    "images": [
+      {
+        "id": "mrm-085-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-085-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-085-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-085-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-085-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-085-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      },
+      {
+        "id": "mrm-085-7",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/07.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-085/07.webp",
+        "is_primary": false,
+        "sort_order": 6
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 30,
-    "wholesale_price": 260.0
+    "review_count": 30
   },
   {
     "id": 86,
@@ -2901,7 +5576,7 @@ export const realProducts = [
     "memo_no": "8no(9)",
     "box": "",
     "size": "50-20-148",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2909,20 +5584,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Wood & Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Wooden Trans Matt",
+    "frame_material": "Natural Wood & Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Translucent Gray Wood",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "MIU MIU 5191(Wooden Trans Matt) (Size: 50-20-148) - Product Code: MRM-086",
-    "description": "Authentic MIU MIU optical eyewear frame (Model: 5191(Wooden Trans Matt)). Product Code: MRM-086. Specifications - Size: 50-20-148, Stock Memo: 8no(9). Frame Material: Wood & Acetate, Shape: Rectangle, Color Tone: Wooden Trans Matt. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "MIU MIU 5191(Wooden Trans Matt) (Translucent Gray Wood, Size: 50-20-148) - Code: MRM-086",
+    "description": "Authentic MIU MIU eyewear frame (Model: 5191(Wooden Trans Matt)). Product Code: MRM-086. Specifications — Category: Prescription Glasses, Size: 50-20-148, Frame Shape: Square, Material: Natural Wood & Acetate, Color: Translucent Gray Wood. Stock Reference: 8no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-086/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-086/01.webp",
+    "images": [
+      {
+        "id": "mrm-086-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-086/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-086/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-086-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-086/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-086/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-086-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-086/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-086/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-086-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-086/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-086/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 43,
-    "wholesale_price": 260.0
+    "review_count": 43
   },
   {
     "id": 87,
@@ -2935,7 +5639,7 @@ export const realProducts = [
     "memo_no": "8no(9)",
     "box": "",
     "size": "48-23-146",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2943,20 +5647,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Wood & Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Wooden T Glossy Black",
+    "frame_material": "Natural Wood & Acetate",
+    "frame_shape": "Round",
+    "frame_color": "Translucent Smoke Wood",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Montblanc 278876 C2(Wooden T Glossy Black) (Size: 48-23-146) - Product Code: MRM-087",
-    "description": "Authentic Montblanc optical eyewear frame (Model: 278876 C2(Wooden T Glossy Black)). Product Code: MRM-087. Specifications - Size: 48-23-146, Stock Memo: 8no(9). Frame Material: Wood & Acetate, Shape: Rectangle, Color Tone: Wooden T Glossy Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Montblanc 278876 C2(Wooden T Glossy Black) (Translucent Smoke Wood, Size: 48-23-146) - Code: MRM-087",
+    "description": "Authentic Montblanc eyewear frame (Model: 278876 C2(Wooden T Glossy Black)). Product Code: MRM-087. Specifications — Category: Prescription Glasses, Size: 48-23-146, Frame Shape: Round, Material: Natural Wood & Acetate, Color: Translucent Smoke Wood. Stock Reference: 8no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-087/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-087/01.webp",
+    "images": [
+      {
+        "id": "mrm-087-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-087/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-087/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-087-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-087/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-087/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-087-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-087/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-087/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-087-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-087/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-087/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 11,
-    "wholesale_price": 260.0
+    "review_count": 11
   },
   {
     "id": 88,
@@ -2969,7 +5702,7 @@ export const realProducts = [
     "memo_no": "8no(9)",
     "box": "",
     "size": "53-17-143",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -2977,20 +5710,49 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Wood & Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Wooden T Matt",
+    "frame_material": "Natural Wood & Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Amber Honey Wood",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Montblanc 5186(Wooden T Matt) (Size: 53-17-143) - Product Code: MRM-088",
-    "description": "Authentic Montblanc optical eyewear frame (Model: 5186(Wooden T Matt)). Product Code: MRM-088. Specifications - Size: 53-17-143, Stock Memo: 8no(9). Frame Material: Wood & Acetate, Shape: Rectangle, Color Tone: Wooden T Matt. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Montblanc 5186(Wooden T Matt) (Amber Honey Wood, Size: 53-17-143) - Code: MRM-088",
+    "description": "Authentic Montblanc eyewear frame (Model: 5186(Wooden T Matt)). Product Code: MRM-088. Specifications — Category: Prescription Glasses, Size: 53-17-143, Frame Shape: Square, Material: Natural Wood & Acetate, Color: Amber Honey Wood. Stock Reference: 8no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-088/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-088/01.webp",
+    "images": [
+      {
+        "id": "mrm-088-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-088/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-088/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-088-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-088/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-088/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-088-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-088/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-088/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-088-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-088/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-088/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 24,
-    "wholesale_price": 260.0
+    "review_count": 24
   },
   {
     "id": 89,
@@ -3003,7 +5765,7 @@ export const realProducts = [
     "memo_no": "8no(9)",
     "box": "",
     "size": "50-20-148",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -3011,20 +5773,70 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Wood & Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Wooden T White Matt",
+    "frame_material": "Natural Wood & Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Frosted White Wood",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "MIU MIU 5191(Wooden T White Matt) (Size: 50-20-148) - Product Code: MRM-089",
-    "description": "Authentic MIU MIU optical eyewear frame (Model: 5191(Wooden T White Matt)). Product Code: MRM-089. Specifications - Size: 50-20-148, Stock Memo: 8no(9). Frame Material: Wood & Acetate, Shape: Rectangle, Color Tone: Wooden T White Matt. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "MIU MIU 5191(Wooden T White Matt) (Frosted White Wood, Size: 50-20-148) - Code: MRM-089",
+    "description": "Authentic MIU MIU eyewear frame (Model: 5191(Wooden T White Matt)). Product Code: MRM-089. Specifications — Category: Prescription Glasses, Size: 50-20-148, Frame Shape: Square, Material: Natural Wood & Acetate, Color: Frosted White Wood. Stock Reference: 8no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/01.webp",
+    "images": [
+      {
+        "id": "mrm-089-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-089-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-089-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-089-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-089-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-089-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      },
+      {
+        "id": "mrm-089-7",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/07.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-089/07.webp",
+        "is_primary": false,
+        "sort_order": 6
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 37,
-    "wholesale_price": 260.0
+    "review_count": 37
   },
   {
     "id": 90,
@@ -3037,7 +5849,7 @@ export const realProducts = [
     "memo_no": "8no(9)",
     "box": "",
     "size": "49-22-146",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -3045,20 +5857,56 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Wood & Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "wooden black matt",
+    "frame_material": "Natural Wood & Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Matte Black Wood",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Local HB2708 C2(wooden black matt) (Size: 49-22-146) - Product Code: MRM-090",
-    "description": "Authentic Local optical eyewear frame (Model: HB2708 C2(wooden black matt)). Product Code: MRM-090. Specifications - Size: 49-22-146, Stock Memo: 8no(9). Frame Material: Wood & Acetate, Shape: Rectangle, Color Tone: wooden black matt. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Local HB2708 C2(wooden black matt) (Matte Black Wood, Size: 49-22-146) - Code: MRM-090",
+    "description": "Authentic Local eyewear frame (Model: HB2708 C2(wooden black matt)). Product Code: MRM-090. Specifications — Category: Prescription Glasses, Size: 49-22-146, Frame Shape: Square, Material: Natural Wood & Acetate, Color: Matte Black Wood. Stock Reference: 8no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-090/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-090/01.webp",
+    "images": [
+      {
+        "id": "mrm-090-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-090/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-090/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-090-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-090/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-090/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-090-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-090/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-090/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-090-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-090/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-090/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-090-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-090/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-090/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 5,
-    "wholesale_price": 260.0
+    "review_count": 5
   },
   {
     "id": 91,
@@ -3071,7 +5919,7 @@ export const realProducts = [
     "memo_no": "8no(9)",
     "box": "",
     "size": "51-23-146",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
@@ -3079,20 +5927,42 @@ export const realProducts = [
     "category_name": "Prescription Glasses",
     "category_slug": "prescription-glasses",
     "gender": "unisex",
-    "frame_material": "Wood & Acetate",
-    "frame_shape": "Rectangle",
-    "frame_color": "Wooden Glossy Black",
+    "frame_material": "Natural Wood & Acetate",
+    "frame_shape": "Square",
+    "frame_color": "Glossy Black Wood",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Montblanc 571876 C5(Wooden Glossy Black) (Size: 51-23-146) - Product Code: MRM-091",
-    "description": "Authentic Montblanc optical eyewear frame (Model: 571876 C5(Wooden Glossy Black)). Product Code: MRM-091. Specifications - Size: 51-23-146, Stock Memo: 8no(9). Frame Material: Wood & Acetate, Shape: Rectangle, Color Tone: Wooden Glossy Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Montblanc 571876 C5(Wooden Glossy Black) (Glossy Black Wood, Size: 51-23-146) - Code: MRM-091",
+    "description": "Authentic Montblanc eyewear frame (Model: 571876 C5(Wooden Glossy Black)). Product Code: MRM-091. Specifications — Category: Prescription Glasses, Size: 51-23-146, Frame Shape: Square, Material: Natural Wood & Acetate, Color: Glossy Black Wood. Stock Reference: 8no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-091/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-091/01.webp",
+    "images": [
+      {
+        "id": "mrm-091-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-091/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-091/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-091-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-091/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-091/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-091-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-091/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-091/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 18,
-    "wholesale_price": 260.0
+    "review_count": 18
   },
   {
     "id": 92,
@@ -3105,28 +5975,50 @@ export const realProducts = [
     "memo_no": "8no(9)",
     "box": "",
     "size": "48-23-146",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Wood & Acetate",
-    "frame_shape": "Cat Eye",
-    "frame_color": "Wooden Glossy White",
+    "frame_material": "Natural Wood & Acetate",
+    "frame_shape": "Round",
+    "frame_color": "Crystal Clear & Wood",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Montblanc 278876 C1(Wooden Glossy White) (Size: 48-23-146) - Product Code: MRM-092",
-    "description": "Authentic Montblanc optical eyewear frame (Model: 278876 C1(Wooden Glossy White)). Product Code: MRM-092. Specifications - Size: 48-23-146, Stock Memo: 8no(9). Frame Material: Wood & Acetate, Shape: Cat Eye, Color Tone: Wooden Glossy White. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Montblanc 278876 C1(Wooden Glossy White) (Crystal Clear & Wood, Size: 48-23-146) - Code: MRM-092",
+    "description": "Authentic Montblanc eyewear frame (Model: 278876 C1(Wooden Glossy White)). Product Code: MRM-092. Specifications — Category: Prescription Glasses, Size: 48-23-146, Frame Shape: Round, Material: Natural Wood & Acetate, Color: Crystal Clear & Wood. Stock Reference: 8no(9). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-092/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-092/01.webp",
+    "images": [
+      {
+        "id": "mrm-092-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-092/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-092/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-092-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-092/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-092/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-092-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-092/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-092/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 31,
-    "wholesale_price": 260.0
+    "review_count": 31
   },
   {
     "id": 93,
@@ -3139,28 +6031,50 @@ export const realProducts = [
     "memo_no": "12no(3)",
     "box": "",
     "size": "51-17-141",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Cat Eye",
-    "frame_color": "Glossy Blown Pink",
+    "frame_color": "Glossy Champagne Pink",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Tiffany 3301(Glossy Blown Pink) (Size: 51-17-141) - Product Code: MRM-093",
-    "description": "Authentic Tiffany optical eyewear frame (Model: 3301(Glossy Blown Pink)). Product Code: MRM-093. Specifications - Size: 51-17-141, Stock Memo: 12no(3). Frame Material: Acetate, Shape: Cat Eye, Color Tone: Glossy Blown Pink. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Tiffany 3301(Glossy Blown Pink) (Glossy Champagne Pink, Size: 51-17-141) - Code: MRM-093",
+    "description": "Authentic Tiffany eyewear frame (Model: 3301(Glossy Blown Pink)). Product Code: MRM-093. Specifications — Category: Prescription Glasses, Size: 51-17-141, Frame Shape: Cat Eye, Material: Handcrafted Acetate, Color: Glossy Champagne Pink. Stock Reference: 12no(3). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-093/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-093/01.webp",
+    "images": [
+      {
+        "id": "mrm-093-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-093/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-093/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-093-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-093/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-093/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-093-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-093/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-093/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 44,
-    "wholesale_price": 260.0
+    "review_count": 44
   },
   {
     "id": 94,
@@ -3173,28 +6087,50 @@ export const realProducts = [
     "memo_no": "12no(3)",
     "box": "samebox 82-101",
     "size": "51-17-141",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Cat Eye",
-    "frame_color": "Glossy Trans Black",
+    "frame_color": "Glossy Transparent Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Tiffany 3301(Glossy Trans Black) (Size: 51-17-141) - Product Code: MRM-094",
-    "description": "Authentic Tiffany optical eyewear frame (Model: 3301(Glossy Trans Black)). Product Code: MRM-094. Specifications - Size: 51-17-141, Stock Memo: 12no(3), Box Ref: samebox 82-101. Frame Material: Acetate, Shape: Cat Eye, Color Tone: Glossy Trans Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Tiffany 3301(Glossy Trans Black) (Glossy Transparent Black, Size: 51-17-141) - Code: MRM-094",
+    "description": "Authentic Tiffany eyewear frame (Model: 3301(Glossy Trans Black)). Product Code: MRM-094. Specifications — Category: Prescription Glasses, Size: 51-17-141, Frame Shape: Cat Eye, Material: Handcrafted Acetate, Color: Glossy Transparent Black. Stock Reference: 12no(3). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-094/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-094/01.webp",
+    "images": [
+      {
+        "id": "mrm-094-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-094/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-094/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-094-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-094/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-094/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-094-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-094/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-094/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 12,
-    "wholesale_price": 260.0
+    "review_count": 12
   },
   {
     "id": 95,
@@ -3207,28 +6143,50 @@ export const realProducts = [
     "memo_no": "12no(3)",
     "box": "F",
     "size": "51-17-141",
-    "price": 520.0,
+    "price": 520,
     "compare_price": 676,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Acetate",
+    "frame_material": "Handcrafted Acetate",
     "frame_shape": "Cat Eye",
-    "frame_color": "Glossy Trans pink",
+    "frame_color": "Glossy Transparent Pink",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Tiffany 3301(Glossy Trans pink) (Size: 51-17-141) - Product Code: MRM-095",
-    "description": "Authentic Tiffany optical eyewear frame (Model: 3301(Glossy Trans pink)). Product Code: MRM-095. Specifications - Size: 51-17-141, Stock Memo: 12no(3), Box Ref: F. Frame Material: Acetate, Shape: Cat Eye, Color Tone: Glossy Trans pink. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Tiffany 3301(Glossy Trans pink) (Glossy Transparent Pink, Size: 51-17-141) - Code: MRM-095",
+    "description": "Authentic Tiffany eyewear frame (Model: 3301(Glossy Trans pink)). Product Code: MRM-095. Specifications — Category: Prescription Glasses, Size: 51-17-141, Frame Shape: Cat Eye, Material: Handcrafted Acetate, Color: Glossy Transparent Pink. Stock Reference: 12no(3). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-095/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-095/01.webp",
+    "images": [
+      {
+        "id": "mrm-095-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-095/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-095/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-095-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-095/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-095/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-095-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-095/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-095/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 25,
-    "wholesale_price": 260.0
+    "review_count": 25
   },
   {
     "id": 96,
@@ -3241,28 +6199,50 @@ export const realProducts = [
     "memo_no": "9no(6)",
     "box": "",
     "size": "49-17-147",
-    "price": 260.0,
+    "price": 260,
     "compare_price": 338,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Titanium & Metal",
-    "frame_shape": "Cat Eye",
-    "frame_color": "Glossy Blue",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Round",
+    "frame_color": "Glossy Ice Blue",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Titan 2425(Glossy Blue) (Size: 49-17-147) - Product Code: MRM-096",
-    "description": "Authentic Titan optical eyewear frame (Model: 2425(Glossy Blue)). Product Code: MRM-096. Specifications - Size: 49-17-147, Stock Memo: 9no(6). Frame Material: Titanium & Metal, Shape: Cat Eye, Color Tone: Glossy Blue. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Titan 2425(Glossy Blue) (Glossy Ice Blue, Size: 49-17-147) - Code: MRM-096",
+    "description": "Authentic Titan eyewear frame (Model: 2425(Glossy Blue)). Product Code: MRM-096. Specifications — Category: Prescription Glasses, Size: 49-17-147, Frame Shape: Round, Material: Handcrafted Acetate, Color: Glossy Ice Blue. Stock Reference: 9no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-096/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-096/01.webp",
+    "images": [
+      {
+        "id": "mrm-096-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-096/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-096/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-096-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-096/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-096/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-096-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-096/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-096/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 38,
-    "wholesale_price": 130.0
+    "review_count": 38
   },
   {
     "id": 97,
@@ -3275,28 +6255,64 @@ export const realProducts = [
     "memo_no": "9no(6)",
     "box": "",
     "size": "50-18-139",
-    "price": 260.0,
+    "price": 260,
     "compare_price": 338,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Titanium & Metal",
-    "frame_shape": "Cat Eye",
-    "frame_color": "Glossy pink",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Geometric",
+    "frame_color": "Glossy Pink",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Titan 2502(Glossy pink) (Size: 50-18-139) - Product Code: MRM-097",
-    "description": "Authentic Titan optical eyewear frame (Model: 2502(Glossy pink)). Product Code: MRM-097. Specifications - Size: 50-18-139, Stock Memo: 9no(6). Frame Material: Titanium & Metal, Shape: Cat Eye, Color Tone: Glossy pink. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Titan 2502(Glossy pink) (Glossy Pink, Size: 50-18-139) - Code: MRM-097",
+    "description": "Authentic Titan eyewear frame (Model: 2502(Glossy pink)). Product Code: MRM-097. Specifications — Category: Prescription Glasses, Size: 50-18-139, Frame Shape: Geometric, Material: Handcrafted Acetate, Color: Glossy Pink. Stock Reference: 9no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-097/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-097/01.webp",
+    "images": [
+      {
+        "id": "mrm-097-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-097/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-097/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-097-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-097/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-097/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-097-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-097/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-097/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-097-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-097/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-097/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-097-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-097/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-097/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 6,
-    "wholesale_price": 130.0
+    "review_count": 6
   },
   {
     "id": 98,
@@ -3309,28 +6325,64 @@ export const realProducts = [
     "memo_no": "9no(6)",
     "box": "",
     "size": "51-18-142",
-    "price": 260.0,
+    "price": 260,
     "compare_price": 338,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Titanium & Metal",
-    "frame_shape": "Cat Eye",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Geometric",
     "frame_color": "Glossy Gray",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Titan 2511(Glossy Gray) (Size: 51-18-142) - Product Code: MRM-098",
-    "description": "Authentic Titan optical eyewear frame (Model: 2511(Glossy Gray)). Product Code: MRM-098. Specifications - Size: 51-18-142, Stock Memo: 9no(6). Frame Material: Titanium & Metal, Shape: Cat Eye, Color Tone: Glossy Gray. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Titan 2511(Glossy Gray) (Glossy Gray, Size: 51-18-142) - Code: MRM-098",
+    "description": "Authentic Titan eyewear frame (Model: 2511(Glossy Gray)). Product Code: MRM-098. Specifications — Category: Prescription Glasses, Size: 51-18-142, Frame Shape: Geometric, Material: Handcrafted Acetate, Color: Glossy Gray. Stock Reference: 9no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-098/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-098/01.webp",
+    "images": [
+      {
+        "id": "mrm-098-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-098/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-098/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-098-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-098/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-098/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-098-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-098/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-098/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-098-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-098/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-098/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-098-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-098/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-098/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 19,
-    "wholesale_price": 130.0
+    "review_count": 19
   },
   {
     "id": 99,
@@ -3343,28 +6395,57 @@ export const realProducts = [
     "memo_no": "9no(6)",
     "box": "",
     "size": "49-17-147",
-    "price": 260.0,
+    "price": 260,
     "compare_price": 338,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Titanium & Metal",
-    "frame_shape": "Cat Eye",
-    "frame_color": "Red Flower",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Round",
+    "frame_color": "Red Floral",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Titan 2425(Red Flower) (Size: 49-17-147) - Product Code: MRM-099",
-    "description": "Authentic Titan optical eyewear frame (Model: 2425(Red Flower)). Product Code: MRM-099. Specifications - Size: 49-17-147, Stock Memo: 9no(6). Frame Material: Titanium & Metal, Shape: Cat Eye, Color Tone: Red Flower. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Titan 2425(Red Flower) (Red Floral, Size: 49-17-147) - Code: MRM-099",
+    "description": "Authentic Titan eyewear frame (Model: 2425(Red Flower)). Product Code: MRM-099. Specifications — Category: Prescription Glasses, Size: 49-17-147, Frame Shape: Round, Material: Handcrafted Acetate, Color: Red Floral. Stock Reference: 9no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-099/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-099/01.webp",
+    "images": [
+      {
+        "id": "mrm-099-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-099/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-099/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-099-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-099/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-099/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-099-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-099/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-099/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-099-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-099/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-099/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 32,
-    "wholesale_price": 130.0
+    "review_count": 32
   },
   {
     "id": 100,
@@ -3377,28 +6458,71 @@ export const realProducts = [
     "memo_no": "9no(6)",
     "box": "",
     "size": "43-19-140",
-    "price": 260.0,
+    "price": 260,
     "compare_price": 338,
     "stock": 1,
     "low_stock_threshold": 1,
-    "category_id": 5,
-    "category_name": "Women",
-    "category_slug": "women",
+    "category_id": 2,
+    "category_name": "Prescription Glasses",
+    "category_slug": "prescription-glasses",
     "gender": "women",
-    "frame_material": "Titanium & Metal",
-    "frame_shape": "Cat Eye",
-    "frame_color": "Glossy Trans Pink",
+    "frame_material": "Handcrafted Acetate",
+    "frame_shape": "Round",
+    "frame_color": "Glossy Transparent Pink",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Titan LD2413(Glossy Trans Pink) (Size: 43-19-140) - Product Code: MRM-100",
-    "description": "Authentic Titan optical eyewear frame (Model: LD2413(Glossy Trans Pink)). Product Code: MRM-100. Specifications - Size: 43-19-140, Stock Memo: 9no(6). Frame Material: Titanium & Metal, Shape: Cat Eye, Color Tone: Glossy Trans Pink. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Titan LD2413(Glossy Trans Pink) (Glossy Transparent Pink, Size: 43-19-140) - Code: MRM-100",
+    "description": "Authentic Titan eyewear frame (Model: LD2413(Glossy Trans Pink)). Product Code: MRM-100. Specifications — Category: Prescription Glasses, Size: 43-19-140, Frame Shape: Round, Material: Handcrafted Acetate, Color: Glossy Transparent Pink. Stock Reference: 9no(6). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/01.webp",
+    "images": [
+      {
+        "id": "mrm-100-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-100-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-100-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      },
+      {
+        "id": "mrm-100-4",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/04.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/04.webp",
+        "is_primary": false,
+        "sort_order": 3
+      },
+      {
+        "id": "mrm-100-5",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/05.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/05.webp",
+        "is_primary": false,
+        "sort_order": 4
+      },
+      {
+        "id": "mrm-100-6",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/06.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-100/06.webp",
+        "is_primary": false,
+        "sort_order": 5
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 45,
-    "wholesale_price": 130.0
+    "review_count": 45
   },
   {
     "id": 101,
@@ -3411,28 +6535,43 @@ export const realProducts = [
     "memo_no": "28no(8)",
     "box": "",
     "size": "48-17-136",
-    "price": 500.0,
+    "price": 500,
     "compare_price": 650,
     "stock": 1,
     "low_stock_threshold": 1,
     "category_id": 7,
-    "category_name": "Kids",
+    "category_name": "Kids Eyewear",
     "category_slug": "kids",
     "gender": "kids",
-    "frame_material": "TR90 Flexible",
+    "frame_material": "TR90 Flexible Kids",
     "frame_shape": "Round",
-    "frame_color": "Cyan",
+    "frame_color": "Translucent Cyan",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Adidas ZC1112 C9 (Cyan) (Size: 48-17-136) - Product Code: MRM-101",
-    "description": "Authentic Adidas optical eyewear frame (Model: ZC1112 C9 (Cyan)). Product Code: MRM-101. Specifications - Size: 48-17-136, Stock Memo: 28no(8). Frame Material: TR90 Flexible, Shape: Round, Color Tone: Cyan. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Adidas ZC1112 C9 (Cyan) (Translucent Cyan, Size: 48-17-136) - Code: MRM-101",
+    "description": "Authentic Adidas eyewear frame (Model: ZC1112 C9 (Cyan)). Product Code: MRM-101. Specifications — Category: Kids Eyewear, Size: 48-17-136, Frame Shape: Round, Material: TR90 Flexible Kids, Color: Translucent Cyan. Stock Reference: 28no(8). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-101/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-101/01.webp",
+    "images": [
+      {
+        "id": "mrm-101-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-101/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-101/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-101-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-101/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-101/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 13,
-    "wholesale_price": 250.0
+    "review_count": 13
   },
   {
     "id": 102,
@@ -3445,28 +6584,50 @@ export const realProducts = [
     "memo_no": "28no(8)",
     "box": "",
     "size": "45-15-135",
-    "price": 500.0,
+    "price": 500,
     "compare_price": 650,
     "stock": 1,
     "low_stock_threshold": 1,
     "category_id": 7,
-    "category_name": "Kids",
+    "category_name": "Kids Eyewear",
     "category_slug": "kids",
     "gender": "kids",
-    "frame_material": "TR90 Flexible",
+    "frame_material": "TR90 Flexible Kids",
     "frame_shape": "Round",
-    "frame_color": "Purple",
+    "frame_color": "Translucent Purple",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Local Q014 C3 (Purple) (Size: 45-15-135) - Product Code: MRM-102",
-    "description": "Authentic Local optical eyewear frame (Model: Q014 C3 (Purple)). Product Code: MRM-102. Specifications - Size: 45-15-135, Stock Memo: 28no(8). Frame Material: TR90 Flexible, Shape: Round, Color Tone: Purple. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Local Q014 C3 (Purple) (Translucent Purple, Size: 45-15-135) - Code: MRM-102",
+    "description": "Authentic Local eyewear frame (Model: Q014 C3 (Purple)). Product Code: MRM-102. Specifications — Category: Kids Eyewear, Size: 45-15-135, Frame Shape: Round, Material: TR90 Flexible Kids, Color: Translucent Purple. Stock Reference: 28no(8). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-102/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-102/01.webp",
+    "images": [
+      {
+        "id": "mrm-102-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-102/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-102/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-102-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-102/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-102/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-102-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-102/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-102/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 26,
-    "wholesale_price": 250.0
+    "review_count": 26
   },
   {
     "id": 103,
@@ -3479,28 +6640,43 @@ export const realProducts = [
     "memo_no": "28no(8)",
     "box": "Samebox 102-109",
     "size": "48-17-136",
-    "price": 500.0,
+    "price": 500,
     "compare_price": 650,
     "stock": 1,
     "low_stock_threshold": 1,
     "category_id": 7,
-    "category_name": "Kids",
+    "category_name": "Kids Eyewear",
     "category_slug": "kids",
     "gender": "kids",
-    "frame_material": "TR90 Flexible",
+    "frame_material": "TR90 Flexible Kids",
     "frame_shape": "Round",
-    "frame_color": "Pink",
+    "frame_color": "Translucent Pink",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Adidas ZC1112 C5 (Pink) (Size: 48-17-136) - Product Code: MRM-103",
-    "description": "Authentic Adidas optical eyewear frame (Model: ZC1112 C5 (Pink)). Product Code: MRM-103. Specifications - Size: 48-17-136, Stock Memo: 28no(8), Box Ref: Samebox 102-109. Frame Material: TR90 Flexible, Shape: Round, Color Tone: Pink. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Adidas ZC1112 C5 (Pink) (Translucent Pink, Size: 48-17-136) - Code: MRM-103",
+    "description": "Authentic Adidas eyewear frame (Model: ZC1112 C5 (Pink)). Product Code: MRM-103. Specifications — Category: Kids Eyewear, Size: 48-17-136, Frame Shape: Round, Material: TR90 Flexible Kids, Color: Translucent Pink. Stock Reference: 28no(8). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-103/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-103/01.webp",
+    "images": [
+      {
+        "id": "mrm-103-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-103/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-103/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-103-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-103/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-103/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 39,
-    "wholesale_price": 250.0
+    "review_count": 39
   },
   {
     "id": 104,
@@ -3513,28 +6689,43 @@ export const realProducts = [
     "memo_no": "28no(8)",
     "box": "G",
     "size": "48-17-136",
-    "price": 500.0,
+    "price": 500,
     "compare_price": 650,
     "stock": 1,
     "low_stock_threshold": 1,
     "category_id": 7,
-    "category_name": "Kids",
+    "category_name": "Kids Eyewear",
     "category_slug": "kids",
     "gender": "kids",
-    "frame_material": "TR90 Flexible",
+    "frame_material": "TR90 Flexible Kids",
     "frame_shape": "Round",
     "frame_color": "Baby Pink",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Adidas ZC1112 C4(Baby Pink) (Size: 48-17-136) - Product Code: MRM-104",
-    "description": "Authentic Adidas optical eyewear frame (Model: ZC1112 C4(Baby Pink)). Product Code: MRM-104. Specifications - Size: 48-17-136, Stock Memo: 28no(8), Box Ref: G. Frame Material: TR90 Flexible, Shape: Round, Color Tone: Baby Pink. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Adidas ZC1112 C4(Baby Pink) (Baby Pink, Size: 48-17-136) - Code: MRM-104",
+    "description": "Authentic Adidas eyewear frame (Model: ZC1112 C4(Baby Pink)). Product Code: MRM-104. Specifications — Category: Kids Eyewear, Size: 48-17-136, Frame Shape: Round, Material: TR90 Flexible Kids, Color: Baby Pink. Stock Reference: 28no(8). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-104/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-104/01.webp",
+    "images": [
+      {
+        "id": "mrm-104-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-104/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-104/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-104-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-104/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-104/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      }
+    ],
     "average_rating": "4.9",
-    "review_count": 7,
-    "wholesale_price": 250.0
+    "review_count": 7
   },
   {
     "id": 105,
@@ -3547,28 +6738,50 @@ export const realProducts = [
     "memo_no": "29no(2)",
     "box": "",
     "size": "46-17-130",
-    "price": 340.0,
+    "price": 340,
     "compare_price": 442,
     "stock": 1,
     "low_stock_threshold": 1,
     "category_id": 7,
-    "category_name": "Kids",
+    "category_name": "Kids Eyewear",
     "category_slug": "kids",
     "gender": "kids",
-    "frame_material": "TR90 Flexible",
+    "frame_material": "TR90 Flexible Kids",
     "frame_shape": "Round",
-    "frame_color": "Purple Black",
+    "frame_color": "Purple & Black",
     "status": "active",
     "featured": false,
     "bestseller": true,
     "new_arrival": true,
-    "short_description": "Hugo Boss BA-507 (Purple Black) (Size: 46-17-130) - Product Code: MRM-105",
-    "description": "Authentic Hugo Boss optical eyewear frame (Model: BA-507 (Purple Black)). Product Code: MRM-105. Specifications - Size: 46-17-130, Stock Memo: 29no(2). Frame Material: TR90 Flexible, Shape: Round, Color Tone: Purple Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Hugo Boss BA-507 (Purple Black) (Purple & Black, Size: 46-17-130) - Code: MRM-105",
+    "description": "Authentic Hugo Boss eyewear frame (Model: BA-507 (Purple Black)). Product Code: MRM-105. Specifications — Category: Kids Eyewear, Size: 46-17-130, Frame Shape: Round, Material: TR90 Flexible Kids, Color: Purple & Black. Stock Reference: 29no(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-105/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-105/01.webp",
+    "images": [
+      {
+        "id": "mrm-105-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-105/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-105/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-105-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-105/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-105/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-105-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-105/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-105/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.6",
-    "review_count": 20,
-    "wholesale_price": 170.0
+    "review_count": 20
   },
   {
     "id": 106,
@@ -3581,28 +6794,50 @@ export const realProducts = [
     "memo_no": "29no(2)",
     "box": "",
     "size": "47-16-130",
-    "price": 340.0,
+    "price": 340,
     "compare_price": 442,
     "stock": 1,
     "low_stock_threshold": 1,
     "category_id": 7,
-    "category_name": "Kids",
+    "category_name": "Kids Eyewear",
     "category_slug": "kids",
     "gender": "kids",
-    "frame_material": "TR90 Flexible",
-    "frame_shape": "Round",
-    "frame_color": "Pink White",
+    "frame_material": "TR90 Flexible Kids",
+    "frame_shape": "Rectangle",
+    "frame_color": "Pink & Crystal White",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Porsche 6005(Pink White) (Size: 47-16-130) - Product Code: MRM-106",
-    "description": "Authentic Porsche optical eyewear frame (Model: 6005(Pink White)). Product Code: MRM-106. Specifications - Size: 47-16-130, Stock Memo: 29no(2). Frame Material: TR90 Flexible, Shape: Round, Color Tone: Pink White. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Porsche 6005(Pink White) (Pink & Crystal White, Size: 47-16-130) - Code: MRM-106",
+    "description": "Authentic Porsche eyewear frame (Model: 6005(Pink White)). Product Code: MRM-106. Specifications — Category: Kids Eyewear, Size: 47-16-130, Frame Shape: Rectangle, Material: TR90 Flexible Kids, Color: Pink & Crystal White. Stock Reference: 29no(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-106/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-106/01.webp",
+    "images": [
+      {
+        "id": "mrm-106-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-106/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-106/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-106-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-106/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-106/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-106-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-106/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-106/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.8",
-    "review_count": 33,
-    "wholesale_price": 170.0
+    "review_count": 33
   },
   {
     "id": 107,
@@ -3615,28 +6850,50 @@ export const realProducts = [
     "memo_no": "30no(2)",
     "box": "",
     "size": "43-17-130",
-    "price": 500.0,
+    "price": 500,
     "compare_price": 650,
     "stock": 1,
     "low_stock_threshold": 1,
     "category_id": 7,
-    "category_name": "Kids",
+    "category_name": "Kids Eyewear",
     "category_slug": "kids",
     "gender": "kids",
-    "frame_material": "TR90 Flexible",
+    "frame_material": "TR90 Flexible Kids",
     "frame_shape": "Round",
-    "frame_color": "Transparent Black",
+    "frame_color": "Transparent Smoke Black",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Nucey 1008(Transparent Black) (Size: 43-17-130) - Product Code: MRM-107",
-    "description": "Authentic Nucey optical eyewear frame (Model: 1008(Transparent Black)). Product Code: MRM-107. Specifications - Size: 43-17-130, Stock Memo: 30no(2). Frame Material: TR90 Flexible, Shape: Round, Color Tone: Transparent Black. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Nucey 1008(Transparent Black) (Transparent Smoke Black, Size: 43-17-130) - Code: MRM-107",
+    "description": "Authentic Nucey eyewear frame (Model: 1008(Transparent Black)). Product Code: MRM-107. Specifications — Category: Kids Eyewear, Size: 43-17-130, Frame Shape: Round, Material: TR90 Flexible Kids, Color: Transparent Smoke Black. Stock Reference: 30no(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-107/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-107/01.webp",
+    "images": [
+      {
+        "id": "mrm-107-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-107/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-107/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-107-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-107/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-107/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-107-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-107/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-107/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "5.0",
-    "review_count": 46,
-    "wholesale_price": 250.0
+    "review_count": 46
   },
   {
     "id": 108,
@@ -3649,29 +6906,49 @@ export const realProducts = [
     "memo_no": "30no(2)",
     "box": "",
     "size": "43-17-131",
-    "price": 500.0,
+    "price": 500,
     "compare_price": 650,
     "stock": 1,
     "low_stock_threshold": 1,
     "category_id": 7,
-    "category_name": "Kids",
+    "category_name": "Kids Eyewear",
     "category_slug": "kids",
     "gender": "kids",
-    "frame_material": "TR90 Flexible",
-    "frame_shape": "Round",
-    "frame_color": "Trans Orange",
+    "frame_material": "TR90 Flexible Kids",
+    "frame_shape": "Rectangle",
+    "frame_color": "Transparent Orange Amber",
     "status": "active",
     "featured": false,
     "bestseller": false,
     "new_arrival": true,
-    "short_description": "Nucey 1003(Trans Orange) (Size: 43-17-131) - Product Code: MRM-108",
-    "description": "Authentic Nucey optical eyewear frame (Model: 1003(Trans Orange)). Product Code: MRM-108. Specifications - Size: 43-17-131, Stock Memo: 30no(2). Frame Material: TR90 Flexible, Shape: Round, Color Tone: Trans Orange. Precision crafted optical frame suitable for custom prescription lenses or fashion daily wear.",
-    "primary_image": null,
-    "images": [],
+    "short_description": "Nucey 1003(Trans Orange) (Transparent Orange Amber, Size: 43-17-131) - Code: MRM-108",
+    "description": "Authentic Nucey eyewear frame (Model: 1003(Trans Orange)). Product Code: MRM-108. Specifications — Category: Kids Eyewear, Size: 43-17-131, Frame Shape: Rectangle, Material: TR90 Flexible Kids, Color: Transparent Orange Amber. Stock Reference: 30no(2). Precision crafted optical & sun eyewear ready for prescription customization or daily wear across Bangladesh.",
+    "primary_image": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-108/01.webp",
+    "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-108/01.webp",
+    "images": [
+      {
+        "id": "mrm-108-1",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-108/01.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-108/01.webp",
+        "is_primary": true,
+        "sort_order": 0
+      },
+      {
+        "id": "mrm-108-2",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-108/02.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-108/02.webp",
+        "is_primary": false,
+        "sort_order": 1
+      },
+      {
+        "id": "mrm-108-3",
+        "image_url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-108/03.webp",
+        "url": "https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-108/03.webp",
+        "is_primary": false,
+        "sort_order": 2
+      }
+    ],
     "average_rating": "4.7",
-    "review_count": 14,
-    "wholesale_price": 250.0
+    "review_count": 14
   }
 ];
-
-export default realProducts;

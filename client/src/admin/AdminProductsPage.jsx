@@ -199,7 +199,7 @@ export default function AdminProductsPage() {
         <div className="bg-white border border-[#E8DFD0] rounded-2xl p-4 shadow-sm">
           <span className="text-[10px] font-bold uppercase text-[#888] tracking-wider block">Price Range</span>
           <p className="text-xl sm:text-2xl font-black text-[#1A1A1A] mt-1">৳{catalogStats.minPrice} - ৳{catalogStats.maxPrice}</p>
-          <span className="text-[11px] text-green-700 font-medium">Wholesale Pricing</span>
+          <span className="text-[11px] text-green-700 font-medium">Selling Price</span>
         </div>
         <div className="bg-white border border-[#E8DFD0] rounded-2xl p-4 shadow-sm">
           <span className="text-[10px] font-bold uppercase text-[#888] tracking-wider block">Image Status</span>

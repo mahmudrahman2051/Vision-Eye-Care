@@ -8,11 +8,10 @@ import Pagination from '../../components/Product/Pagination';
 import { realProducts } from '../../data/realProducts';
 
 const fallbackCategories = [
-  { id: 1, name: 'Sunglasses', slug: 'sunglasses', product_count: 23 },
-  { id: 2, name: 'Prescription Glasses', slug: 'prescription-glasses', product_count: 54 },
-  { id: 4, name: 'Men', slug: 'men', product_count: 8 },
-  { id: 5, name: 'Women', slug: 'women', product_count: 15 },
-  { id: 7, name: 'Kids', slug: 'kids', product_count: 8 },
+  { id: 1, name: 'Sunglasses', slug: 'sunglasses', product_count: 38 },
+  { id: 2, name: 'Prescription Glasses', slug: 'prescription-glasses', product_count: 56 },
+  { id: 7, name: 'Kids Eyewear', slug: 'kids', product_count: 8 },
+  { id: 10, name: 'Sports Eyewear', slug: 'sports', product_count: 6 },
 ];
 
 const filterFallbackProducts = (filters) => {
@@ -43,10 +42,12 @@ const filterFallbackProducts = (filters) => {
   // Category filter
   if (filters.category) {
     const catVal = filters.category.toLowerCase().trim();
+    const isEyeglassesAlias = catVal === 'eyeglasses';
     list = list.filter((p) =>
       p.category_id?.toString() === catVal ||
-      p.category_slug === catVal ||
-      p.category_name?.toLowerCase().includes(catVal)
+      p.category_slug?.toLowerCase() === catVal ||
+      p.category_name?.toLowerCase().includes(catVal) ||
+      (isEyeglassesAlias && ['eyeglasses', 'prescription-glasses', 'blue-light-glasses'].includes(p.category_slug?.toLowerCase()))
     );
   }
 

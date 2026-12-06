@@ -94,12 +94,22 @@ const DEFAULT_COUPON_TICKER = {
 };
 
 const DEFAULT_CATEGORIES = [
-  { id: 1, name: 'Eyeglasses', slug: 'eyeglasses' },
-  { id: 2, name: 'Sunglasses', slug: 'sunglasses' },
-  { id: 3, name: 'Contact Lenses', slug: 'contact-lenses' },
-  { id: 4, name: 'Eyeglass Cases', slug: 'eyeglass-cases' },
-  { id: 5, name: 'Cleaning Solutions', slug: 'cleaning-solutions' },
+  { id: 1, name: 'Sunglasses', slug: 'sunglasses', product_count: 38 },
+  { id: 2, name: 'Prescription Glasses', slug: 'prescription-glasses', product_count: 56 },
+  { id: 3, name: 'Blue Light Glasses', slug: 'blue-light-glasses', product_count: 0 },
+  { id: 4, name: 'Men', slug: 'men', product_count: 0 },
+  { id: 5, name: 'Women', slug: 'women', product_count: 0 },
+  { id: 6, name: 'Unisex', slug: 'unisex', product_count: 0 },
+  { id: 7, name: 'Kids Eyewear', slug: 'kids', product_count: 8 },
+  { id: 10, name: 'Sports Eyewear', slug: 'sports', product_count: 6 },
 ];
+
+// Never expose wholesale_price on public or storefront API responses
+function sanitizeProduct(product) {
+  if (!product || typeof product !== 'object') return product;
+  const { wholesale_price: _wholesalePrice, ...clean } = product;
+  return clean;
+}
 
 // Helper to send json
 function sendJson(res, statusCode, data) {
@@ -614,7 +624,13 @@ export default async function handler(req, res) {
     // CATEGORIES
     // ------------------------------------------------------------------------
     if (route0 === 'categories') {
-      const rows = await safeQuery('SELECT id, name, slug FROM categories ORDER BY id ASC');
+      const rows = await safeQuery(
+        `SELECT c.id, c.name, c.slug, COUNT(p.id)::int AS product_count
+         FROM categories c
+         LEFT JOIN products p ON p.category_id = c.id AND p.status = 'active'
+         GROUP BY c.id
+         ORDER BY c.id ASC`
+      );
       return sendJson(res, 200, { status: 'success', data: rows.length > 0 ? rows : DEFAULT_CATEGORIES });
     }
 
@@ -807,12 +823,20 @@ export default async function handler(req, res) {
     if (route0 === 'products') {
       // FEATURED & BESTSELLERS
       if (route1 === 'featured') {
-        const featured = await safeQuery(
+        const featuredRows = await safeQuery(
           `SELECT p.*,
-            (SELECT image_url FROM product_images pi WHERE pi.product_id = p.id AND pi.is_primary = true LIMIT 1) AS primary_image
+            (SELECT image_url FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS primary_image
            FROM products p
-           ORDER BY p.id ASC LIMIT 8`
+           WHERE p.status = 'active'
+           ORDER BY p.featured DESC, p.bestseller DESC, p.id ASC LIMIT 8`
         );
+        const featured = featuredRows.map((row) => {
+          const clean = sanitizeProduct(row);
+          return {
+            ...clean,
+            image_url: clean.primary_image || null,
+          };
+        });
         return sendJson(res, 200, {
           status: 'success',
           data: { featured, bestsellers: featured },
@@ -873,7 +897,7 @@ export default async function handler(req, res) {
         return sendJson(res, 201, {
           status: 'success',
           message: 'Product created successfully in database!',
-          data: insertRes[0],
+          data: sanitizeProduct(insertRes[0]),
         });
       }
 
@@ -970,8 +994,11 @@ export default async function handler(req, res) {
             sku = COALESCE($14, sku),
             featured = COALESCE($15, featured),
             bestseller = COALESCE($16, bestseller),
-            new_arrival = COALESCE($17, new_arrival)
-           WHERE id = $18`,
+            new_arrival = COALESCE($17, new_arrival),
+            category_id = COALESCE($18, category_id),
+            status = COALESCE($19, status),
+            updated_at = NOW()
+           WHERE id = $20`,
           [
             body.name || null,
             body.price !== undefined ? parseFloat(body.price) : null,
@@ -990,6 +1017,8 @@ export default async function handler(req, res) {
             body.featured !== undefined ? Boolean(body.featured) : null,
             body.bestseller !== undefined ? Boolean(body.bestseller) : null,
             body.new_arrival !== undefined ? Boolean(body.new_arrival) : null,
+            body.category_id ? parseInt(body.category_id, 10) : null,
+            body.status || null,
             targetId,
           ]
         );
@@ -1023,7 +1052,7 @@ export default async function handler(req, res) {
           status: 'success',
           message: 'Product updated successfully in database!',
           data: {
-            ...updatedRow[0],
+            ...sanitizeProduct(updatedRow[0]),
             primary_image: primaryImg,
             image_url: primaryImg,
             images: imgRows.map((img, idx) => ({
@@ -1092,7 +1121,7 @@ export default async function handler(req, res) {
           return sendJson(res, 200, {
             status: 'success',
             data: {
-              ...product,
+              ...sanitizeProduct(product),
               primary_image: primaryImg,
               image_url: primaryImg,
               images: imgRows.map((img, idx) => ({
@@ -1121,7 +1150,7 @@ export default async function handler(req, res) {
 
         let query = `
           SELECT p.*, c.name AS category_name, c.slug AS category_slug,
-            (SELECT image_url FROM product_images pi WHERE pi.product_id = p.id AND pi.is_primary = true LIMIT 1) AS primary_image
+            (SELECT image_url FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS primary_image
           FROM products p
           LEFT JOIN categories c ON p.category_id = c.id
           WHERE 1=1
@@ -1142,9 +1171,16 @@ export default async function handler(req, res) {
         }
 
         if (category) {
-          query += ` AND (p.category_id::text = $${idx} OR c.slug = $${idx})`;
-          params.push(category);
-          idx++;
+          const catLower = category.toLowerCase().trim();
+          if (catLower === 'eyeglasses') {
+            query += ` AND (c.slug IN ('eyeglasses', 'prescription-glasses', 'blue-light-glasses') OR p.category_id::text = $${idx})`;
+            params.push(catLower);
+            idx++;
+          } else {
+            query += ` AND (p.category_id::text = $${idx} OR LOWER(c.slug) = LOWER($${idx}))`;
+            params.push(category);
+            idx++;
+          }
         }
 
         if (featured === 'true' || featured === true) {
@@ -1165,31 +1201,33 @@ export default async function handler(req, res) {
 
         const products = await safeQuery(query, params);
 
-        if (products.length > 0) {
-          const ids = products.map((p) => p.id);
-          const allImgs = await safeQuery(
-            'SELECT id, product_id, image_url, is_primary, sort_order FROM product_images WHERE product_id = ANY($1::int[]) ORDER BY sort_order ASC, id ASC',
-            [ids]
-          );
+        const allImgs = products.length > 0
+          ? await safeQuery(
+              'SELECT id, product_id, image_url, is_primary, sort_order FROM product_images WHERE product_id = ANY($1::int[]) ORDER BY sort_order ASC, id ASC',
+              [products.map((p) => p.id)]
+            )
+          : [];
 
-          products.forEach((p) => {
-            const pImgs = allImgs.filter((i) => i.product_id === p.id);
-            p.images = pImgs.map((img, iIdx) => ({
-              id: img.id,
-              url: img.image_url,
-              image_url: img.image_url,
-              is_primary: img.is_primary || iIdx === 0,
-            }));
-            if (!p.primary_image && p.images.length > 0) {
-              p.primary_image = p.images[0].url;
-            }
-          });
-        }
+        const cleanProducts = products.map((raw) => {
+          const clean = sanitizeProduct(raw);
+          const pImgs = allImgs.filter((i) => i.product_id === clean.id);
+          clean.images = pImgs.map((img, iIdx) => ({
+            id: img.id,
+            url: img.image_url,
+            image_url: img.image_url,
+            is_primary: img.is_primary || iIdx === 0,
+          }));
+          if (!clean.primary_image && clean.images.length > 0) {
+            clean.primary_image = clean.images[0].url;
+          }
+          clean.image_url = clean.primary_image || null;
+          return clean;
+        });
 
         return sendJson(res, 200, {
           status: 'success',
           data: {
-            products,
+            products: cleanProducts,
             pagination: {
               current_page: page,
               total_pages: Math.ceil(total / limit) || 1,
