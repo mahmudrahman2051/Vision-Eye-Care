@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FiSliders, FiPackage } from 'react-icons/fi';
-import productService from '../../services/productService';
+import productService, { filterAndPaginateCatalog, normalizePagination } from '../../services/productService';
 import ProductCard from '../../components/Product/ProductCard';
 import ProductFilters from '../../components/Product/ProductFilters';
 import Pagination from '../../components/Product/Pagination';
@@ -13,103 +13,6 @@ const fallbackCategories = [
   { id: 7, name: 'Kids Eyewear', slug: 'kids', product_count: 8 },
   { id: 10, name: 'Sports Eyewear', slug: 'sports', product_count: 6 },
 ];
-
-const filterFallbackProducts = (filters) => {
-  let list = productService.getMergedProducts ? productService.getMergedProducts() : [...realProducts];
-
-  // Search by code, name, brand, model, size, color
-  if (filters.search) {
-    const q = filters.search.toLowerCase().trim();
-    list = list.filter((p) =>
-      (p.name && p.name.toLowerCase().includes(q)) ||
-      (p.brand && p.brand.toLowerCase().includes(q)) ||
-      (p.product_code && p.product_code.toLowerCase().includes(q)) ||
-      (p.sku && p.sku.toLowerCase().includes(q)) ||
-      (p.model_no && p.model_no.toLowerCase().includes(q)) ||
-      (p.memo_no && p.memo_no.toLowerCase().includes(q)) ||
-      (p.frame_shape && p.frame_shape.toLowerCase().includes(q)) ||
-      (p.frame_color && p.frame_color.toLowerCase().includes(q)) ||
-      (p.size && p.size.toLowerCase().includes(q))
-    );
-  }
-
-  // Brand filter
-  if (filters.brand) {
-    const bVal = filters.brand.toLowerCase().trim();
-    list = list.filter((p) => p.brand && p.brand.toLowerCase() === bVal);
-  }
-
-  // Category filter
-  if (filters.category) {
-    const catVal = filters.category.toLowerCase().trim();
-    const isEyeglassesAlias = catVal === 'eyeglasses';
-    list = list.filter((p) =>
-      p.category_id?.toString() === catVal ||
-      p.category_slug?.toLowerCase() === catVal ||
-      p.category_name?.toLowerCase().includes(catVal) ||
-      (isEyeglassesAlias && ['eyeglasses', 'prescription-glasses', 'blue-light-glasses'].includes(p.category_slug?.toLowerCase()))
-    );
-  }
-
-  // Gender filter
-  if (filters.gender) {
-    list = list.filter((p) => p.gender === filters.gender.toLowerCase());
-  }
-
-  // Frame shape
-  if (filters.frame_shape) {
-    list = list.filter((p) => p.frame_shape?.toLowerCase() === filters.frame_shape.toLowerCase());
-  }
-
-  // Min price
-  if (filters.min_price) {
-    list = list.filter((p) => p.price >= parseFloat(filters.min_price));
-  }
-
-  // Max price
-  if (filters.max_price) {
-    list = list.filter((p) => p.price <= parseFloat(filters.max_price));
-  }
-
-  // Stock
-  if (filters.in_stock === 'true') {
-    list = list.filter((p) => p.stock > 0);
-  }
-
-  // Sorting
-  if (filters.sort === 'price_asc') {
-    list.sort((a, b) => a.price - b.price);
-  } else if (filters.sort === 'price_desc') {
-    list.sort((a, b) => b.price - a.price);
-  } else if (filters.sort === 'brand_asc') {
-    list.sort((a, b) => (a.brand || '').localeCompare(b.brand || ''));
-  } else if (filters.sort === 'brand_desc') {
-    list.sort((a, b) => (b.brand || '').localeCompare(a.brand || ''));
-  } else if (filters.sort === 'name_asc') {
-    list.sort((a, b) => a.name.localeCompare(b.name));
-  } else if (filters.sort === 'popular') {
-    list.sort((a, b) => (b.bestseller ? 1 : 0) - (a.bestseller ? 1 : 0));
-  } else {
-    // Newest / Product Code order (MRM-001 ...)
-    list.sort((a, b) => (a.product_code || '').localeCompare(b.product_code || ''));
-  }
-
-  const page = Math.max(1, parseInt(filters.page, 10) || 1);
-  const limit = Math.max(1, parseInt(filters.limit, 10) || 12);
-  const total = list.length;
-  const totalPages = Math.ceil(total / limit) || 1;
-  const paginated = list.slice((page - 1) * limit, page * limit);
-
-  return {
-    products: paginated,
-    pagination: {
-      total,
-      page,
-      limit,
-      totalPages,
-    },
-  };
-};
 
 const ShopPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -126,7 +29,7 @@ const ShopPage = () => {
     return Array.from(new Set(getCatalog().map((p) => p.brand).filter(Boolean))).sort();
   }, []);
 
-  const currentFilters = {
+  const currentFilters = useMemo(() => ({
     search: searchParams.get('search') || '',
     brand: searchParams.get('brand') || '',
     category: searchParams.get('category') || '',
@@ -138,7 +41,8 @@ const ShopPage = () => {
     in_stock: searchParams.get('in_stock') || '',
     sort: searchParams.get('sort') || 'newest',
     page: searchParams.get('page') || '1',
-  };
+    limit: 12,
+  }), [searchParams]);
 
   useEffect(() => {
     const fetchCats = async () => {
@@ -161,16 +65,16 @@ const ShopPage = () => {
       setLoading(true);
       try {
         const res = await productService.getProducts(currentFilters);
-        if (res.status === 'success' && res.data.products && res.data.products.length > 0) {
+        if (res.status === 'success' && Array.isArray(res.data?.products) && res.data.products.length > 0) {
           setProducts(res.data.products);
-          setPagination(res.data.pagination);
+          setPagination(normalizePagination(res.data.pagination, res.data.products.length, currentFilters.page, currentFilters.limit));
         } else {
-          const { products: pList, pagination: pMeta } = filterFallbackProducts(currentFilters);
+          const { products: pList, pagination: pMeta } = filterAndPaginateCatalog(currentFilters);
           setProducts(pList);
           setPagination(pMeta);
         }
       } catch {
-        const { products: pList, pagination: pMeta } = filterFallbackProducts(currentFilters);
+        const { products: pList, pagination: pMeta } = filterAndPaginateCatalog(currentFilters);
         setProducts(pList);
         setPagination(pMeta);
       } finally {
@@ -179,7 +83,7 @@ const ShopPage = () => {
     };
 
     fetchProducts();
-  }, [searchParams]);
+  }, [currentFilters]);
 
   const handleFilterChange = (key, value) => {
     const newParams = new URLSearchParams(searchParams);
@@ -215,7 +119,7 @@ const ShopPage = () => {
             Eyewear & Frame Catalog
           </h1>
           <p className="text-xs sm:text-sm text-[#666] font-medium max-w-2xl">
-            Explore 1,000+ prescription eyeglasses, computer blue-cut frames & designer sunglasses in BDT (৳).
+            Explore all {catalogList.length} prescription eyeglasses, computer blue-cut frames &amp; designer sunglasses in BDT (৳).
           </p>
         </div>
 

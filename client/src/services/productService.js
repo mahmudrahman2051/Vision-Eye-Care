@@ -127,10 +127,132 @@ export function getMergedProducts() {
   });
 }
 
+export function normalizePagination(pag = {}, fallbackTotal = 0, fallbackPage = 1, fallbackLimit = 12) {
+  const limit = Math.max(1, parseInt(pag.limit ?? fallbackLimit, 10) || 12);
+  const total = parseInt(pag.total ?? pag.total_products ?? fallbackTotal, 10) || 0;
+  const page = Math.max(1, parseInt(pag.page ?? pag.current_page ?? fallbackPage, 10) || 1);
+  const totalPages = Math.max(1, parseInt(pag.totalPages ?? pag.total_pages ?? Math.ceil(total / limit), 10) || 1);
+  return {
+    page,
+    totalPages,
+    total,
+    current_page: page,
+    total_pages: totalPages,
+    total_products: total,
+    limit,
+  };
+}
+
+export function filterAndPaginateCatalog(params = {}, sourceList = null) {
+  let list = Array.isArray(sourceList) ? [...sourceList] : getMergedProducts();
+
+  if (params.search) {
+    const q = String(params.search).toLowerCase().trim();
+    list = list.filter((p) =>
+      (p.name || '').toLowerCase().includes(q) ||
+      (p.brand || '').toLowerCase().includes(q) ||
+      (p.product_code || '').toLowerCase().includes(q) ||
+      (p.sku || '').toLowerCase().includes(q) ||
+      (p.model_no || '').toLowerCase().includes(q) ||
+      (p.memo_no || '').toLowerCase().includes(q) ||
+      (p.frame_shape || '').toLowerCase().includes(q) ||
+      (p.frame_color || '').toLowerCase().includes(q) ||
+      (p.size || '').toLowerCase().includes(q)
+    );
+  }
+
+  if (params.brand) {
+    const bVal = String(params.brand).toLowerCase().trim();
+    list = list.filter((p) => (p.brand || '').toLowerCase() === bVal);
+  }
+
+  if (params.category) {
+    const catVal = String(params.category).toLowerCase().trim();
+    const isEyeglassesAlias = catVal === 'eyeglasses';
+    list = list.filter((p) =>
+      p.category_id?.toString() === catVal ||
+      p.category_slug?.toLowerCase() === catVal ||
+      p.category_name?.toLowerCase().includes(catVal) ||
+      (isEyeglassesAlias && ['eyeglasses', 'prescription-glasses', 'blue-light-glasses'].includes(p.category_slug?.toLowerCase()))
+    );
+  }
+
+  if (params.subcategory) {
+    const subVal = String(params.subcategory).trim();
+    list = list.filter((p) => p.subcategory_id?.toString() === subVal);
+  }
+
+  if (params.gender) {
+    const gVal = String(params.gender).toLowerCase().trim();
+    list = list.filter((p) => (p.gender || '').toLowerCase() === gVal);
+  }
+
+  if (params.frame_shape) {
+    const sVal = String(params.frame_shape).toLowerCase().trim();
+    list = list.filter((p) => (p.frame_shape || '').toLowerCase() === sVal);
+  }
+
+  if (params.min_price !== undefined && params.min_price !== '') {
+    const minP = parseFloat(params.min_price);
+    if (!Number.isNaN(minP)) {
+      list = list.filter((p) => parseFloat(p.price) >= minP);
+    }
+  }
+
+  if (params.max_price !== undefined && params.max_price !== '') {
+    const maxP = parseFloat(params.max_price);
+    if (!Number.isNaN(maxP)) {
+      list = list.filter((p) => parseFloat(p.price) <= maxP);
+    }
+  }
+
+  if (params.in_stock === 'true' || params.in_stock === true) {
+    list = list.filter((p) => Number(p.stock) > 0);
+  }
+
+  if (params.featured === 'true' || params.featured === true) {
+    list = list.filter((p) => Boolean(p.featured));
+  }
+  if (params.bestseller === 'true' || params.bestseller === true) {
+    list = list.filter((p) => Boolean(p.bestseller));
+  }
+  if (params.new_arrival === 'true' || params.new_arrival === true) {
+    list = list.filter((p) => Boolean(p.new_arrival));
+  }
+
+  if (params.sort === 'price_asc') {
+    list.sort((a, b) => parseFloat(a.price) - parseFloat(b.price));
+  } else if (params.sort === 'price_desc') {
+    list.sort((a, b) => parseFloat(b.price) - parseFloat(a.price));
+  } else if (params.sort === 'brand_asc') {
+    list.sort((a, b) => (a.brand || '').localeCompare(b.brand || ''));
+  } else if (params.sort === 'brand_desc') {
+    list.sort((a, b) => (b.brand || '').localeCompare(a.brand || ''));
+  } else if (params.sort === 'name_asc') {
+    list.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  } else if (params.sort === 'popular') {
+    list.sort((a, b) => (b.bestseller ? 1 : 0) - (a.bestseller ? 1 : 0));
+  } else {
+    list.sort((a, b) => (a.product_code || '').localeCompare(b.product_code || ''));
+  }
+
+  const page = Math.max(1, parseInt(params.page, 10) || 1);
+  const limit = Math.max(1, parseInt(params.limit, 10) || 12);
+  const total = list.length;
+  const paginated = list.slice((page - 1) * limit, page * limit);
+
+  return {
+    products: paginated,
+    pagination: normalizePagination({}, total, page, limit),
+  };
+}
+
 export const productService = {
   getMergedProducts,
   getLocalProductOverrides,
   saveLocalProductOverride,
+  filterAndPaginateCatalog,
+  normalizePagination,
 
   /**
    * Fetch paginated & filtered products list
@@ -143,47 +265,27 @@ export const productService = {
         typeof response.data === 'object' &&
         response.data.data?.products?.length > 0
       ) {
-        return response.data;
+        const resData = response.data.data;
+        return {
+          ...response.data,
+          data: {
+            ...resData,
+            pagination: normalizePagination(
+              resData.pagination,
+              resData.products.length,
+              params.page || 1,
+              params.limit || 12
+            ),
+          },
+        };
       }
     } catch {
-      // Backend offline or 405
+      // Backend offline or database unconfigured
     }
-
-    // Local fallback with overrides
-    let list = getMergedProducts();
-
-    if (params.search) {
-      const term = params.search.toLowerCase().trim();
-      list = list.filter(
-        (p) =>
-          (p.name || '').toLowerCase().includes(term) ||
-          (p.brand || '').toLowerCase().includes(term) ||
-          (p.product_code || '').toLowerCase().includes(term) ||
-          (p.sku || '').toLowerCase().includes(term)
-      );
-    }
-
-    if (params.brand) {
-      list = list.filter((p) => p.brand === params.brand);
-    }
-
-    const page = parseInt(params.page, 10) || 1;
-    const limit = parseInt(params.limit, 10) || 15;
-    const total = list.length;
-    const total_pages = Math.ceil(total / limit) || 1;
-    const paginated = list.slice((page - 1) * limit, page * limit);
 
     return {
       status: 'success',
-      data: {
-        products: paginated,
-        pagination: {
-          current_page: page,
-          total_pages,
-          total_products: total,
-          limit,
-        },
-      },
+      data: filterAndPaginateCatalog(params),
     };
   },
 

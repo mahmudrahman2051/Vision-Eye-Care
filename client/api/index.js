@@ -1142,11 +1142,17 @@ export default async function handler(req, res) {
         const search = url.searchParams.get('search') || '';
         const brand = url.searchParams.get('brand') || '';
         const category = url.searchParams.get('category') || '';
+        const gender = url.searchParams.get('gender') || '';
+        const frameShape = url.searchParams.get('frame_shape') || '';
+        const minPrice = url.searchParams.get('min_price') || '';
+        const maxPrice = url.searchParams.get('max_price') || '';
+        const inStock = url.searchParams.get('in_stock');
+        const sort = url.searchParams.get('sort') || 'newest';
         const featured = url.searchParams.get('featured');
         const bestseller = url.searchParams.get('bestseller');
         const newArrival = url.searchParams.get('new_arrival');
-        const page = parseInt(url.searchParams.get('page'), 10) || 1;
-        const limit = parseInt(url.searchParams.get('limit'), 10) || 15;
+        const page = Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1);
+        const limit = Math.max(1, parseInt(url.searchParams.get('limit'), 10) || 15);
 
         let query = `
           SELECT p.*, c.name AS category_name, c.slug AS category_slug,
@@ -1159,13 +1165,13 @@ export default async function handler(req, res) {
         let idx = 1;
 
         if (search) {
-          query += ` AND (p.name ILIKE $${idx} OR p.product_code ILIKE $${idx} OR p.sku ILIKE $${idx} OR p.brand ILIKE $${idx})`;
+          query += ` AND (p.name ILIKE $${idx} OR p.product_code ILIKE $${idx} OR p.sku ILIKE $${idx} OR p.brand ILIKE $${idx} OR p.frame_shape ILIKE $${idx} OR p.frame_color ILIKE $${idx})`;
           params.push(`%${search}%`);
           idx++;
         }
 
         if (brand) {
-          query += ` AND p.brand = $${idx}`;
+          query += ` AND LOWER(p.brand) = LOWER($${idx})`;
           params.push(brand);
           idx++;
         }
@@ -1183,6 +1189,34 @@ export default async function handler(req, res) {
           }
         }
 
+        if (gender) {
+          query += ` AND LOWER(p.gender) = LOWER($${idx})`;
+          params.push(gender);
+          idx++;
+        }
+
+        if (frameShape) {
+          query += ` AND LOWER(p.frame_shape) = LOWER($${idx})`;
+          params.push(frameShape);
+          idx++;
+        }
+
+        if (minPrice !== '' && !Number.isNaN(parseFloat(minPrice))) {
+          query += ` AND p.price >= $${idx}`;
+          params.push(parseFloat(minPrice));
+          idx++;
+        }
+
+        if (maxPrice !== '' && !Number.isNaN(parseFloat(maxPrice))) {
+          query += ` AND p.price <= $${idx}`;
+          params.push(parseFloat(maxPrice));
+          idx++;
+        }
+
+        if (inStock === 'true' || inStock === true) {
+          query += ' AND p.stock > 0';
+        }
+
         if (featured === 'true' || featured === true) {
           query += ' AND p.featured = true';
         }
@@ -1196,7 +1230,17 @@ export default async function handler(req, res) {
         const countRes = await safeQuery(`SELECT COUNT(*) AS total FROM (${query}) AS sub`, params);
         const total = parseInt(countRes[0]?.total || 0, 10);
 
-        query += ` ORDER BY p.id ASC LIMIT $${idx} OFFSET $${idx + 1}`;
+        const orderMap = {
+          price_asc: 'p.price ASC, p.id ASC',
+          price_desc: 'p.price DESC, p.id ASC',
+          brand_asc: 'p.brand ASC NULLS LAST, p.id ASC',
+          brand_desc: 'p.brand DESC NULLS LAST, p.id ASC',
+          name_asc: 'p.name ASC, p.id ASC',
+          popular: 'p.bestseller DESC, p.featured DESC, p.id ASC',
+        };
+        const orderClause = orderMap[sort] || 'p.id ASC';
+
+        query += ` ORDER BY ${orderClause} LIMIT $${idx} OFFSET $${idx + 1}`;
         params.push(limit, (page - 1) * limit);
 
         const products = await safeQuery(query, params);
@@ -1224,13 +1268,18 @@ export default async function handler(req, res) {
           return clean;
         });
 
+        const totalPages = Math.ceil(total / limit) || 1;
+
         return sendJson(res, 200, {
           status: 'success',
           data: {
             products: cleanProducts,
             pagination: {
+              page,
+              totalPages,
+              total,
               current_page: page,
-              total_pages: Math.ceil(total / limit) || 1,
+              total_pages: totalPages,
               total_products: total,
               limit,
             },
