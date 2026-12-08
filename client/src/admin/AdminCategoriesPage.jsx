@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { FiPlus, FiFolder, FiTrash2, FiEdit2, FiCheck, FiX, FiSliders } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import adminService from '../services/adminService';
+import bannerService from '../services/bannerService';
 import ImageUploadBox from '../components/Common/ImageUploadBox';
 
 const EMPTY_FORM = {
@@ -94,6 +95,14 @@ export default function AdminCategoriesPage() {
           setShowModal(false);
           setForm(EMPTY_FORM);
           fetchCategories();
+          bannerService
+            .getBanners()
+            .then((fresh) => {
+              if (fresh) {
+                window.dispatchEvent(new CustomEvent('banners-updated', { detail: fresh }));
+              }
+            })
+            .catch(() => {});
         }
       } else {
         const res = await adminService.createCategory({

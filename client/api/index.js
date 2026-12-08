@@ -676,7 +676,47 @@ export default async function handler(req, res) {
             if (rows.length === 0) {
               return sendJson(res, 404, { status: 'fail', message: 'Category not found.' });
             }
-            return sendJson(res, 200, { status: 'success', data: rows[0] });
+            const updatedCat = rows[0];
+            if (hasImageField) {
+              try {
+                const cfgRows = await safeQuery(
+                  "SELECT value FROM site_settings WHERE key = 'banners_config' LIMIT 1"
+                );
+                if (cfgRows.length > 0 && cfgRows[0].value) {
+                  const cfg = JSON.parse(cfgRows[0].value);
+                  if (Array.isArray(cfg.topCategories)) {
+                    let touched = false;
+                    cfg.topCategories = cfg.topCategories.map((card) => {
+                      const matches =
+                        Number(card.categoryId) === updatedCat.id ||
+                        card.id === updatedCat.slug ||
+                        card.id === `${updatedCat.slug}-eyewear` ||
+                        (card.link || '').includes(`category=${updatedCat.slug}`) ||
+                        (card.link || '').includes(`gender=${updatedCat.slug}`);
+                      if (!matches) return card;
+                      touched = true;
+                      return {
+                        ...card,
+                        categoryId: updatedCat.id,
+                        image: updatedCat.image_url || '',
+                        fit: updatedCat.image_url?.startsWith('data:image')
+                          ? 'cover'
+                          : card.fit || 'cover',
+                      };
+                    });
+                    if (touched) {
+                      await sql.query(
+                        `UPDATE site_settings SET value = $1, updated_at = NOW() WHERE key = 'banners_config'`,
+                        [JSON.stringify(cfg)]
+                      );
+                    }
+                  }
+                }
+              } catch (syncErr) {
+                console.warn('banners_config category image sync skipped:', syncErr.message);
+              }
+            }
+            return sendJson(res, 200, { status: 'success', data: updatedCat });
           } catch (err) {
             if (err?.code === '23505') {
               return sendJson(res, 400, { status: 'fail', message: 'Category name or slug already exists.' });

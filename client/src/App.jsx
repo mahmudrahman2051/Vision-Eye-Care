@@ -135,6 +135,19 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [bootState.status, retryIn]);
 
+  useEffect(() => {
+    const handleBannersUpdated = (e) => {
+      if (!e?.detail) return;
+      setBootState((prev) =>
+        prev.data
+          ? { ...prev, data: { ...prev.data, banners: e.detail } }
+          : prev
+      );
+    };
+    window.addEventListener('banners-updated', handleBannersUpdated);
+    return () => window.removeEventListener('banners-updated', handleBannersUpdated);
+  }, []);
+
   const isReady = bootState.status === 'ready' && Boolean(bootState.data);
 
   return (

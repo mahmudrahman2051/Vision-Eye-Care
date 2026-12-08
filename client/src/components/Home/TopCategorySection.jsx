@@ -56,9 +56,7 @@ const TopCategorySection = () => {
       } catch {}
     }
 
-    if (bootstrap?.banners === undefined) {
-      load();
-    }
+    load();
 
     const handleUpdate = (e) => {
       if (e.detail) {
