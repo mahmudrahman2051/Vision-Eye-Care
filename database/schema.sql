@@ -57,7 +57,7 @@ CREATE TABLE categories (
   name        VARCHAR(100) NOT NULL UNIQUE,
   slug        VARCHAR(120) NOT NULL UNIQUE,
   description TEXT,
-  image_url   VARCHAR(500),
+  image_url   TEXT,
   is_active   BOOLEAN NOT NULL DEFAULT true,
   sort_order  INTEGER NOT NULL DEFAULT 0,
   created_at  TIMESTAMP WITH TIME ZONE DEFAULT NOW(),

@@ -630,43 +630,59 @@ export default async function handler(req, res) {
           const slug = toSlug(body.slug || name);
           const sortOrder = body.sort_order !== undefined && body.sort_order !== '' ? parseInt(body.sort_order, 10) : 0;
           const isActive = body.is_active !== undefined ? Boolean(body.is_active) : true;
-          const rows = await sql.query(
-            `INSERT INTO categories (name, slug, description, image_url, sort_order, is_active, created_at, updated_at)
-             VALUES ($1, $2, $3, $4, $5, $6, NOW(), NOW())
-             RETURNING *`,
-            [name, slug, body.description || '', body.image_url || null, sortOrder, isActive]
-          );
-          return sendJson(res, 201, { status: 'success', data: rows[0] });
+          try {
+            const rows = await sql.query(
+              `INSERT INTO categories (name, slug, description, image_url, sort_order, is_active, created_at, updated_at)
+               VALUES ($1, $2, $3, $4, $5, $6, NOW(), NOW())
+               RETURNING *`,
+              [name, slug, body.description || '', body.image_url || null, sortOrder, isActive]
+            );
+            return sendJson(res, 201, { status: 'success', data: rows[0] });
+          } catch (err) {
+            if (err?.code === '23505') {
+              return sendJson(res, 400, { status: 'fail', message: 'Category name or slug already exists.' });
+            }
+            throw err;
+          }
         }
 
         if (route2 && req.method === 'PUT') {
           const catId = parseInt(route2, 10);
           const body = await getBody(req);
-          const rows = await sql.query(
-            `UPDATE categories SET
-              name = COALESCE($1, name),
-              slug = COALESCE($2, slug),
-              description = COALESCE($3, description),
-              image_url = $4,
-              sort_order = COALESCE($5, sort_order),
-              is_active = COALESCE($6, is_active),
-              updated_at = NOW()
-             WHERE id = $7
-             RETURNING *`,
-            [
-              body.name ? body.name.trim() : null,
-              body.slug ? toSlug(body.slug) : null,
-              body.description !== undefined ? body.description : null,
-              body.image_url !== undefined ? (body.image_url || null) : null,
-              body.sort_order !== undefined && body.sort_order !== '' ? parseInt(body.sort_order, 10) : null,
-              body.is_active !== undefined ? Boolean(body.is_active) : null,
-              catId,
-            ]
-          );
-          if (rows.length === 0) {
-            return sendJson(res, 404, { status: 'fail', message: 'Category not found.' });
+          const hasImageField = body.image_url !== undefined;
+          try {
+            const rows = await sql.query(
+              `UPDATE categories SET
+                name = COALESCE($1, name),
+                slug = COALESCE($2, slug),
+                description = COALESCE($3, description),
+                image_url = CASE WHEN $7::boolean THEN $4 ELSE image_url END,
+                sort_order = COALESCE($5, sort_order),
+                is_active = COALESCE($6, is_active),
+                updated_at = NOW()
+               WHERE id = $8
+               RETURNING *`,
+              [
+                body.name ? body.name.trim() : null,
+                body.slug ? toSlug(body.slug) : null,
+                body.description !== undefined ? body.description : null,
+                hasImageField ? (body.image_url || null) : null,
+                body.sort_order !== undefined && body.sort_order !== '' ? parseInt(body.sort_order, 10) : null,
+                body.is_active !== undefined ? Boolean(body.is_active) : null,
+                hasImageField,
+                catId,
+              ]
+            );
+            if (rows.length === 0) {
+              return sendJson(res, 404, { status: 'fail', message: 'Category not found.' });
+            }
+            return sendJson(res, 200, { status: 'success', data: rows[0] });
+          } catch (err) {
+            if (err?.code === '23505') {
+              return sendJson(res, 400, { status: 'fail', message: 'Category name or slug already exists.' });
+            }
+            throw err;
           }
-          return sendJson(res, 200, { status: 'success', data: rows[0] });
         }
 
         if (route2 && req.method === 'DELETE') {
