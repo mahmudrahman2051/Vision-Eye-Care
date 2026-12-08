@@ -286,19 +286,39 @@ export default function AdminProductFormPage() {
             2. Category & Physical Specs
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <div>
               <label className="block text-xs font-bold text-[#555] mb-1">Category</label>
               <select
                 name="category_id"
                 value={form.category_id}
-                onChange={handleChange}
+                onChange={(e) => {
+                  setForm((prev) => ({ ...prev, category_id: e.target.value, subcategory_id: '' }));
+                }}
                 className="w-full text-xs p-3 rounded-xl border border-[#E8DFD0] bg-[#FAF7F2]"
               >
                 <option value="">Select Category</option>
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-[#555] mb-1">Subcategory</label>
+              <select
+                name="subcategory_id"
+                value={form.subcategory_id || ''}
+                onChange={handleChange}
+                className="w-full text-xs p-3 rounded-xl border border-[#E8DFD0] bg-[#FAF7F2]"
+              >
+                <option value="">None / General</option>
+                {(
+                  categories.find((c) => String(c.id) === String(form.category_id))?.subcategories || []
+                ).map((sc) => (
+                  <option key={sc.id} value={sc.id}>
+                    {sc.name}
                   </option>
                 ))}
               </select>

@@ -19,12 +19,13 @@ export const adminService = {
   },
 
   /**
-   * Toggle user active status in database
+   * Toggle user active status or update role in database
    */
-  async updateUserStatus(userId, isActive) {
-    const response = await api.put(`/admin/users/${encodeURIComponent(userId)}/status`, {
-      is_active: isActive,
-    });
+  async updateUserStatus(userId, statusOrPayload) {
+    const payload = typeof statusOrPayload === 'object' && statusOrPayload !== null
+      ? statusOrPayload
+      : { is_active: statusOrPayload };
+    const response = await api.put(`/admin/users/${encodeURIComponent(userId)}/status`, payload);
     return response.data;
   },
 
@@ -61,6 +62,22 @@ export const adminService = {
   },
   async deleteCategory(id) {
     const response = await api.delete(`/admin/categories/${encodeURIComponent(id)}`);
+    return response.data;
+  },
+
+  /**
+   * Subcategories CRUD
+   */
+  async createSubcategory(data) {
+    const response = await api.post('/admin/subcategories', data);
+    return response.data;
+  },
+  async updateSubcategory(id, data) {
+    const response = await api.put(`/admin/subcategories/${encodeURIComponent(id)}`, data);
+    return response.data;
+  },
+  async deleteSubcategory(id) {
+    const response = await api.delete(`/admin/subcategories/${encodeURIComponent(id)}`);
     return response.data;
   },
 

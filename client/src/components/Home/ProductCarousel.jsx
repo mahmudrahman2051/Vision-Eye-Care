@@ -4,7 +4,13 @@ import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import productService from '../../services/productService';
 import ProductCard from '../Product/ProductCard';
 
-const ProductCarousel = ({ title = 'Featured Products', fetchParams = {}, viewAllLink = '/shop', productCount = 10 }) => {
+const ProductCarousel = ({
+  title = 'Featured Products',
+  subtitle = 'HANDCRAFTED PRECISION & MINIMALIST DESIGN',
+  fetchParams = {},
+  viewAllLink = '/shop',
+  productCount = 10,
+}) => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeDot, setActiveDot] = useState(0);
@@ -62,9 +68,11 @@ const ProductCarousel = ({ title = 'Featured Products', fetchParams = {}, viewAl
           <h2 className="text-xl sm:text-3xl font-extrabold text-black tracking-tight uppercase">
             {title}
           </h2>
-          <p className="text-[10px] sm:text-xs text-neutral-400 font-medium tracking-widest uppercase mt-1.5">
-            HANDCRAFTED PRECISION & MINIMALIST DESIGN
-          </p>
+          {subtitle && (
+            <p className="text-[10px] sm:text-xs text-neutral-400 font-medium tracking-widest uppercase mt-1.5">
+              {subtitle}
+            </p>
+          )}
         </div>
 
         {/* Carousel Container with Left/Right Arrows */}

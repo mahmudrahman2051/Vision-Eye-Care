@@ -1,8 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FiPlus, FiTag, FiTrash2, FiSliders } from 'react-icons/fi';
+import { FiPlus, FiTrash2, FiSliders, FiEdit2 } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import adminService from '../services/adminService';
+
+const EMPTY_COUPON = {
+  id: null,
+  code: '',
+  description: '',
+  discount_type: 'percentage',
+  discount_value: '10',
+  min_order_amount: '0',
+  max_discount: '',
+  usage_limit: '',
+  is_active: true,
+};
 
 export default function AdminCouponsPage() {
   const [coupons, setCoupons] = useState([]);
@@ -10,16 +22,7 @@ export default function AdminCouponsPage() {
   const [showModal, setShowModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  const [form, setForm] = useState({
-    code: '',
-    description: '',
-    discount_type: 'percentage',
-    discount_value: '10',
-    min_order_amount: '0',
-    max_discount: '',
-    usage_limit: '',
-    is_active: true,
-  });
+  const [form, setForm] = useState(EMPTY_COUPON);
 
   const fetchCoupons = async () => {
     setLoading(true);
@@ -39,30 +42,43 @@ export default function AdminCouponsPage() {
     fetchCoupons();
   }, []);
 
+  const openCreateModal = () => {
+    setForm(EMPTY_COUPON);
+    setShowModal(true);
+  };
+
+  const openEditModal = (c) => {
+    setForm({
+      id: c.id,
+      code: c.code || '',
+      description: c.description || '',
+      discount_type: c.discount_type || 'percentage',
+      discount_value: c.discount_value !== undefined && c.discount_value !== null ? String(c.discount_value) : '10',
+      min_order_amount: c.min_order_amount !== undefined && c.min_order_amount !== null ? String(c.min_order_amount) : '0',
+      max_discount: c.max_discount !== undefined && c.max_discount !== null ? String(c.max_discount) : '',
+      usage_limit: c.usage_limit !== undefined && c.usage_limit !== null ? String(c.usage_limit) : '',
+      is_active: Boolean(c.is_active),
+    });
+    setShowModal(true);
+  };
+
   const handleCreate = async (e) => {
     e.preventDefault();
     if (!form.code.trim()) return;
 
     setSubmitting(true);
     try {
-      const res = await adminService.createCoupon(form);
+      const res = form.id
+        ? await adminService.updateCoupon(form.id, form)
+        : await adminService.createCoupon(form);
       if (res.status === 'success') {
-        toast.success(`Coupon ${res.data.code} created!`);
+        toast.success(form.id ? `Coupon ${res.data?.code || form.code} updated!` : `Coupon ${res.data?.code || form.code} created!`);
         setShowModal(false);
-        setForm({
-          code: '',
-          description: '',
-          discount_type: 'percentage',
-          discount_value: '10',
-          min_order_amount: '0',
-          max_discount: '',
-          usage_limit: '',
-          is_active: true,
-        });
+        setForm(EMPTY_COUPON);
         fetchCoupons();
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to create coupon.');
+      toast.error(err.response?.data?.message || 'Failed to save coupon.');
     } finally {
       setSubmitting(false);
     }
@@ -115,19 +131,20 @@ export default function AdminCouponsPage() {
             <FiSliders className="w-4 h-4 text-[#8B7355]" /> Customize Ticker
           </Link>
           <button
-            onClick={() => setShowModal(!showModal)}
-            className="flex items-center gap-2 px-4 py-2.5 bg-[#1A1A1A] hover:bg-[#8B7355] text-white text-xs font-bold rounded-xl uppercase tracking-wider transition-colors shadow-sm"
+            type="button"
+            onClick={openCreateModal}
+            className="flex items-center gap-2 px-4 py-2.5 bg-[#1A1A1A] hover:bg-[#8B7355] text-white text-xs font-bold rounded-xl uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
           >
             <FiPlus className="w-4 h-4" /> Create Coupon
           </button>
         </div>
       </div>
 
-      {/* Add Modal */}
+      {/* Add / Edit Modal */}
       {showModal && (
         <form onSubmit={handleCreate} className="bg-white border border-[#E8DFD0] rounded-2xl p-6 shadow-sm space-y-4">
           <h2 className="text-xs font-bold uppercase tracking-wider text-[#1A1A1A] pb-2 border-b border-[#F5EFE3]">
-            Create Discount Coupon
+            {form.id ? `Edit Discount Coupon (${form.code})` : 'Create Discount Coupon'}
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -218,17 +235,20 @@ export default function AdminCouponsPage() {
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
-              onClick={() => setShowModal(false)}
-              className="px-4 py-2 bg-white border border-[#E8DFD0] text-xs font-bold rounded-xl"
+              onClick={() => {
+                setShowModal(false);
+                setForm(EMPTY_COUPON);
+              }}
+              className="px-4 py-2 bg-white border border-[#E8DFD0] text-xs font-bold rounded-xl cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-6 py-2 bg-[#1A1A1A] hover:bg-[#8B7355] text-white text-xs font-bold rounded-xl uppercase tracking-wider disabled:opacity-50"
+              className="px-6 py-2 bg-[#1A1A1A] hover:bg-[#8B7355] text-white text-xs font-bold rounded-xl uppercase tracking-wider disabled:opacity-50 cursor-pointer"
             >
-              {submitting ? 'Creating...' : 'Create Coupon'}
+              {submitting ? 'Saving...' : (form.id ? 'Update Coupon' : 'Create Coupon')}
             </button>
           </div>
         </form>
@@ -290,14 +310,24 @@ export default function AdminCouponsPage() {
                     <td className="p-4 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <button
+                          type="button"
+                          onClick={() => openEditModal(c)}
+                          className="p-1.5 text-[#8B7355] hover:text-[#1A1A1A] hover:bg-[#FAF7F2] rounded-lg transition-colors cursor-pointer"
+                          title="Edit coupon"
+                        >
+                          <FiEdit2 className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => handleToggleStatus(c)}
-                          className="px-2.5 py-1 text-xs font-bold rounded border border-[#E8DFD0] hover:bg-[#FAF7F2]"
+                          className="px-2.5 py-1 text-xs font-bold rounded border border-[#E8DFD0] hover:bg-[#FAF7F2] cursor-pointer"
                         >
                           {c.is_active ? 'Deactivate' : 'Activate'}
                         </button>
                         <button
+                          type="button"
                           onClick={() => handleDelete(c.id, c.code)}
-                          className="p-1 text-red-500 hover:text-red-700"
+                          className="p-1 text-red-500 hover:text-red-700 cursor-pointer"
                         >
                           <FiTrash2 />
                         </button>

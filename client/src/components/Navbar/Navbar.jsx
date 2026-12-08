@@ -11,18 +11,68 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
+import { useBootstrap } from '../../context/BootstrapContext';
+import bannerService from '../../services/bannerService';
 import MarqueeTicker from '../MarqueeTicker/MarqueeTicker';
 import CouponMarqueeTicker from '../MarqueeTicker/CouponMarqueeTicker';
 
-const navCategories = [
-  { to: '/shop?category=eyeglasses', label: 'Glasses' },
-  { to: '/shop?category=sunglasses', label: 'Sunglasses' },
-  { to: '/shop?search=Contact+Lenses', label: 'Contact Lenses' },
-  { to: '/shop?search=Eyeglass+Cases', label: 'Eyeglass Cases' },
-  { to: '/shop?search=Lens+Cleaning', label: 'Cleaning Solutions' },
-];
+function resolveNavLinks(bannerData, dbCategories) {
+  if (Array.isArray(bannerData?.navLinks) && bannerData.navLinks.length > 0) {
+    return bannerData.navLinks.filter(
+      (item) => item && item.enabled !== false && item.label && item.to
+    );
+  }
+  if (Array.isArray(dbCategories) && dbCategories.length > 0) {
+    return dbCategories
+      .filter((c) => c && c.is_active !== false && c.name && c.slug)
+      .slice(0, 6)
+      .map((c) => ({
+        id: c.id || c.slug,
+        label: c.name,
+        to: `/shop?category=${encodeURIComponent(c.slug)}`,
+      }));
+  }
+  return [];
+}
 
 export default function Navbar() {
+  const bootstrap = useBootstrap();
+  const [liveNavData, setLiveNavData] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    const handleUpdate = (e) => {
+      if (e?.detail) setLiveNavData(e.detail);
+    };
+    window.addEventListener('banners-updated', handleUpdate);
+
+    if (!bootstrap?.banners?.navLinks) {
+      bannerService
+        .getBanners()
+        .then((data) => {
+          if (active && data) setLiveNavData(data);
+        })
+        .catch(() => {});
+    }
+
+    return () => {
+      active = false;
+      window.removeEventListener('banners-updated', handleUpdate);
+    };
+  }, [bootstrap?.banners?.navLinks]);
+
+  const navCategories = resolveNavLinks(
+    liveNavData || bootstrap?.banners,
+    bootstrap?.categories
+  );
+
+  const popularTags =
+    Array.isArray(bootstrap?.categories) && bootstrap.categories.length > 0
+      ? bootstrap.categories
+          .filter((c) => c && c.is_active !== false && c.name)
+          .slice(0, 6)
+          .map((c) => c.name)
+      : ['Sunglasses', 'Prescription Glasses', 'Sports Eyewear', 'Kids Eyewear', 'Titanium', 'Acetate'];
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [desktopSearchOpen, setDesktopSearchOpen] = useState(false);
@@ -148,15 +198,19 @@ export default function Navbar() {
           <nav className="hidden lg:flex items-center justify-center gap-2 xl:gap-3 mx-4 flex-1">
             {navCategories.map((cat) => (
               <NavLink
-                key={cat.label}
+                key={cat.id || `${cat.label}-${cat.to}`}
                 to={cat.to}
-                className={({ isActive }) =>
-                  `text-xs xl:text-[13px] font-bold uppercase tracking-wider py-1.5 px-3 transition-colors whitespace-nowrap ${
-                    isActive || location.search.includes(encodeURIComponent(cat.label))
+                className={({ isActive }) => {
+                  const fullPath = `${location.pathname}${location.search}`;
+                  const active = cat.to.includes('?')
+                    ? fullPath === cat.to || location.search.includes(encodeURIComponent(cat.label))
+                    : isActive;
+                  return `text-xs xl:text-[13px] font-bold uppercase tracking-wider py-1.5 px-3 transition-colors whitespace-nowrap ${
+                    active
                       ? 'text-black border-b-2 border-black'
                       : 'text-neutral-600 hover:text-black border-b-2 border-transparent'
-                  }`
-                }
+                  }`;
+                }}
               >
                 {cat.label}
               </NavLink>
@@ -410,14 +464,7 @@ export default function Navbar() {
               <span className="font-bold text-[10px] text-black uppercase tracking-wider">
                 Popular:
               </span>
-              {[
-                'Eyeglasses',
-                'Sunglasses',
-                'Contact Lenses',
-                'Titanium',
-                'Anti-Blue Light',
-                'Acetate Frames',
-              ].map((tag) => (
+              {popularTags.map((tag) => (
                 <button
                   key={tag}
                   type="button"
@@ -558,7 +605,7 @@ export default function Navbar() {
               <nav className="grid grid-cols-1 gap-1.5">
                 {navCategories.map((cat) => (
                   <NavLink
-                    key={cat.label}
+                    key={cat.id || `${cat.label}-${cat.to}`}
                     to={cat.to}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>

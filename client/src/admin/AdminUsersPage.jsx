@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FiSearch, FiUserCheck, FiUserX, FiShield } from 'react-icons/fi';
+import { FiSearch } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import adminService from '../services/adminService';
 
@@ -46,7 +46,7 @@ export default function AdminUsersPage() {
   const handleToggleStatus = async (user) => {
     const nextStatus = !user.is_active;
     try {
-      const res = await adminService.updateUserStatus(user.id, nextStatus);
+      const res = await adminService.updateUserStatus(user.id, { is_active: nextStatus });
       if (res.status === 'success') {
         toast.success(`User ${user.name} is now ${nextStatus ? 'Active' : 'Deactivated'}`);
         setUsers((prev) =>
@@ -55,6 +55,20 @@ export default function AdminUsersPage() {
       }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Could not update user status.');
+    }
+  };
+
+  const handleRoleChange = async (user, nextRole) => {
+    try {
+      const res = await adminService.updateUserStatus(user.id, { role: nextRole });
+      if (res.status === 'success') {
+        toast.success(`Role updated to ${nextRole}`);
+        setUsers((prev) =>
+          prev.map((u) => (u.id === user.id ? { ...u, role: nextRole } : u))
+        );
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not update role.');
     }
   };
 
@@ -143,15 +157,18 @@ export default function AdminUsersPage() {
                     <td className="p-4 text-[#555]">{u.email}</td>
                     <td className="p-4 text-[#777]">{u.phone || '—'}</td>
                     <td className="p-4">
-                      <span
-                        className={`px-2 py-0.5 text-[9px] font-bold rounded uppercase ${
+                      <select
+                        value={u.role || 'customer'}
+                        onChange={(e) => handleRoleChange(u, e.target.value)}
+                        className={`px-2 py-1 text-[10px] font-bold rounded uppercase border border-[#E8DFD0] cursor-pointer ${
                           u.role === 'admin'
                             ? 'bg-purple-100 text-purple-800'
                             : 'bg-blue-50 text-blue-800'
                         }`}
                       >
-                        {u.role}
-                      </span>
+                        <option value="customer">customer</option>
+                        <option value="admin">admin</option>
+                      </select>
                     </td>
                     <td className="p-4 font-bold text-[#1A1A1A]">{u.order_count || 0}</td>
                     <td className="p-4">

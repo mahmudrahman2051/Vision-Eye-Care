@@ -628,11 +628,13 @@ export default async function handler(req, res) {
             return sendJson(res, 400, { status: 'fail', message: 'Category name is required.' });
           }
           const slug = toSlug(body.slug || name);
+          const sortOrder = body.sort_order !== undefined && body.sort_order !== '' ? parseInt(body.sort_order, 10) : 0;
+          const isActive = body.is_active !== undefined ? Boolean(body.is_active) : true;
           const rows = await sql.query(
-            `INSERT INTO categories (name, slug, description, is_active, created_at, updated_at)
-             VALUES ($1, $2, $3, true, NOW(), NOW())
+            `INSERT INTO categories (name, slug, description, image_url, sort_order, is_active, created_at, updated_at)
+             VALUES ($1, $2, $3, $4, $5, $6, NOW(), NOW())
              RETURNING *`,
-            [name, slug, body.description || '']
+            [name, slug, body.description || '', body.image_url || null, sortOrder, isActive]
           );
           return sendJson(res, 201, { status: 'success', data: rows[0] });
         }
@@ -645,14 +647,18 @@ export default async function handler(req, res) {
               name = COALESCE($1, name),
               slug = COALESCE($2, slug),
               description = COALESCE($3, description),
-              is_active = COALESCE($4, is_active),
+              image_url = $4,
+              sort_order = COALESCE($5, sort_order),
+              is_active = COALESCE($6, is_active),
               updated_at = NOW()
-             WHERE id = $5
+             WHERE id = $7
              RETURNING *`,
             [
-              body.name || null,
+              body.name ? body.name.trim() : null,
               body.slug ? toSlug(body.slug) : null,
-              body.description ?? null,
+              body.description !== undefined ? body.description : null,
+              body.image_url !== undefined ? (body.image_url || null) : null,
+              body.sort_order !== undefined && body.sort_order !== '' ? parseInt(body.sort_order, 10) : null,
               body.is_active !== undefined ? Boolean(body.is_active) : null,
               catId,
             ]
@@ -678,14 +684,79 @@ export default async function handler(req, res) {
         }
       }
 
-      // ADMIN USERS: GET /api/admin/users & PUT /api/admin/users/:id/status
+      // ADMIN SUBCATEGORIES: POST, PUT /:id, DELETE /:id
+      if (route1 === 'subcategories') {
+        if (!route2 && req.method === 'POST') {
+          const body = await getBody(req);
+          const name = (body.name || '').trim();
+          const categoryId = parseInt(body.category_id, 10);
+          if (!name || !categoryId) {
+            return sendJson(res, 400, { status: 'fail', message: 'Category and subcategory name are required.' });
+          }
+          const slug = toSlug(body.slug || name);
+          const sortOrder = body.sort_order !== undefined && body.sort_order !== '' ? parseInt(body.sort_order, 10) : 0;
+          const rows = await sql.query(
+            `INSERT INTO subcategories (category_id, name, slug, description, sort_order, is_active, created_at, updated_at)
+             VALUES ($1, $2, $3, $4, $5, true, NOW(), NOW())
+             RETURNING *`,
+            [categoryId, name, slug, body.description || '', sortOrder]
+          );
+          return sendJson(res, 201, { status: 'success', data: rows[0] });
+        }
+
+        if (route2 && req.method === 'PUT') {
+          const subId = parseInt(route2, 10);
+          const body = await getBody(req);
+          const rows = await sql.query(
+            `UPDATE subcategories SET
+              name = COALESCE($1, name),
+              slug = COALESCE($2, slug),
+              description = COALESCE($3, description),
+              sort_order = COALESCE($4, sort_order),
+              is_active = COALESCE($5, is_active),
+              updated_at = NOW()
+             WHERE id = $6
+             RETURNING *`,
+            [
+              body.name ? body.name.trim() : null,
+              body.slug ? toSlug(body.slug) : null,
+              body.description !== undefined ? body.description : null,
+              body.sort_order !== undefined && body.sort_order !== '' ? parseInt(body.sort_order, 10) : null,
+              body.is_active !== undefined ? Boolean(body.is_active) : null,
+              subId,
+            ]
+          );
+          if (rows.length === 0) {
+            return sendJson(res, 404, { status: 'fail', message: 'Subcategory not found.' });
+          }
+          return sendJson(res, 200, { status: 'success', data: rows[0] });
+        }
+
+        if (route2 && req.method === 'DELETE') {
+          const subId = parseInt(route2, 10);
+          await sql.query('UPDATE products SET subcategory_id = NULL WHERE subcategory_id = $1', [subId]);
+          await sql.query('DELETE FROM subcategories WHERE id = $1', [subId]);
+          return sendJson(res, 200, { status: 'success', message: 'Subcategory deleted.' });
+        }
+      }
+
+      // ADMIN USERS: GET /api/admin/users & PUT /api/admin/users/:id/status | /:id/role
       if (route1 === 'users') {
         if (route2 && segments[3] === 'status' && req.method === 'PUT') {
           const userId = parseInt(route2, 10);
           const body = await getBody(req);
           const rows = await sql.query(
-            'UPDATE users SET is_active = $1, updated_at = NOW() WHERE id = $2 RETURNING id, name, email, phone, role, is_active, created_at',
-            [Boolean(body.is_active), userId]
+            `UPDATE users SET
+              is_active = COALESCE($1, is_active),
+              role = COALESCE($2, role),
+              updated_at = NOW()
+             WHERE id = $3
+             RETURNING id, name, name AS full_name, email, phone, role, is_active, created_at`,
+            [
+              body.is_active !== undefined ? Boolean(body.is_active) : null,
+              body.role && ['admin', 'customer'].includes(body.role) ? body.role : null,
+              userId,
+            ]
           );
           if (rows.length === 0) {
             return sendJson(res, 404, { status: 'fail', message: 'User not found.' });
@@ -855,13 +926,19 @@ export default async function handler(req, res) {
     // ------------------------------------------------------------------------
     if (route0 === 'categories') {
       const rows = await safeQuery(
-        `SELECT c.id, c.name, c.slug, COUNT(p.id)::int AS product_count
+        `SELECT c.id, c.name, c.slug, c.description, c.image_url, c.sort_order, COUNT(p.id)::int AS product_count
          FROM categories c
          LEFT JOIN products p ON p.category_id = c.id AND p.status = 'active'
+         WHERE c.is_active = true
          GROUP BY c.id
-         ORDER BY c.id ASC`
+         ORDER BY c.sort_order ASC, c.id ASC`
       );
-      return sendJson(res, 200, { status: 'success', data: rows });
+      const subs = await safeQuery('SELECT id, category_id, name, slug, sort_order FROM subcategories WHERE is_active = true ORDER BY sort_order ASC, id ASC');
+      const data = rows.map((c) => ({
+        ...c,
+        subcategories: subs.filter((s) => s.category_id === c.id),
+      }));
+      return sendJson(res, 200, { status: 'success', data });
     }
 
     // ------------------------------------------------------------------------
@@ -1380,10 +1457,10 @@ export default async function handler(req, res) {
         const body = await getBody(req);
         const insertRes = await sql.query(
           `INSERT INTO products (
-            name, slug, product_code, sku, price, compare_price, stock, brand,
-            frame_material, frame_shape, frame_color, size, gender,
-            short_description, description, featured, bestseller, new_arrival, category_id
-          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)
+            name, slug, product_code, sku, price, compare_price, stock, low_stock_threshold, brand,
+            frame_material, frame_shape, frame_color, size, gender, status,
+            short_description, description, featured, bestseller, new_arrival, category_id, subcategory_id
+          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
           RETURNING *`,
           [
             body.name || 'Untitled Optical Product',
@@ -1393,18 +1470,21 @@ export default async function handler(req, res) {
             parseFloat(body.price || 0),
             body.compare_price ? parseFloat(body.compare_price) : null,
             parseInt(body.stock || 1, 10),
+            parseInt(body.low_stock_threshold || 5, 10),
             body.brand || 'Vision Eye Care',
             body.frame_material || null,
             body.frame_shape || null,
             body.frame_color || null,
             body.size || 'Standard',
             body.gender || 'unisex',
+            body.status || 'active',
             body.short_description || null,
             body.description || null,
             Boolean(body.featured),
             Boolean(body.bestseller),
             body.new_arrival !== undefined ? Boolean(body.new_arrival) : true,
             body.category_id ? parseInt(body.category_id, 10) : null,
+            body.subcategory_id ? parseInt(body.subcategory_id, 10) : null,
           ]
         );
         const targetId = insertRes[0].id;
@@ -1513,28 +1593,31 @@ export default async function handler(req, res) {
             price = COALESCE($2, price),
             compare_price = $3,
             stock = COALESCE($4, stock),
-            brand = COALESCE($5, brand),
-            frame_material = COALESCE($6, frame_material),
-            frame_shape = COALESCE($7, frame_shape),
-            frame_color = COALESCE($8, frame_color),
-            size = COALESCE($9, size),
-            gender = COALESCE($10, gender),
-            short_description = COALESCE($11, short_description),
-            description = COALESCE($12, description),
-            product_code = COALESCE($13, product_code),
-            sku = COALESCE($14, sku),
-            featured = COALESCE($15, featured),
-            bestseller = COALESCE($16, bestseller),
-            new_arrival = COALESCE($17, new_arrival),
-            category_id = COALESCE($18, category_id),
-            status = COALESCE($19, status),
+            low_stock_threshold = COALESCE($5, low_stock_threshold),
+            brand = COALESCE($6, brand),
+            frame_material = COALESCE($7, frame_material),
+            frame_shape = COALESCE($8, frame_shape),
+            frame_color = COALESCE($9, frame_color),
+            size = COALESCE($10, size),
+            gender = COALESCE($11, gender),
+            short_description = COALESCE($12, short_description),
+            description = COALESCE($13, description),
+            product_code = COALESCE($14, product_code),
+            sku = COALESCE($15, sku),
+            featured = COALESCE($16, featured),
+            bestseller = COALESCE($17, bestseller),
+            new_arrival = COALESCE($18, new_arrival),
+            category_id = COALESCE($19, category_id),
+            subcategory_id = $20,
+            status = COALESCE($21, status),
             updated_at = NOW()
-           WHERE id = $20`,
+           WHERE id = $22`,
           [
             body.name || null,
             body.price !== undefined ? parseFloat(body.price) : null,
             body.compare_price ? parseFloat(body.compare_price) : null,
             body.stock !== undefined ? parseInt(body.stock, 10) : null,
+            body.low_stock_threshold !== undefined ? parseInt(body.low_stock_threshold, 10) : null,
             body.brand || null,
             body.frame_material || null,
             body.frame_shape || null,
@@ -1549,6 +1632,7 @@ export default async function handler(req, res) {
             body.bestseller !== undefined ? Boolean(body.bestseller) : null,
             body.new_arrival !== undefined ? Boolean(body.new_arrival) : null,
             body.category_id ? parseInt(body.category_id, 10) : null,
+            body.subcategory_id ? parseInt(body.subcategory_id, 10) : null,
             body.status || null,
             targetId,
           ]

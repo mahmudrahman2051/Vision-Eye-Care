@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   FiImage,
   FiPlus,
@@ -18,7 +19,7 @@ const DEFAULT_BLOCKS = {
     {
       id: 1,
       src: '/hero_banner_1.png',
-      alt: 'Premium Eyewear Collection',
+      alt: 'Vision Eye Care Atelier Collection',
       title: 'Bespoke Titanium & Japanese Acetate',
       subtitle: 'Engineered for uncompromising visual clarity',
       ctaText: 'Explore Collection',
@@ -27,20 +28,20 @@ const DEFAULT_BLOCKS = {
     {
       id: 2,
       src: '/hero_banner_2.png',
-      alt: 'Designer Sunglasses',
+      alt: 'Polarized Designer Sunglasses',
       title: 'Polarized Architectural Sunglasses',
-      subtitle: '100% UV400 Protection with anti-reflective back-coating',
+      subtitle: '100% UV400 protection crafted for Bangladesh sunshine',
       ctaText: 'Shop Sunglasses',
       ctaLink: '/shop?category=sunglasses',
     },
     {
       id: 3,
       src: '/hero_banner_3.png',
-      alt: 'Fashionable Frames',
+      alt: 'Everyday Optical Frames',
       title: 'Featherlight Everyday Frames',
-      subtitle: 'Custom CNC Lens Milling crafted in Dhaka',
-      ctaText: 'Book Home Trial',
-      ctaLink: '/contact',
+      subtitle: 'Custom CNC lens fitting crafted in Dhaka',
+      ctaText: 'Shop Prescription',
+      ctaLink: '/shop?category=prescription-glasses',
     },
   ],
   heroInterval: 5000,
@@ -50,87 +51,178 @@ const DEFAULT_BLOCKS = {
       title: 'Category Promo Banner',
       placement: 'category',
       image: '/promo_banner.png',
-      alt: 'Special Eyewear Offer',
-      link: '/shop?sort=featured',
+      alt: 'Vision Eye Care Featured Collection',
+      link: '/shop?featured=true',
       enabled: true,
     },
     {
       id: 'lower-promo',
       title: 'Lower Promo Banner',
       placement: 'lower',
-      image: '/promo_banner.png',
-      alt: 'Exclusive Seasonal Drop',
+      image: '/lower_banner.png',
+      alt: 'Vision Eye Care Popular Drops',
       link: '/shop?sort=popular',
       enabled: true,
     },
   ],
-  categoryPromoBanner: {
-    image: '/promo_banner.png',
-    alt: 'Special Eyewear Offer',
-    link: '/shop?sort=featured',
-    enabled: true,
-  },
-  lowerPromoBanner: {
-    image: '/promo_banner.png',
-    alt: 'Exclusive Seasonal Drop',
-    link: '/shop?sort=popular',
-    enabled: true,
-  },
-  featuredCollections: [
+  topCategoriesEnabled: true,
+  topCategoriesTitle: 'Shop By Category',
+  topCategoriesSubtitle: 'Find Your Perfect Frame',
+  topCategories: [
     {
-      id: 'computer-glasses',
-      title: 'Computer Glasses',
-      tagline: 'Zero Power Blu-Cut',
-      badge: 'MUST HAVE',
-      dotColor: 'bg-emerald-500',
-      link: '/shop?search=computer',
-      image: 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'polarized-shades',
-      title: 'Polarized Shades',
-      tagline: '100% UV Protection',
-      badge: 'POPULAR',
-      dotColor: 'bg-amber-500',
+      id: 'sunglasses',
+      title: 'Sunglasses',
+      subtitle: '38 Designer Frames',
       link: '/shop?category=sunglasses',
-      image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&auto=format&fit=crop&q=80',
+      image: 'https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-016/01.webp',
+      fit: 'contain',
+      enabled: true,
     },
     {
-      id: 'progressive-lenses',
-      title: 'Progressive Vision',
-      tagline: 'Multi-Focal Comfort',
-      badge: 'PREMIUM',
-      dotColor: 'bg-indigo-500',
-      link: '/shop?category=eyeglasses',
-      image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&auto=format&fit=crop&q=80',
+      id: 'prescription-glasses',
+      title: 'Prescription Glasses',
+      subtitle: '56 Optical Frames',
+      link: '/shop?category=prescription-glasses',
+      image: 'https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-080/01.webp',
+      fit: 'contain',
+      enabled: true,
     },
     {
-      id: 'acetate-frames',
-      title: 'Acetate Frames',
-      tagline: 'Italian Handcrafted',
-      badge: 'TRENDING',
-      dotColor: 'bg-rose-500',
-      link: '/shop?search=acetate',
-      image: 'https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=600&auto=format&fit=crop&q=80',
+      id: 'men-frames',
+      title: "Men's Eyewear",
+      subtitle: 'Browline & Classic',
+      link: '/shop?gender=men',
+      image: 'https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-040/01.webp',
+      fit: 'contain',
+      enabled: true,
     },
     {
-      id: 'contact-lenses',
-      title: 'Contact Lenses',
-      tagline: 'Daily & Monthly',
-      badge: 'ESSENTIAL',
-      dotColor: 'bg-sky-500',
-      link: '/shop?search=Contact+Lenses',
-      image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&auto=format&fit=crop&q=80',
+      id: 'women-frames',
+      title: "Women's Eyewear",
+      subtitle: 'Cat-Eye & Oval',
+      link: '/shop?gender=women',
+      image: 'https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-093/01.webp',
+      fit: 'contain',
+      enabled: true,
+    },
+    {
+      id: 'sports-eyewear',
+      title: 'Sports Eyewear',
+      subtitle: '6 Shield & Wrap Frames',
+      link: '/shop?category=sports',
+      image: 'https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-006/01.webp',
+      fit: 'contain',
+      enabled: true,
     },
     {
       id: 'kids-eyewear',
       title: 'Kids Eyewear',
-      tagline: 'Flexible & Safe',
+      subtitle: '8 Flexible Frames',
+      link: '/shop?category=kids',
+      image: 'https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-101/01.webp',
+      fit: 'contain',
+      enabled: true,
+    },
+  ],
+  featuredCollectionsEnabled: true,
+  featuredCollectionsTitle: 'Curated Collections',
+  featuredCollectionsSubtitle: 'Explore By Style & Vision Needs',
+  featuredCollections: [
+    {
+      id: 'polarized-shades',
+      title: 'Polarized Sunglasses',
+      tagline: '100% UV400 Shield',
+      badge: 'POPULAR',
+      dotColor: 'bg-amber-500',
+      link: '/shop?category=sunglasses',
+      image: 'https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-022/01.webp',
+      fit: 'contain',
+      enabled: true,
+    },
+    {
+      id: 'optical-acetate',
+      title: 'Optical & Acetate',
+      tagline: 'Daily Prescription',
+      badge: 'BESTSELLER',
+      dotColor: 'bg-emerald-500',
+      link: '/shop?category=prescription-glasses',
+      image: 'https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-030/01.webp',
+      fit: 'contain',
+      enabled: true,
+    },
+    {
+      id: 'luxury-browline',
+      title: 'Browline & Navigator',
+      tagline: 'Signature Silhouette',
+      badge: 'TRENDING',
+      dotColor: 'bg-indigo-500',
+      link: '/shop?search=Browline',
+      image: 'https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-060/01.webp',
+      fit: 'contain',
+      enabled: true,
+    },
+    {
+      id: 'women-cateye',
+      title: "Women's Cat-Eye",
+      tagline: 'Handcrafted Elegance',
+      badge: 'PREMIUM',
+      dotColor: 'bg-rose-500',
+      link: '/shop?gender=women',
+      image: 'https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-093/01.webp',
+      fit: 'contain',
+      enabled: true,
+    },
+    {
+      id: 'sports-shield',
+      title: 'Active & Sports',
+      tagline: 'Impact Resistant TR90',
+      badge: 'PRO GEAR',
+      dotColor: 'bg-sky-500',
+      link: '/shop?category=sports',
+      image: 'https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-010/01.webp',
+      fit: 'contain',
+      enabled: true,
+    },
+    {
+      id: 'kids-flex',
+      title: 'Kids Flexible TR90',
+      tagline: 'Safe & Featherlight',
       badge: 'NEW',
       dotColor: 'bg-violet-500',
-      link: '/shop?gender=kids',
-      image: 'https://images.unsplash.com/photo-1508296695146-257a814070b4?w=600&auto=format&fit=crop&q=80',
+      link: '/shop?category=kids',
+      image: 'https://br-wispy-shadow-b4adn8lq.storage.c-6.us-east-2.aws.neon.tech/products/mrm-103/01.webp',
+      fit: 'contain',
+      enabled: true,
     },
+  ],
+  homeCarousels: [
+    {
+      id: 'new-arrivals',
+      title: 'New Arrivals',
+      subtitle: 'Latest Curated Arrivals',
+      filterType: 'new_arrival',
+      categorySlug: '',
+      viewAllLink: '/shop?sort=newest',
+      productCount: 10,
+      enabled: true,
+    },
+    {
+      id: 'best-sellers',
+      title: 'Best Sellers',
+      subtitle: 'Handcrafted Precision & Minimalist Design',
+      filterType: 'bestseller',
+      categorySlug: '',
+      viewAllLink: '/shop?sort=popular',
+      productCount: 10,
+      enabled: true,
+    },
+  ],
+  navLinks: [
+    { id: 'nav-glasses', label: 'Glasses', to: '/shop?category=prescription-glasses', enabled: true },
+    { id: 'nav-sunglasses', label: 'Sunglasses', to: '/shop?category=sunglasses', enabled: true },
+    { id: 'nav-sports', label: 'Sports', to: '/shop?category=sports', enabled: true },
+    { id: 'nav-kids', label: 'Kids', to: '/shop?category=kids', enabled: true },
+    { id: 'nav-all', label: 'All Frames', to: '/shop', enabled: true },
   ],
 };
 
@@ -143,11 +235,27 @@ const DOT_COLORS = [
   { label: 'Violet Purple', value: 'bg-violet-500' },
 ];
 
+const VALID_TABS = new Set(['hero', 'top-categories', 'promos', 'collections', 'carousels', 'nav']);
+
 export default function AdminBannersPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = VALID_TABS.has(searchParams.get('tab')) ? searchParams.get('tab') : 'top-categories';
   const [data, setData] = useState(DEFAULT_BLOCKS);
-  const [activeTab, setActiveTab] = useState('promos');
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    const t = searchParams.get('tab');
+    if (VALID_TABS.has(t)) {
+      setActiveTab(t);
+    }
+  }, [searchParams]);
+
+  const switchTab = (tab) => {
+    setActiveTab(tab);
+    setSearchParams({ tab });
+  };
 
   useEffect(() => {
     async function load() {
@@ -155,38 +263,21 @@ export default function AdminBannersPage() {
         setLoading(true);
         const res = await bannerService.getBanners();
         if (res) {
-          // Normalize promoBanners list
-          const promoList = Array.isArray(res.promoBanners)
-            ? res.promoBanners
-            : [
-                {
-                  id: 'category-promo',
-                  title: 'Category Promo Banner',
-                  placement: 'category',
-                  image: res?.categoryPromoBanner?.image || '/promo_banner.png',
-                  alt: res?.categoryPromoBanner?.alt || 'Special Eyewear Offer',
-                  link: res?.categoryPromoBanner?.link || '/shop?sort=featured',
-                  enabled: res?.categoryPromoBanner?.enabled !== false,
-                },
-                {
-                  id: 'lower-promo',
-                  title: 'Lower Promo Banner',
-                  placement: 'lower',
-                  image: res?.lowerPromoBanner?.image || '/promo_banner.png',
-                  alt: res?.lowerPromoBanner?.alt || 'Exclusive Seasonal Drop',
-                  link: res?.lowerPromoBanner?.link || '/shop?sort=popular',
-                  enabled: res?.lowerPromoBanner?.enabled !== false,
-                },
-              ];
-
           setData({
             ...DEFAULT_BLOCKS,
             ...res,
-            promoBanners: promoList,
+            heroBanners: Array.isArray(res.heroBanners) ? res.heroBanners : DEFAULT_BLOCKS.heroBanners,
+            promoBanners: Array.isArray(res.promoBanners) ? res.promoBanners : DEFAULT_BLOCKS.promoBanners,
+            topCategories: Array.isArray(res.topCategories) ? res.topCategories : DEFAULT_BLOCKS.topCategories,
+            featuredCollections: Array.isArray(res.featuredCollections)
+              ? res.featuredCollections
+              : DEFAULT_BLOCKS.featuredCollections,
+            homeCarousels: Array.isArray(res.homeCarousels) ? res.homeCarousels : DEFAULT_BLOCKS.homeCarousels,
+            navLinks: Array.isArray(res.navLinks) ? res.navLinks : DEFAULT_BLOCKS.navLinks,
           });
         }
-      } catch (err) {
-        toast.error('Failed loading banner settings, displaying defaults');
+      } catch {
+        toast.error('Failed loading storefront blocks from database');
       } finally {
         setLoading(false);
       }
@@ -199,158 +290,64 @@ export default function AdminBannersPage() {
     try {
       setSaving(true);
       await bannerService.updateBanners(data);
-      toast.success('Homepage banners & blocks saved successfully!');
-      window.dispatchEvent(new CustomEvent('banners-updated', { detail: data }));
+      toast.success('All storefront sections saved and published!');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed saving banners');
+      toast.error(err.response?.data?.message || 'Failed saving storefront configuration');
     } finally {
       setSaving(false);
     }
   };
 
   const handleReset = () => {
-    if (window.confirm('Reset all banners and blocks to default images and copy?')) {
+    if (window.confirm('Reset all banners, category cards, carousels, and navigation to defaults?')) {
       setData(DEFAULT_BLOCKS);
-      toast.success('Reset to defaults. Click Save Changes to publish.');
+      toast.success('Reset to template defaults. Click Save Changes to publish.');
     }
   };
 
-  // Helper to sync promo banners array with legacy fields
-  const syncPromoBanners = (prev, list) => {
-    const activeBanners = list.filter((b) => b.enabled !== false && b.image);
-    return {
-      ...prev,
-      promoBanners: list,
-      categoryPromoBanner: activeBanners[0] || { image: '', alt: '', link: '', enabled: false },
-      lowerPromoBanner: activeBanners[1] || { image: '', alt: '', link: '', enabled: false },
-    };
+  // Generic list helper for any editable card/link/carousel array
+  const updateListField = (listKey, index, field, value) => {
+    setData((prev) => {
+      const nextList = [...(prev[listKey] || [])];
+      nextList[index] = { ...nextList[index], [field]: value };
+      return { ...prev, [listKey]: nextList };
+    });
   };
 
-  // ==========================================
-  // Promotional Banner Handlers (Add, Remove, Toggle, Reorder, Update)
-  // ==========================================
-  const handleAddPromoBanner = () => {
-    const currentList = data.promoBanners || [];
-    const newBanner = {
-      id: Date.now(),
-      title: `Promotional Banner #${currentList.length + 1}`,
-      placement: currentList.length === 0 ? 'category' : (currentList.length === 1 ? 'lower' : 'custom'),
-      image: '/promo_banner.png',
-      alt: 'Special Eyewear Promotion',
-      link: '/shop',
-      enabled: true,
-    };
-    const updatedList = [...currentList, newBanner];
-    setData((prev) => syncPromoBanners(prev, updatedList));
-    toast.success('New promotional banner added. Remember to Save Changes.');
+  const moveListItem = (listKey, index, dir) => {
+    setData((prev) => {
+      const list = [...(prev[listKey] || [])];
+      const target = index + dir;
+      if (target < 0 || target >= list.length) return prev;
+      const tmp = list[index];
+      list[index] = list[target];
+      list[target] = tmp;
+      return { ...prev, [listKey]: list };
+    });
   };
 
-  const handleRemovePromoBanner = (index) => {
-    const currentList = data.promoBanners || [];
-    const removedTitle = currentList[index]?.title || `Banner #${index + 1}`;
-    const updatedList = currentList.filter((_, i) => i !== index);
-    setData((prev) => syncPromoBanners(prev, updatedList));
-    toast.success(`Removed "${removedTitle}". Remember to Save Changes.`);
-  };
-
-  const handleTogglePromoBanner = (index) => {
-    const currentList = data.promoBanners || [];
-    const updatedList = currentList.map((banner, i) =>
-      i === index ? { ...banner, enabled: banner.enabled === false ? true : false } : banner
-    );
-    setData((prev) => syncPromoBanners(prev, updatedList));
-  };
-
-  const handleUpdatePromoBanner = (index, field, value) => {
-    const currentList = data.promoBanners || [];
-    const updatedList = currentList.map((banner, i) =>
-      i === index ? { ...banner, [field]: value } : banner
-    );
-    setData((prev) => syncPromoBanners(prev, updatedList));
-  };
-
-  const handleMovePromoBanner = (index, direction) => {
-    const currentList = data.promoBanners || [];
-    const target = index + direction;
-    if (target < 0 || target >= currentList.length) return;
-    const updatedList = [...currentList];
-    const temp = updatedList[index];
-    updatedList[index] = updatedList[target];
-    updatedList[target] = temp;
-    setData((prev) => syncPromoBanners(prev, updatedList));
-  };
-
-  // ==========================================
-  // Hero slide handlers
-  // ==========================================
-  const handleAddHeroSlide = () => {
-    const newSlide = {
-      id: Date.now(),
-      src: '/hero_banner_1.png',
-      alt: 'Seasonal Eyewear Campaign',
-      title: 'New Season Frames',
-      subtitle: 'Hand-polished Japanese titanium and lightweight acetate',
-      ctaText: 'Shop New Arrivals',
-      ctaLink: '/shop?sort=newest',
-    };
+  const removeListItem = (listKey, index) => {
     setData((prev) => ({
       ...prev,
-      heroBanners: [...prev.heroBanners, newSlide],
+      [listKey]: (prev[listKey] || []).filter((_, i) => i !== index),
     }));
   };
 
-  const handleUpdateHeroSlide = (index, field, value) => {
-    setData((prev) => {
-      const slides = [...prev.heroBanners];
-      slides[index] = { ...slides[index], [field]: value };
-      return { ...prev, heroBanners: slides };
-    });
-  };
-
-  const handleRemoveHeroSlide = (index) => {
-    if (data.heroBanners.length <= 1) {
-      toast.error('At least one hero banner is required');
-      return;
-    }
+  const addListItem = (listKey, template) => {
     setData((prev) => ({
       ...prev,
-      heroBanners: prev.heroBanners.filter((_, i) => i !== index),
+      [listKey]: [...(prev[listKey] || []), { ...template, id: `${listKey}-${Date.now()}` }],
     }));
-  };
-
-  const handleMoveHeroSlide = (index, direction) => {
-    const target = index + direction;
-    if (target < 0 || target >= data.heroBanners.length) return;
-    setData((prev) => {
-      const slides = [...prev.heroBanners];
-      const temp = slides[index];
-      slides[index] = slides[target];
-      slides[target] = temp;
-      return { ...prev, heroBanners: slides };
-    });
-  };
-
-  // ==========================================
-  // Featured Collection Card handlers
-  // ==========================================
-  const handleUpdateCollection = (index, field, value) => {
-    setData((prev) => {
-      const colls = [...prev.featuredCollections];
-      colls[index] = { ...colls[index], [field]: value };
-      return { ...prev, featuredCollections: colls };
-    });
   };
 
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24 text-black">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-black" />
-        <span className="ml-3 font-bold text-sm">Loading banner settings...</span>
+        <span className="ml-3 font-bold text-sm">Loading storefront blocks...</span>
       </div>
     );
   }
-
-  const promoBannerCount = (data.promoBanners || []).length;
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 animate-fadeIn pb-16 font-sans">
@@ -358,10 +355,10 @@ export default function AdminBannersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-neutral-200">
         <div>
           <h1 className="text-2xl font-black text-black tracking-tight uppercase">
-            Homepage Banners & Marketing Blocks
+            Homepage Content, Category Cards &amp; Navigation
           </h1>
           <p className="text-xs text-neutral-500 mt-1">
-            Customize the Hero Slider, Promotional Campaign Banners, and 6-Card Featured Collections Grid.
+            Every section on the storefront is customizable here: Hero Slider, Shop By Category cards, Promo Banners, Curated Collections, Product Carousels, and Header Links.
           </p>
         </div>
 
@@ -387,42 +384,217 @@ export default function AdminBannersPage() {
 
       {/* Navigation Tabs */}
       <div className="flex items-center gap-2 border-b border-neutral-200 pb-2 flex-wrap">
-        <button
-          type="button"
-          onClick={() => setActiveTab('hero')}
-          className={`px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-            activeTab === 'hero'
-              ? 'bg-black text-white shadow-sm'
-              : 'text-neutral-600 hover:bg-neutral-100 hover:text-black'
-          }`}
-        >
-          Hero Banner Slider ({data.heroBanners.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab('promos')}
-          className={`px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-            activeTab === 'promos'
-              ? 'bg-black text-white shadow-sm'
-              : 'text-neutral-600 hover:bg-neutral-100 hover:text-black'
-          }`}
-        >
-          Promotional Banners ({promoBannerCount})
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab('collections')}
-          className={`px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-            activeTab === 'collections'
-              ? 'bg-black text-white shadow-sm'
-              : 'text-neutral-600 hover:bg-neutral-100 hover:text-black'
-          }`}
-        >
-          Featured Collections Grid ({data.featuredCollections.length})
-        </button>
+        {[
+          { id: 'top-categories', label: `Shop By Category (${data.topCategories.length})` },
+          { id: 'hero', label: `Hero Slider (${data.heroBanners.length})` },
+          { id: 'promos', label: `Promo Banners (${data.promoBanners.length})` },
+          { id: 'collections', label: `Curated Collections (${data.featuredCollections.length})` },
+          { id: 'carousels', label: `Product Carousels (${data.homeCarousels.length})` },
+          { id: 'nav', label: `Header Nav Links (${data.navLinks.length})` },
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => switchTab(tab.id)}
+            className={`px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+              activeTab === tab.id
+                ? 'bg-black text-white shadow-sm'
+                : 'text-neutral-600 hover:bg-neutral-100 hover:text-black'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
-      {/* TAB 1: Hero Banner Slider */}
+      {/* TAB: SHOP BY CATEGORY CARDS */}
+      {activeTab === 'top-categories' && (
+        <div className="space-y-6">
+          <div className="bg-white border border-neutral-200 p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-neutral-100">
+              <span className="text-xs font-black uppercase tracking-wider text-black">
+                Section Header &amp; Visibility
+              </span>
+              <label className="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={data.topCategoriesEnabled !== false}
+                  onChange={(e) => setData((p) => ({ ...p, topCategoriesEnabled: e.target.checked }))}
+                />
+                Show Shop By Category on Homepage
+              </label>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
+                  Section Title
+                </label>
+                <input
+                  type="text"
+                  value={data.topCategoriesTitle || ''}
+                  onChange={(e) => setData((p) => ({ ...p, topCategoriesTitle: e.target.value }))}
+                  className="w-full bg-white text-xs px-3 py-2 border border-neutral-300 focus:border-black focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
+                  Section Subtitle
+                </label>
+                <input
+                  type="text"
+                  value={data.topCategoriesSubtitle || ''}
+                  onChange={(e) => setData((p) => ({ ...p, topCategoriesSubtitle: e.target.value }))}
+                  className="w-full bg-white text-xs px-3 py-2 border border-neutral-300 focus:border-black focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between">
+            <p className="text-xs text-neutral-500">
+              Add, edit, reorder, or hide any category card rendered in Shop By Category on the homepage.
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                addListItem('topCategories', {
+                  title: 'New Eyewear Category',
+                  subtitle: 'Explore Frames',
+                  link: '/shop',
+                  image: '',
+                  fit: 'contain',
+                  enabled: true,
+                })
+              }
+              className="flex items-center gap-1.5 px-4 py-2 bg-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+            >
+              <FiPlus className="w-3.5 h-3.5" /> Add Category Card
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {data.topCategories.map((card, index) => (
+              <div
+                key={card.id || index}
+                className={`bg-white border p-5 space-y-4 ${
+                  card.enabled !== false ? 'border-neutral-200' : 'border-neutral-200 opacity-60'
+                }`}
+              >
+                <div className="flex items-center justify-between pb-2 border-b border-neutral-100">
+                  <div className="flex items-center gap-2">
+                    <span className="w-6 h-6 bg-black text-white text-xs font-bold flex items-center justify-center">
+                      {index + 1}
+                    </span>
+                    <span className="text-xs font-black uppercase text-black">{card.title}</span>
+                    <button
+                      type="button"
+                      onClick={() => updateListField('topCategories', index, 'enabled', card.enabled === false)}
+                      className={`text-[10px] font-bold px-2 py-0.5 border cursor-pointer ${
+                        card.enabled !== false
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                          : 'bg-neutral-100 text-neutral-600 border-neutral-300'
+                      }`}
+                    >
+                      {card.enabled !== false ? 'Active' : 'Hidden'}
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => moveListItem('topCategories', index, -1)}
+                      disabled={index === 0}
+                      className="p-1 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
+                    >
+                      <FiArrowUp className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveListItem('topCategories', index, 1)}
+                      disabled={index === data.topCategories.length - 1}
+                      className="p-1 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
+                    >
+                      <FiArrowDown className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeListItem('topCategories', index)}
+                      className="p-1 text-red-500 hover:text-red-700 ml-1 cursor-pointer"
+                    >
+                      <FiTrash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
+                      Card Title *
+                    </label>
+                    <input
+                      type="text"
+                      value={card.title || ''}
+                      onChange={(e) => updateListField('topCategories', index, 'title', e.target.value)}
+                      className="w-full bg-white text-xs font-semibold px-3 py-2 border border-neutral-300 focus:border-black focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
+                      Subtitle / Item Count
+                    </label>
+                    <input
+                      type="text"
+                      value={card.subtitle || ''}
+                      onChange={(e) => updateListField('topCategories', index, 'subtitle', e.target.value)}
+                      placeholder="e.g. 38 Designer Frames"
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300 focus:border-black focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="sm:col-span-2">
+                    <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
+                      Destination URL
+                    </label>
+                    <input
+                      type="text"
+                      value={card.link || ''}
+                      onChange={(e) => updateListField('topCategories', index, 'link', e.target.value)}
+                      placeholder="/shop?category=sunglasses"
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300 focus:border-black focus:outline-none font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
+                      Image Fit
+                    </label>
+                    <select
+                      value={card.fit || 'contain'}
+                      onChange={(e) => updateListField('topCategories', index, 'fit', e.target.value)}
+                      className="w-full bg-white text-xs px-2.5 py-2 border border-neutral-300 focus:border-black focus:outline-none"
+                    >
+                      <option value="contain">Studio Frame (Uncropped)</option>
+                      <option value="cover">Full Lifestyle Cover</option>
+                    </select>
+                  </div>
+                </div>
+
+                <ImageUploadBox
+                  value={card.image}
+                  onChange={(url) => updateListField('topCategories', index, 'image', url)}
+                  label="Category Card Photo"
+                  helpText="Upload a crisp frame photo or paste a Neon Storage image URL."
+                  aspectRatio="square"
+                  maxWidth={900}
+                  maxHeight={900}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB: HERO BANNER SLIDER */}
       {activeTab === 'hero' && (
         <div className="space-y-6">
           <div className="flex items-center justify-between">
@@ -432,10 +604,8 @@ export default function AdminBannersPage() {
               </label>
               <select
                 value={data.heroInterval}
-                onChange={(e) =>
-                  setData((prev) => ({ ...prev, heroInterval: Number(e.target.value) }))
-                }
-                className="bg-neutral-50 text-xs font-bold px-3 py-1.5 rounded-none border border-neutral-300 focus:outline-none focus:border-black"
+                onChange={(e) => setData((prev) => ({ ...prev, heroInterval: Number(e.target.value) }))}
+                className="bg-neutral-50 text-xs font-bold px-3 py-1.5 border border-neutral-300 focus:outline-none focus:border-black"
               >
                 <option value={3000}>3 Seconds</option>
                 <option value={5000}>5 Seconds (Recommended)</option>
@@ -446,8 +616,17 @@ export default function AdminBannersPage() {
 
             <button
               type="button"
-              onClick={handleAddHeroSlide}
-              className="flex items-center gap-1.5 px-4 py-2 bg-black text-white text-xs font-bold uppercase tracking-wider hover:bg-neutral-800 transition-colors cursor-pointer"
+              onClick={() =>
+                addListItem('heroBanners', {
+                  src: '/hero_banner_1.png',
+                  alt: 'Seasonal Eyewear Campaign',
+                  title: 'New Season Frames',
+                  subtitle: 'Handcrafted titanium and acetate eyewear',
+                  ctaText: 'Shop Now',
+                  ctaLink: '/shop',
+                })
+              }
+              className="flex items-center gap-1.5 px-4 py-2 bg-black text-white text-xs font-bold uppercase tracking-wider hover:bg-neutral-800 cursor-pointer"
             >
               <FiPlus className="w-3.5 h-3.5" /> Add Slide
             </button>
@@ -455,128 +634,80 @@ export default function AdminBannersPage() {
 
           <div className="space-y-4">
             {data.heroBanners.map((slide, index) => (
-              <div
-                key={slide.id || index}
-                className="bg-white rounded-none border border-neutral-200 p-5 shadow-xs space-y-4"
-              >
+              <div key={slide.id || index} className="bg-white border border-neutral-200 p-5 shadow-xs space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
-                  <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 bg-black text-white text-xs font-bold flex items-center justify-center">
-                      {index + 1}
-                    </span>
-                    <span className="text-xs font-bold text-black uppercase tracking-wider">
-                      Slide #{index + 1}
-                    </span>
-                  </div>
-
+                  <span className="text-xs font-bold text-black uppercase tracking-wider">
+                    Slide #{index + 1}
+                  </span>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
-                      onClick={() => handleMoveHeroSlide(index, -1)}
+                      onClick={() => moveListItem('heroBanners', index, -1)}
                       disabled={index === 0}
                       className="p-1.5 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
-                      title="Move Up"
                     >
                       <FiArrowUp className="w-4 h-4" />
                     </button>
                     <button
                       type="button"
-                      onClick={() => handleMoveHeroSlide(index, 1)}
+                      onClick={() => moveListItem('heroBanners', index, 1)}
                       disabled={index === data.heroBanners.length - 1}
                       className="p-1.5 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
-                      title="Move Down"
                     >
                       <FiArrowDown className="w-4 h-4" />
                     </button>
                     <button
                       type="button"
-                      onClick={() => handleRemoveHeroSlide(index)}
-                      className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 ml-2 cursor-pointer"
-                      title="Remove Slide"
+                      onClick={() => removeListItem('heroBanners', index)}
+                      className="p-1.5 text-red-500 hover:text-red-700 ml-2 cursor-pointer"
                     >
                       <FiTrash2 className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  <ImageUploadBox
-                    value={slide.src}
-                    onChange={(url) => handleUpdateHeroSlide(index, 'src', url)}
-                    label="Hero Slide Banner Image"
-                    helpText="Upload a high-resolution hero banner or paste an image URL. Automatically downscaled to max 1920px and optimized with WebP compression."
-                    aspectRatio="banner"
-                    maxWidth={1920}
-                    maxHeight={900}
-                  />
+                <ImageUploadBox
+                  value={slide.src}
+                  onChange={(url) => updateListField('heroBanners', index, 'src', url)}
+                  label="Hero Slide Banner Image"
+                  aspectRatio="banner"
+                  maxWidth={1920}
+                  maxHeight={900}
+                />
 
-                  {/* Form fields */}
-                  <div className="space-y-3 pt-2 border-t border-neutral-100">
-                    <div>
-                      <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
-                        Image Alt Text
-                      </label>
-                      <input
-                        type="text"
-                        value={slide.alt}
-                        onChange={(e) => handleUpdateHeroSlide(index, 'alt', e.target.value)}
-                        className="w-full bg-white text-xs px-3 py-2 rounded-none border border-neutral-300 focus:outline-none focus:border-black"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
-                          Slide Headline
-                        </label>
-                        <input
-                          type="text"
-                          value={slide.title || ''}
-                          onChange={(e) => handleUpdateHeroSlide(index, 'title', e.target.value)}
-                          placeholder="e.g. Bespoke Titanium & Japanese Acetate"
-                          className="w-full bg-white text-xs px-3 py-2 rounded-none border border-neutral-300 focus:outline-none focus:border-black"
-                        />
-                      </div>
-                      <div>
-                        <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
-                          Sub-headline / Description
-                        </label>
-                        <input
-                          type="text"
-                          value={slide.subtitle || ''}
-                          onChange={(e) => handleUpdateHeroSlide(index, 'subtitle', e.target.value)}
-                          placeholder="e.g. Engineered for uncompromising visual clarity"
-                          className="w-full bg-white text-xs px-3 py-2 rounded-none border border-neutral-300 focus:outline-none focus:border-black"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
-                          CTA Button Text
-                        </label>
-                        <input
-                          type="text"
-                          value={slide.ctaText || ''}
-                          onChange={(e) => handleUpdateHeroSlide(index, 'ctaText', e.target.value)}
-                          placeholder="e.g. Explore Collection"
-                          className="w-full bg-white text-xs px-3 py-2 rounded-none border border-neutral-300 focus:outline-none focus:border-black"
-                        />
-                      </div>
-                      <div>
-                        <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
-                          CTA Link / Destination
-                        </label>
-                        <input
-                          type="text"
-                          value={slide.ctaLink || ''}
-                          onChange={(e) => handleUpdateHeroSlide(index, 'ctaLink', e.target.value)}
-                          placeholder="e.g. /shop, /shop?category=sunglasses"
-                          className="w-full bg-white text-xs px-3 py-2 rounded-none border border-neutral-300 focus:outline-none focus:border-black font-mono text-[11px]"
-                        />
-                      </div>
-                    </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-neutral-100">
+                  <div>
+                    <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
+                      Headline
+                    </label>
+                    <input
+                      type="text"
+                      value={slide.title || ''}
+                      onChange={(e) => updateListField('heroBanners', index, 'title', e.target.value)}
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300 focus:border-black focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
+                      Alt Text
+                    </label>
+                    <input
+                      type="text"
+                      value={slide.alt || ''}
+                      onChange={(e) => updateListField('heroBanners', index, 'alt', e.target.value)}
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300 focus:border-black focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
+                      Destination Link
+                    </label>
+                    <input
+                      type="text"
+                      value={slide.ctaLink || ''}
+                      onChange={(e) => updateListField('heroBanners', index, 'ctaLink', e.target.value)}
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300 focus:border-black focus:outline-none font-mono"
+                    />
                   </div>
                 </div>
               </div>
@@ -585,159 +716,117 @@ export default function AdminBannersPage() {
         </div>
       )}
 
-      {/* TAB 2: Promotional Banners (With Full Add & Remove Capabilities) */}
+      {/* TAB: PROMO BANNERS */}
       {activeTab === 'promos' && (
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2">
-            <div>
-              <h2 className="text-sm font-black text-black uppercase tracking-wider">
-                Storefront Promotional Banners
-              </h2>
-              <p className="text-xs text-neutral-500 mt-0.5">
-                Add, reorder, remove, or toggle promotional campaign banners shown across the storefront.
-              </p>
-            </div>
+          <div className="flex items-center justify-between">
+            <p className="text-xs text-neutral-500">
+              Add, reorder, toggle, or delete promotional banners displayed between homepage sections.
+            </p>
             <button
               type="button"
-              onClick={handleAddPromoBanner}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-black hover:bg-neutral-800 text-white rounded-none text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-sm self-start sm:self-auto"
+              onClick={() =>
+                addListItem('promoBanners', {
+                  title: `Promotional Banner #${data.promoBanners.length + 1}`,
+                  image: '/promo_banner.png',
+                  alt: 'Special Eyewear Promotion',
+                  link: '/shop',
+                  enabled: true,
+                })
+              }
+              className="flex items-center gap-1.5 px-4 py-2 bg-black text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
             >
               <FiPlus className="w-4 h-4" /> Add Promotional Banner
             </button>
           </div>
 
-          {promoBannerCount === 0 ? (
-            <div className="bg-white border border-neutral-200 p-12 text-center rounded-none space-y-3">
-              <FiImage className="w-10 h-10 text-neutral-300 mx-auto" />
-              <h3 className="text-sm font-bold text-neutral-800 uppercase tracking-wider">
-                No Promotional Banners Configured
-              </h3>
-              <p className="text-xs text-neutral-500 max-w-sm mx-auto">
-                All promotional banners have been removed. Click the button below to add a promotional banner to the storefront.
-              </p>
-              <button
-                type="button"
-                onClick={handleAddPromoBanner}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider rounded-none cursor-pointer mt-2"
-              >
-                <FiPlus className="w-3.5 h-3.5" /> Add First Promotional Banner
-              </button>
+          {data.promoBanners.length === 0 ? (
+            <div className="bg-white border border-neutral-200 p-10 text-center space-y-2">
+              <FiImage className="w-8 h-8 text-neutral-300 mx-auto" />
+              <p className="text-xs text-neutral-500">No promotional banners configured.</p>
             </div>
           ) : (
             <div className="space-y-4">
               {data.promoBanners.map((banner, index) => (
                 <div
                   key={banner.id || index}
-                  className={`bg-white border transition-all rounded-none p-5 shadow-xs space-y-4 ${
-                    banner.enabled !== false
-                      ? 'border-neutral-200 hover:border-black'
-                      : 'border-neutral-200 opacity-60 bg-neutral-50'
+                  className={`bg-white border p-5 space-y-4 ${
+                    banner.enabled !== false ? 'border-neutral-200' : 'border-neutral-200 opacity-60'
                   }`}
                 >
-                  <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-6 h-6 bg-black text-white text-xs font-bold flex items-center justify-center">
-                        {index + 1}
-                      </span>
-                      <span className="text-xs font-bold text-black uppercase tracking-wider">
-                        {banner.title || `Banner #${index + 1}`}
-                      </span>
+                  <div className="flex items-center justify-between pb-2 border-b border-neutral-100">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold uppercase">{banner.title || `Banner #${index + 1}`}</span>
                       <button
                         type="button"
-                        onClick={() => handleTogglePromoBanner(index)}
-                        className={`text-[10px] font-bold px-2 py-0.5 uppercase tracking-wider cursor-pointer border transition-colors ${
+                        onClick={() => updateListField('promoBanners', index, 'enabled', banner.enabled === false)}
+                        className={`text-[10px] font-bold px-2 py-0.5 border cursor-pointer ${
                           banner.enabled !== false
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100'
-                            : 'bg-neutral-200 text-neutral-600 border-neutral-300 hover:bg-neutral-300'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                            : 'bg-neutral-100 text-neutral-600 border-neutral-300'
                         }`}
-                        title={banner.enabled !== false ? 'Click to hide banner' : 'Click to display banner'}
                       >
-                        {banner.enabled !== false ? '● Active' : '○ Hidden'}
+                        {banner.enabled !== false ? 'Active' : 'Hidden'}
                       </button>
                     </div>
-
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
-                        onClick={() => handleMovePromoBanner(index, -1)}
+                        onClick={() => moveListItem('promoBanners', index, -1)}
                         disabled={index === 0}
-                        className="p-1.5 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
-                        title="Move Up"
+                        className="p-1 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
                       >
                         <FiArrowUp className="w-4 h-4" />
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleMovePromoBanner(index, 1)}
+                        onClick={() => moveListItem('promoBanners', index, 1)}
                         disabled={index === data.promoBanners.length - 1}
-                        className="p-1.5 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
-                        title="Move Down"
+                        className="p-1 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
                       >
                         <FiArrowDown className="w-4 h-4" />
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleRemovePromoBanner(index)}
-                        className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-none ml-2 transition-colors cursor-pointer"
-                        title="Delete this banner"
+                        onClick={() => removeListItem('promoBanners', index)}
+                        className="p-1 text-red-500 hover:text-red-700 ml-2 cursor-pointer"
                       >
                         <FiTrash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
 
-                  <div className="space-y-4">
-                    <ImageUploadBox
-                      value={banner.image}
-                      onChange={(url) => handleUpdatePromoBanner(index, 'image', url)}
-                      label="Promotional Banner Image"
-                      helpText="Upload a promotional campaign graphic or enter an external image link. WebP compression applied automatically."
-                      aspectRatio="banner"
-                      maxWidth={1600}
-                      maxHeight={600}
-                    />
+                  <ImageUploadBox
+                    value={banner.image}
+                    onChange={(url) => updateListField('promoBanners', index, 'image', url)}
+                    label="Promotional Banner Image"
+                    aspectRatio="banner"
+                    maxWidth={1600}
+                    maxHeight={600}
+                  />
 
-                    {/* Inputs */}
-                    <div className="space-y-3 pt-2 border-t border-neutral-100">
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div>
-                          <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
-                            Banner Label / Title
-                          </label>
-                          <input
-                            type="text"
-                            value={banner.title || ''}
-                            onChange={(e) => handleUpdatePromoBanner(index, 'title', e.target.value)}
-                            placeholder="e.g. Category Promo Banner"
-                            className="w-full bg-white text-xs px-3 py-2 rounded-none border border-neutral-300 focus:border-black focus:outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
-                            Image Alt Text
-                          </label>
-                          <input
-                            type="text"
-                            value={banner.alt || ''}
-                            onChange={(e) => handleUpdatePromoBanner(index, 'alt', e.target.value)}
-                            placeholder="e.g. Special Eyewear Offer"
-                            className="w-full bg-white text-xs px-3 py-2 rounded-none border border-neutral-300 focus:border-black focus:outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
-                            Redirect Destination URL
-                          </label>
-                          <input
-                            type="text"
-                            value={banner.link || ''}
-                            onChange={(e) => handleUpdatePromoBanner(index, 'link', e.target.value)}
-                            placeholder="/shop?sort=featured"
-                            className="w-full bg-white text-xs px-3 py-2 rounded-none border border-neutral-300 focus:border-black focus:outline-none font-mono text-[11px]"
-                          />
-                        </div>
-                      </div>
-                    </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-neutral-100">
+                    <input
+                      type="text"
+                      value={banner.title || ''}
+                      onChange={(e) => updateListField('promoBanners', index, 'title', e.target.value)}
+                      placeholder="Banner Title"
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300"
+                    />
+                    <input
+                      type="text"
+                      value={banner.alt || ''}
+                      onChange={(e) => updateListField('promoBanners', index, 'alt', e.target.value)}
+                      placeholder="Alt text"
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300"
+                    />
+                    <input
+                      type="text"
+                      value={banner.link || ''}
+                      onChange={(e) => updateListField('promoBanners', index, 'link', e.target.value)}
+                      placeholder="/shop"
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300 font-mono"
+                    />
                   </div>
                 </div>
               ))}
@@ -746,93 +835,408 @@ export default function AdminBannersPage() {
         </div>
       )}
 
-      {/* TAB 3: Featured Collections 6-Card Grid */}
+      {/* TAB: FEATURED COLLECTIONS GRID */}
       {activeTab === 'collections' && (
-        <div className="space-y-4">
-          <p className="text-xs text-neutral-500">
-            Customize the 6 prominent square discovery cards displayed directly under categories on the homepage.
-          </p>
+        <div className="space-y-6">
+          <div className="bg-white border border-neutral-200 p-5 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
+              <span className="text-xs font-black uppercase tracking-wider text-black">
+                Curated Collections Header &amp; Visibility
+              </span>
+              <label className="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={data.featuredCollectionsEnabled !== false}
+                  onChange={(e) => setData((p) => ({ ...p, featuredCollectionsEnabled: e.target.checked }))}
+                />
+                Show Curated Collections on Homepage
+              </label>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input
+                type="text"
+                value={data.featuredCollectionsTitle || ''}
+                onChange={(e) => setData((p) => ({ ...p, featuredCollectionsTitle: e.target.value }))}
+                placeholder="Section Title"
+                className="w-full bg-white text-xs px-3 py-2 border border-neutral-300"
+              />
+              <input
+                type="text"
+                value={data.featuredCollectionsSubtitle || ''}
+                onChange={(e) => setData((p) => ({ ...p, featuredCollectionsSubtitle: e.target.value }))}
+                placeholder="Section Subtitle"
+                className="w-full bg-white text-xs px-3 py-2 border border-neutral-300"
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() =>
+                addListItem('featuredCollections', {
+                  title: 'New Collection',
+                  tagline: 'Shop Curated Frames',
+                  badge: 'NEW',
+                  dotColor: 'bg-amber-500',
+                  link: '/shop',
+                  image: '',
+                  fit: 'contain',
+                  enabled: true,
+                })
+              }
+              className="flex items-center gap-1.5 px-4 py-2 bg-black text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+            >
+              <FiPlus className="w-3.5 h-3.5" /> Add Collection Card
+            </button>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {data.featuredCollections.map((card, index) => (
               <div
                 key={card.id || index}
-                className="bg-white rounded-none border border-neutral-200 p-5 shadow-xs space-y-3"
+                className={`bg-white border p-5 space-y-3 ${
+                  card.enabled !== false ? 'border-neutral-200' : 'border-neutral-200 opacity-60'
+                }`}
               >
                 <div className="flex items-center justify-between pb-2 border-b border-neutral-100">
-                  <span className="text-xs font-black text-black uppercase tracking-wider">
-                    Card #{index + 1}: {card.title}
-                  </span>
-                  <div className="w-8 h-8 rounded-none overflow-hidden bg-neutral-100 flex-shrink-0 border border-neutral-200">
-                    <img src={card.image} alt={card.title} className="w-full h-full object-cover" />
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-black uppercase">#{index + 1}: {card.title}</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateListField('featuredCollections', index, 'enabled', card.enabled === false)
+                      }
+                      className={`text-[10px] font-bold px-2 py-0.5 border cursor-pointer ${
+                        card.enabled !== false
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                          : 'bg-neutral-100 text-neutral-600 border-neutral-300'
+                      }`}
+                    >
+                      {card.enabled !== false ? 'Active' : 'Hidden'}
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => moveListItem('featuredCollections', index, -1)}
+                      disabled={index === 0}
+                      className="p-1 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
+                    >
+                      <FiArrowUp className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveListItem('featuredCollections', index, 1)}
+                      disabled={index === data.featuredCollections.length - 1}
+                      className="p-1 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
+                    >
+                      <FiArrowDown className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeListItem('featuredCollections', index)}
+                      className="p-1 text-red-500 hover:text-red-700 ml-1 cursor-pointer"
+                    >
+                      <FiTrash2 className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">Title *</label>
-                    <input
-                      type="text"
-                      value={card.title}
-                      onChange={(e) => handleUpdateCollection(index, 'title', e.target.value)}
-                      className="w-full bg-white text-xs font-semibold px-2.5 py-1.5 rounded-none border border-neutral-300 focus:outline-none focus:border-black"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">Tagline</label>
-                    <input
-                      type="text"
-                      value={card.tagline}
-                      onChange={(e) => handleUpdateCollection(index, 'tagline', e.target.value)}
-                      className="w-full bg-white text-xs px-2.5 py-1.5 rounded-none border border-neutral-300 focus:outline-none focus:border-black"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">Badge Text</label>
-                    <input
-                      type="text"
-                      value={card.badge}
-                      onChange={(e) => handleUpdateCollection(index, 'badge', e.target.value.toUpperCase())}
-                      className="w-full bg-white text-xs font-bold px-2.5 py-1.5 rounded-none border border-neutral-300 focus:outline-none focus:border-black uppercase tracking-wider"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">Badge Color</label>
-                    <select
-                      value={card.dotColor}
-                      onChange={(e) => handleUpdateCollection(index, 'dotColor', e.target.value)}
-                      className="w-full bg-white text-xs font-bold px-2 py-1.5 rounded-none border border-neutral-300 focus:outline-none focus:border-black"
-                    >
-                      {DOT_COLORS.map((col) => (
-                        <option key={col.value} value={col.value}>
-                          {col.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="pt-1">
-                  <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">Redirect Link</label>
                   <input
                     type="text"
-                    value={card.link}
-                    onChange={(e) => handleUpdateCollection(index, 'link', e.target.value)}
-                    className="w-full bg-white text-xs px-2.5 py-1.5 rounded-none border border-neutral-300 focus:outline-none focus:border-black font-mono text-[11px]"
+                    value={card.title || ''}
+                    onChange={(e) => updateListField('featuredCollections', index, 'title', e.target.value)}
+                    placeholder="Title"
+                    className="w-full bg-white text-xs font-semibold px-2.5 py-1.5 border border-neutral-300"
                   />
+                  <input
+                    type="text"
+                    value={card.tagline || ''}
+                    onChange={(e) => updateListField('featuredCollections', index, 'tagline', e.target.value)}
+                    placeholder="Tagline"
+                    className="w-full bg-white text-xs px-2.5 py-1.5 border border-neutral-300"
+                  />
+                  <input
+                    type="text"
+                    value={card.badge || ''}
+                    onChange={(e) => updateListField('featuredCollections', index, 'badge', e.target.value.toUpperCase())}
+                    placeholder="Badge"
+                    className="w-full bg-white text-xs font-bold px-2.5 py-1.5 border border-neutral-300 uppercase"
+                  />
+                  <select
+                    value={card.dotColor || 'bg-amber-500'}
+                    onChange={(e) => updateListField('featuredCollections', index, 'dotColor', e.target.value)}
+                    className="w-full bg-white text-xs font-bold px-2 py-1.5 border border-neutral-300"
+                  >
+                    {DOT_COLORS.map((col) => (
+                      <option key={col.value} value={col.value}>
+                        {col.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
-                <div className="pt-2 border-t border-neutral-100">
-                  <ImageUploadBox
-                    value={card.image}
-                    onChange={(url) => handleUpdateCollection(index, 'image', url)}
-                    label="Card Image"
-                    helpText="Upload or paste image for this collection card."
-                    aspectRatio="square"
-                    maxWidth={800}
-                    maxHeight={800}
+                <div className="grid grid-cols-3 gap-2.5">
+                  <input
+                    type="text"
+                    value={card.link || ''}
+                    onChange={(e) => updateListField('featuredCollections', index, 'link', e.target.value)}
+                    placeholder="/shop"
+                    className="col-span-2 bg-white text-xs px-2.5 py-1.5 border border-neutral-300 font-mono"
                   />
+                  <select
+                    value={card.fit || 'contain'}
+                    onChange={(e) => updateListField('featuredCollections', index, 'fit', e.target.value)}
+                    className="bg-white text-xs px-2 py-1.5 border border-neutral-300"
+                  >
+                    <option value="contain">Studio Contain</option>
+                    <option value="cover">Full Cover</option>
+                  </select>
                 </div>
+
+                <ImageUploadBox
+                  value={card.image}
+                  onChange={(url) => updateListField('featuredCollections', index, 'image', url)}
+                  label="Card Image"
+                  aspectRatio="square"
+                  maxWidth={800}
+                  maxHeight={800}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB: HOMEPAGE PRODUCT CAROUSELS */}
+      {activeTab === 'carousels' && (
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <p className="text-xs text-neutral-500">
+              Customize which product carousels appear on the homepage, their headings, filtering, and item limits.
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                addListItem('homeCarousels', {
+                  title: 'Featured Frames',
+                  subtitle: 'Curated For You',
+                  filterType: 'featured',
+                  categorySlug: '',
+                  viewAllLink: '/shop',
+                  productCount: 10,
+                  enabled: true,
+                })
+              }
+              className="flex items-center gap-1.5 px-4 py-2 bg-black text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+            >
+              <FiPlus className="w-3.5 h-3.5" /> Add Carousel
+            </button>
+          </div>
+
+          <div className="space-y-4">
+            {data.homeCarousels.map((c, index) => (
+              <div
+                key={c.id || index}
+                className={`bg-white border p-5 space-y-4 ${
+                  c.enabled !== false ? 'border-neutral-200' : 'border-neutral-200 opacity-60'
+                }`}
+              >
+                <div className="flex items-center justify-between pb-2 border-b border-neutral-100">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-black uppercase">{c.title}</span>
+                    <button
+                      type="button"
+                      onClick={() => updateListField('homeCarousels', index, 'enabled', c.enabled === false)}
+                      className={`text-[10px] font-bold px-2 py-0.5 border cursor-pointer ${
+                        c.enabled !== false
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                          : 'bg-neutral-100 text-neutral-600 border-neutral-300'
+                      }`}
+                    >
+                      {c.enabled !== false ? 'Active' : 'Hidden'}
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => moveListItem('homeCarousels', index, -1)}
+                      disabled={index === 0}
+                      className="p-1 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
+                    >
+                      <FiArrowUp className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveListItem('homeCarousels', index, 1)}
+                      disabled={index === data.homeCarousels.length - 1}
+                      className="p-1 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
+                    >
+                      <FiArrowDown className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeListItem('homeCarousels', index)}
+                      className="p-1 text-red-500 hover:text-red-700 ml-1 cursor-pointer"
+                    >
+                      <FiTrash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                  <div>
+                    <label className="text-[10px] font-bold text-neutral-600 uppercase block mb-1">Title</label>
+                    <input
+                      type="text"
+                      value={c.title || ''}
+                      onChange={(e) => updateListField('homeCarousels', index, 'title', e.target.value)}
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-neutral-600 uppercase block mb-1">Subtitle</label>
+                    <input
+                      type="text"
+                      value={c.subtitle || ''}
+                      onChange={(e) => updateListField('homeCarousels', index, 'subtitle', e.target.value)}
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-neutral-600 uppercase block mb-1">Filter Source</label>
+                    <select
+                      value={c.filterType || 'new_arrival'}
+                      onChange={(e) => updateListField('homeCarousels', index, 'filterType', e.target.value)}
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300"
+                    >
+                      <option value="new_arrival">New Arrivals</option>
+                      <option value="bestseller">Best Sellers</option>
+                      <option value="featured">Featured Products</option>
+                      <option value="category">Specific Category Slug</option>
+                      <option value="all">All Catalog</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-neutral-600 uppercase block mb-1">
+                      Category Slug / View All
+                    </label>
+                    <input
+                      type="text"
+                      value={c.filterType === 'category' ? (c.categorySlug || '') : (c.viewAllLink || '')}
+                      onChange={(e) =>
+                        updateListField(
+                          'homeCarousels',
+                          index,
+                          c.filterType === 'category' ? 'categorySlug' : 'viewAllLink',
+                          e.target.value
+                        )
+                      }
+                      placeholder={c.filterType === 'category' ? 'sunglasses' : '/shop'}
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300 font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-neutral-600 uppercase block mb-1">Items Count</label>
+                    <input
+                      type="number"
+                      min={2}
+                      max={30}
+                      value={c.productCount || 10}
+                      onChange={(e) => updateListField('homeCarousels', index, 'productCount', Number(e.target.value))}
+                      className="w-full bg-white text-xs px-3 py-2 border border-neutral-300"
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB: HEADER NAVIGATION LINKS */}
+      {activeTab === 'nav' && (
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <p className="text-xs text-neutral-500">
+              Customize the desktop header &amp; mobile drawer navigation menu items and destination URLs.
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                addListItem('navLinks', {
+                  label: 'New Link',
+                  to: '/shop',
+                  enabled: true,
+                })
+              }
+              className="flex items-center gap-1.5 px-4 py-2 bg-black text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+            >
+              <FiPlus className="w-3.5 h-3.5" /> Add Menu Link
+            </button>
+          </div>
+
+          <div className="space-y-3">
+            {data.navLinks.map((nav, index) => (
+              <div
+                key={nav.id || index}
+                className={`bg-white border p-4 flex flex-wrap items-center gap-3 ${
+                  nav.enabled !== false ? 'border-neutral-200' : 'border-neutral-200 opacity-60'
+                }`}
+              >
+                <span className="w-6 h-6 bg-black text-white text-xs font-bold flex items-center justify-center">
+                  {index + 1}
+                </span>
+                <input
+                  type="text"
+                  value={nav.label || ''}
+                  onChange={(e) => updateListField('navLinks', index, 'label', e.target.value)}
+                  placeholder="Menu Label (e.g. Sunglasses)"
+                  className="flex-1 min-w-[140px] bg-white text-xs font-semibold px-3 py-2 border border-neutral-300"
+                />
+                <input
+                  type="text"
+                  value={nav.to || ''}
+                  onChange={(e) => updateListField('navLinks', index, 'to', e.target.value)}
+                  placeholder="/shop?category=sunglasses"
+                  className="flex-1 min-w-[200px] bg-white text-xs px-3 py-2 border border-neutral-300 font-mono"
+                />
+                <button
+                  type="button"
+                  onClick={() => updateListField('navLinks', index, 'enabled', nav.enabled === false)}
+                  className={`text-[10px] font-bold px-2.5 py-1.5 border cursor-pointer ${
+                    nav.enabled !== false
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                      : 'bg-neutral-100 text-neutral-600 border-neutral-300'
+                  }`}
+                >
+                  {nav.enabled !== false ? 'Visible' : 'Hidden'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => moveListItem('navLinks', index, -1)}
+                  disabled={index === 0}
+                  className="p-1 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
+                >
+                  <FiArrowUp className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => moveListItem('navLinks', index, 1)}
+                  disabled={index === data.navLinks.length - 1}
+                  className="p-1 text-neutral-400 hover:text-black disabled:opacity-20 cursor-pointer"
+                >
+                  <FiArrowDown className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => removeListItem('navLinks', index)}
+                  className="p-1 text-red-500 hover:text-red-700 cursor-pointer"
+                >
+                  <FiTrash2 className="w-4 h-4" />
+                </button>
               </div>
             ))}
           </div>
@@ -848,7 +1252,7 @@ export default function AdminBannersPage() {
           className="flex items-center gap-2 px-8 py-3 rounded-none bg-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-widest transition-all shadow-sm disabled:opacity-50 cursor-pointer"
         >
           <FiSave className="w-4 h-4" />
-          <span>{saving ? 'Saving...' : 'Save & Publish Marketing Blocks'}</span>
+          <span>{saving ? 'Saving...' : 'Save & Publish Storefront Content'}</span>
         </button>
       </div>
     </div>
