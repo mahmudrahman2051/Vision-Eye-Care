@@ -135,35 +135,29 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [bootState.status, retryIn]);
 
-  if (bootState.status !== 'ready' || !bootState.data) {
-    return (
-      <SplashScreen
-        progress={bootState.progress}
-        statusMessage={bootState.statusMessage}
-        errorMessage={bootState.errorMessage}
-        retryIn={retryIn}
-        onRetry={handleManualRetry}
-        readyToDismiss={false}
-        onFinish={handleSplashFinish}
-      />
-    );
-  }
+  const isReady = bootState.status === 'ready' && Boolean(bootState.data);
 
   return (
-    <BootstrapProvider value={bootState.data}>
-      <AuthProvider>
-        <SettingsProvider>
-          <WishlistProvider>
-            <CartProvider>
-              {showSplash && (
-                <SplashScreen
-                  progress={bootState.progress}
-                  statusMessage={bootState.statusMessage}
-                  readyToDismiss={true}
-                  onFinish={handleSplashFinish}
-                />
-              )}
-              <BrowserRouter>
+    <>
+      {showSplash && (
+        <SplashScreen
+          progress={bootState.progress}
+          statusMessage={bootState.statusMessage}
+          errorMessage={bootState.errorMessage}
+          retryIn={retryIn}
+          onRetry={handleManualRetry}
+          readyToDismiss={isReady}
+          onFinish={handleSplashFinish}
+        />
+      )}
+
+      {isReady && (
+        <BootstrapProvider value={bootState.data}>
+          <AuthProvider>
+            <SettingsProvider>
+              <WishlistProvider>
+                <CartProvider>
+                  <BrowserRouter>
             <ScrollRestoration />
             <FacebookPixelTracker />
             <Toaster
@@ -274,10 +268,12 @@ export default function App() {
               </Route>
             </Routes>
           </BrowserRouter>
-        </CartProvider>
-      </WishlistProvider>
-    </SettingsProvider>
-  </AuthProvider>
-</BootstrapProvider>
-);
+                </CartProvider>
+              </WishlistProvider>
+            </SettingsProvider>
+          </AuthProvider>
+        </BootstrapProvider>
+      )}
+    </>
+  );
 }
