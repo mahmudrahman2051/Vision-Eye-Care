@@ -5,7 +5,7 @@
   font-family: 'Clarity City', 'Questrial', sans-serif !important;
 }
 
-@theme extend {
+@theme {
   --color-brand-cream: #F4F4F5;
   --color-brand-cream-dark: #E4E4E7;
   --color-brand-cream-light: #FAFAFA;
@@ -20,41 +20,43 @@
 }
 
 /* ============================================
-   Global Resets & Base Styles
+   Global Resets & Base Styles (Layered for Tailwind v4 utility precedence)
    ============================================ */
 
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-body {
-  font-family: var(--font-sans), 'Questrial', sans-serif;
-  background-color: #FFFFFF;
-  color: #1A1A1A;
-  line-height: 1.5;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
+  body {
+    font-family: var(--font-sans), 'Questrial', sans-serif;
+    background-color: #FFFFFF;
+    color: #1A1A1A;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 
-button, input, select, textarea {
-  font-family: inherit;
-}
+  button, input, select, textarea {
+    font-family: inherit;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-img {
-  max-width: 100%;
-  display: block;
-}
+  img {
+    max-width: 100%;
+    display: block;
+  }
 
-button {
-  cursor: pointer;
-  font-family: inherit;
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
 }
 
 /* ============================================
