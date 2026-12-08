@@ -28,11 +28,15 @@ async function safeQuery(queryString, params = []) {
 }
 
 // Dynamic password verification helper (Zero top-level dependencies)
+async function getBcrypt() {
+  const bcryptModule = await import('bcryptjs');
+  return bcryptModule.default?.default || bcryptModule.default || bcryptModule;
+}
+
 async function verifyPassword(password, hash) {
   if (!password || !hash) return false;
   try {
-    const bcryptModule = await import('bcryptjs');
-    const bcrypt = bcryptModule.default?.default || bcryptModule.default || bcryptModule;
+    const bcrypt = await getBcrypt();
     if (typeof bcrypt.compare === 'function') {
       return await bcrypt.compare(password, hash);
     }
@@ -40,6 +44,30 @@ async function verifyPassword(password, hash) {
     console.error('Password verification error:', err);
   }
   return false;
+}
+
+async function hashPassword(password) {
+  const bcrypt = await getBcrypt();
+  return await bcrypt.hash(password, 10);
+}
+
+function getRequestUserId(req) {
+  const authHeader = req.headers?.authorization || '';
+  const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+  if (token && token.startsWith('vec_token_')) {
+    const parts = token.split('_');
+    const userId = parseInt(parts[2], 10);
+    return Number.isFinite(userId) && userId > 0 ? userId : null;
+  }
+  return null;
+}
+
+function toSlug(val = '') {
+  return String(val)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)+/g, '');
 }
 
 // Never expose wholesale_price on public or storefront API responses
@@ -516,21 +544,255 @@ export default async function handler(req, res) {
         });
       }
 
-      // ADMIN ORDERS: GET /api/admin/orders
+      // ADMIN ORDERS: GET /api/admin/orders & PUT /api/admin/orders/:id/status
       if (route1 === 'orders') {
-        const orders = await safeQuery('SELECT * FROM orders ORDER BY id DESC LIMIT 100');
+        if (route2 && segments[3] === 'status' && req.method === 'PUT') {
+          const orderId = parseInt(route2, 10);
+          const body = await getBody(req);
+          const rows = await sql.query(
+            `UPDATE orders SET
+              order_status = COALESCE($1, order_status),
+              payment_status = COALESCE($2, payment_status),
+              updated_at = NOW()
+             WHERE id = $3
+             RETURNING *`,
+            [body.order_status || null, body.payment_status || null, orderId]
+          );
+          if (rows.length === 0) {
+            return sendJson(res, 404, { status: 'fail', message: 'Order not found' });
+          }
+          return sendJson(res, 200, { status: 'success', data: rows[0] });
+        }
+
+        const search = url.searchParams.get('search') || '';
+        const orderStatus = url.searchParams.get('order_status') || '';
+        const page = Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1);
+        const limit = Math.max(1, parseInt(url.searchParams.get('limit'), 10) || 15);
+
+        let where = 'WHERE 1=1';
+        const params = [];
+        let pIdx = 1;
+        if (search) {
+          where += ` AND (order_number ILIKE $${pIdx} OR shipping_name ILIKE $${pIdx} OR shipping_phone ILIKE $${pIdx})`;
+          params.push(`%${search}%`);
+          pIdx++;
+        }
+        if (orderStatus) {
+          where += ` AND order_status = $${pIdx}`;
+          params.push(orderStatus);
+          pIdx++;
+        }
+
+        const countRes = await safeQuery(`SELECT COUNT(*) AS total FROM orders ${where}`, params);
+        const total = parseInt(countRes[0]?.total || 0, 10);
+        const orders = await safeQuery(
+          `SELECT * FROM orders ${where} ORDER BY id DESC LIMIT $${pIdx} OFFSET $${pIdx + 1}`,
+          [...params, limit, (page - 1) * limit]
+        );
         return sendJson(res, 200, {
           status: 'success',
           data: {
             orders,
             pagination: {
-              total: orders.length,
-              page: 1,
-              limit: 100,
-              total_pages: 1,
+              total,
+              page,
+              limit,
+              total_pages: Math.ceil(total / limit) || 1,
             },
           },
         });
+      }
+
+      // ADMIN CATEGORIES: GET, POST, PUT /:id, DELETE /:id
+      if (route1 === 'categories') {
+        if (!route2 && req.method === 'GET') {
+          const cats = await safeQuery(
+            `SELECT c.*, COUNT(p.id)::int AS product_count
+             FROM categories c
+             LEFT JOIN products p ON p.category_id = c.id
+             GROUP BY c.id
+             ORDER BY c.sort_order ASC, c.id ASC`
+          );
+          const subs = await safeQuery('SELECT * FROM subcategories ORDER BY sort_order ASC, id ASC');
+          const enriched = cats.map((c) => ({
+            ...c,
+            subcategories: subs.filter((s) => s.category_id === c.id),
+          }));
+          return sendJson(res, 200, { status: 'success', data: enriched });
+        }
+
+        if (!route2 && req.method === 'POST') {
+          const body = await getBody(req);
+          const name = (body.name || '').trim();
+          if (!name) {
+            return sendJson(res, 400, { status: 'fail', message: 'Category name is required.' });
+          }
+          const slug = toSlug(body.slug || name);
+          const rows = await sql.query(
+            `INSERT INTO categories (name, slug, description, is_active, created_at, updated_at)
+             VALUES ($1, $2, $3, true, NOW(), NOW())
+             RETURNING *`,
+            [name, slug, body.description || '']
+          );
+          return sendJson(res, 201, { status: 'success', data: rows[0] });
+        }
+
+        if (route2 && req.method === 'PUT') {
+          const catId = parseInt(route2, 10);
+          const body = await getBody(req);
+          const rows = await sql.query(
+            `UPDATE categories SET
+              name = COALESCE($1, name),
+              slug = COALESCE($2, slug),
+              description = COALESCE($3, description),
+              is_active = COALESCE($4, is_active),
+              updated_at = NOW()
+             WHERE id = $5
+             RETURNING *`,
+            [
+              body.name || null,
+              body.slug ? toSlug(body.slug) : null,
+              body.description ?? null,
+              body.is_active !== undefined ? Boolean(body.is_active) : null,
+              catId,
+            ]
+          );
+          if (rows.length === 0) {
+            return sendJson(res, 404, { status: 'fail', message: 'Category not found.' });
+          }
+          return sendJson(res, 200, { status: 'success', data: rows[0] });
+        }
+
+        if (route2 && req.method === 'DELETE') {
+          const catId = parseInt(route2, 10);
+          const refRes = await safeQuery('SELECT COUNT(*)::int AS cnt FROM products WHERE category_id = $1', [catId]);
+          if ((refRes[0]?.cnt || 0) > 0) {
+            return sendJson(res, 400, {
+              status: 'fail',
+              message: 'Cannot delete category containing products.',
+            });
+          }
+          await sql.query('DELETE FROM subcategories WHERE category_id = $1', [catId]);
+          await sql.query('DELETE FROM categories WHERE id = $1', [catId]);
+          return sendJson(res, 200, { status: 'success', message: 'Category deleted.' });
+        }
+      }
+
+      // ADMIN USERS: GET /api/admin/users & PUT /api/admin/users/:id/status
+      if (route1 === 'users') {
+        if (route2 && segments[3] === 'status' && req.method === 'PUT') {
+          const userId = parseInt(route2, 10);
+          const body = await getBody(req);
+          const rows = await sql.query(
+            'UPDATE users SET is_active = $1, updated_at = NOW() WHERE id = $2 RETURNING id, name, email, phone, role, is_active, created_at',
+            [Boolean(body.is_active), userId]
+          );
+          if (rows.length === 0) {
+            return sendJson(res, 404, { status: 'fail', message: 'User not found.' });
+          }
+          return sendJson(res, 200, { status: 'success', data: rows[0] });
+        }
+
+        if (req.method === 'GET') {
+          const search = url.searchParams.get('search') || '';
+          const role = url.searchParams.get('role') || '';
+          const page = Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1);
+          const limit = Math.max(1, parseInt(url.searchParams.get('limit'), 10) || 15);
+
+          let where = 'WHERE 1=1';
+          const params = [];
+          let uIdx = 1;
+          if (search) {
+            where += ` AND (name ILIKE $${uIdx} OR email ILIKE $${uIdx} OR phone ILIKE $${uIdx})`;
+            params.push(`%${search}%`);
+            uIdx++;
+          }
+          if (role) {
+            where += ` AND role = $${uIdx}`;
+            params.push(role);
+            uIdx++;
+          }
+
+          const countRes = await safeQuery(`SELECT COUNT(*) AS total FROM users ${where}`, params);
+          const total = parseInt(countRes[0]?.total || 0, 10);
+          const users = await safeQuery(
+            `SELECT id, name, name AS full_name, email, phone, role, is_active, auth_provider, created_at
+             FROM users ${where}
+             ORDER BY id DESC LIMIT $${uIdx} OFFSET $${uIdx + 1}`,
+            [...params, limit, (page - 1) * limit]
+          );
+          return sendJson(res, 200, {
+            status: 'success',
+            data: {
+              users,
+              pagination: {
+                total,
+                page,
+                limit,
+                total_pages: Math.ceil(total / limit) || 1,
+              },
+            },
+          });
+        }
+      }
+
+      // ADMIN REVIEWS: GET, PUT /:id/visibility, DELETE /:id
+      if (route1 === 'reviews') {
+        if (!route2 && req.method === 'GET') {
+          const reviews = await safeQuery(
+            `SELECT r.*, p.name AS product_name, u.name AS user_name, u.email AS user_email
+             FROM reviews r
+             LEFT JOIN products p ON r.product_id = p.id
+             LEFT JOIN users u ON r.user_id = u.id
+             ORDER BY r.created_at DESC, r.id DESC`
+          );
+          return sendJson(res, 200, { status: 'success', data: reviews });
+        }
+        if (route2 && segments[3] === 'visibility' && req.method === 'PUT') {
+          const reviewId = parseInt(route2, 10);
+          const body = await getBody(req);
+          const rows = await sql.query(
+            'UPDATE reviews SET is_visible = $1, updated_at = NOW() WHERE id = $2 RETURNING *',
+            [Boolean(body.is_visible), reviewId]
+          );
+          return sendJson(res, 200, { status: 'success', data: rows[0] || null });
+        }
+        if (route2 && req.method === 'DELETE') {
+          await sql.query('DELETE FROM reviews WHERE id = $1', [parseInt(route2, 10)]);
+          return sendJson(res, 200, { status: 'success', message: 'Review deleted.' });
+        }
+      }
+
+      // ADMIN INQUIRIES: GET, PUT /:id/status, DELETE /:id
+      if (route1 === 'inquiries') {
+        if (!route2 && req.method === 'GET') {
+          const rows = await safeQuery('SELECT * FROM contact_messages ORDER BY created_at DESC, id DESC');
+          return sendJson(res, 200, { status: 'success', data: rows });
+        }
+        if (route2 && segments[3] === 'status' && req.method === 'PUT') {
+          const body = await getBody(req);
+          const rows = await sql.query(
+            'UPDATE contact_messages SET is_read = $1 WHERE id = $2 RETURNING *',
+            [Boolean(body.is_read), parseInt(route2, 10)]
+          );
+          return sendJson(res, 200, { status: 'success', data: rows[0] || null });
+        }
+        if (route2 && req.method === 'DELETE') {
+          await sql.query('DELETE FROM contact_messages WHERE id = $1', [parseInt(route2, 10)]);
+          return sendJson(res, 200, { status: 'success', message: 'Inquiry deleted.' });
+        }
+      }
+
+      // ADMIN SUBSCRIBERS: GET, DELETE /:id
+      if (route1 === 'subscribers') {
+        if (!route2 && req.method === 'GET') {
+          const rows = await safeQuery('SELECT * FROM newsletter_subscribers ORDER BY subscribed_at DESC, id DESC');
+          return sendJson(res, 200, { status: 'success', data: rows });
+        }
+        if (route2 && req.method === 'DELETE') {
+          await sql.query('DELETE FROM newsletter_subscribers WHERE id = $1', [parseInt(route2, 10)]);
+          return sendJson(res, 200, { status: 'success', message: 'Subscriber deleted.' });
+        }
       }
 
       // ADMIN STORE SETTINGS: GET & PUT /api/admin/settings
@@ -611,28 +873,61 @@ export default async function handler(req, res) {
       }
 
       if (route1 === 'me') {
-        const authHeader = req.headers.authorization || '';
-        const token = authHeader.replace(/^Bearer\s+/i, '').trim();
-
-        if (token && token.startsWith('vec_token_')) {
-          const parts = token.split('_');
-          const userId = parseInt(parts[2], 10);
-          if (userId) {
-            const userRows = await safeQuery(
-              'SELECT id, name, email, phone, role, is_active FROM users WHERE id = $1 LIMIT 1',
-              [userId]
-            );
-            if (userRows.length > 0 && userRows[0].is_active) {
-              return sendJson(res, 200, {
-                status: 'success',
-                user: userRows[0],
-                data: { user: userRows[0] },
-              });
-            }
+        const userId = getRequestUserId(req);
+        if (userId) {
+          const userRows = await safeQuery(
+            'SELECT id, name, name AS full_name, email, phone, role, is_active FROM users WHERE id = $1 LIMIT 1',
+            [userId]
+          );
+          if (userRows.length > 0 && userRows[0].is_active) {
+            return sendJson(res, 200, {
+              status: 'success',
+              user: userRows[0],
+              data: { user: userRows[0] },
+            });
           }
         }
 
         return sendJson(res, 401, { status: 'fail', message: 'Not authenticated' });
+      }
+
+      if (route1 === 'register' && req.method === 'POST') {
+        const body = await getBody(req);
+        const name = (body.full_name || body.name || '').trim();
+        const email = (body.email || '').trim().toLowerCase();
+        const phone = (body.phone || '').trim() || null;
+        const password = body.password || '';
+
+        if (!name || !email || password.length < 6) {
+          return sendJson(res, 400, {
+            status: 'fail',
+            message: 'Name, valid email, and password (min 6 characters) are required.',
+          });
+        }
+
+        const existing = await safeQuery('SELECT id FROM users WHERE LOWER(email) = LOWER($1) LIMIT 1', [email]);
+        if (existing.length > 0) {
+          return sendJson(res, 409, {
+            status: 'fail',
+            message: 'An account with this email already exists.',
+          });
+        }
+
+        const passwordHash = await hashPassword(password);
+        const inserted = await sql.query(
+          `INSERT INTO users (name, email, phone, password_hash, role, is_active, auth_provider, created_at, updated_at)
+           VALUES ($1, $2, $3, $4, 'customer', true, 'local', NOW(), NOW())
+           RETURNING id, name, name AS full_name, email, phone, role, is_active`,
+          [name, email, phone, passwordHash]
+        );
+        const user = inserted[0];
+        const token = `vec_token_${user.id}_${Date.now()}`;
+        return sendJson(res, 201, {
+          status: 'success',
+          token,
+          user,
+          data: { token, user },
+        });
       }
 
       if (route1 === 'login' && req.method === 'POST') {
@@ -702,6 +997,208 @@ export default async function handler(req, res) {
     }
 
     // ------------------------------------------------------------------------
+    // CONTACT & NEWSLETTER
+    // ------------------------------------------------------------------------
+    if (route0 === 'contact' && req.method === 'POST') {
+      const body = await getBody(req);
+      const name = (body.name || '').trim();
+      const email = (body.email || '').trim();
+      const subject = (body.subject || '').trim();
+      const message = (body.message || '').trim();
+      if (!name || !email || !subject || !message) {
+        return sendJson(res, 400, { status: 'fail', message: 'Please fill in all required fields.' });
+      }
+      const rows = await sql.query(
+        `INSERT INTO contact_messages (name, email, phone, subject, message, is_read, created_at)
+         VALUES ($1, $2, $3, $4, $5, false, NOW())
+         RETURNING *`,
+        [name, email, (body.phone || '').trim() || null, subject, message]
+      );
+      return sendJson(res, 201, { status: 'success', data: rows[0] });
+    }
+
+    if (route0 === 'newsletter' && req.method === 'POST') {
+      const body = await getBody(req);
+      const email = (body.email || '').trim().toLowerCase();
+      if (!email) {
+        return sendJson(res, 400, { status: 'fail', message: 'Email is required.' });
+      }
+      const existing = await safeQuery(
+        'SELECT id FROM newsletter_subscribers WHERE LOWER(email) = LOWER($1) LIMIT 1',
+        [email]
+      );
+      if (existing.length > 0) {
+        await sql.query(
+          'UPDATE newsletter_subscribers SET is_subscribed = true, subscribed_at = NOW(), unsubscribed_at = NULL WHERE id = $1',
+          [existing[0].id]
+        );
+      } else {
+        await sql.query(
+          'INSERT INTO newsletter_subscribers (email, is_subscribed, subscribed_at) VALUES ($1, true, NOW())',
+          [email]
+        );
+      }
+      return sendJson(res, 200, { status: 'success', message: 'Subscribed successfully!' });
+    }
+
+    // ------------------------------------------------------------------------
+    // USER PROFILE, PASSWORD & ADDRESSES
+    // ------------------------------------------------------------------------
+    if (route0 === 'users') {
+      const userId = getRequestUserId(req);
+      if (!userId) {
+        return sendJson(res, 401, { status: 'fail', message: 'Not authenticated.' });
+      }
+
+      if (route1 === 'profile') {
+        if (req.method === 'GET') {
+          const rows = await safeQuery(
+            'SELECT id, name, name AS full_name, email, phone, role, is_active FROM users WHERE id = $1 LIMIT 1',
+            [userId]
+          );
+          return sendJson(res, 200, { status: 'success', data: rows[0] || null });
+        }
+        if (req.method === 'PUT') {
+          const body = await getBody(req);
+          const rows = await sql.query(
+            `UPDATE users SET
+              name = COALESCE($1, name),
+              phone = COALESCE($2, phone),
+              updated_at = NOW()
+             WHERE id = $3
+             RETURNING id, name, name AS full_name, email, phone, role, is_active`,
+            [body.full_name || body.name || null, body.phone ?? null, userId]
+          );
+          return sendJson(res, 200, { status: 'success', data: rows[0] || null });
+        }
+      }
+
+      if (route1 === 'password' && req.method === 'PUT') {
+        const body = await getBody(req);
+        if (!body.current_password || !body.new_password || body.new_password.length < 6) {
+          return sendJson(res, 400, { status: 'fail', message: 'Valid current and new passwords are required.' });
+        }
+        const rows = await safeQuery('SELECT password_hash FROM users WHERE id = $1 LIMIT 1', [userId]);
+        if (rows.length === 0 || !(await verifyPassword(body.current_password, rows[0].password_hash))) {
+          return sendJson(res, 400, { status: 'fail', message: 'Current password is incorrect.' });
+        }
+        const nextHash = await hashPassword(body.new_password);
+        await sql.query('UPDATE users SET password_hash = $1, updated_at = NOW() WHERE id = $2', [nextHash, userId]);
+        return sendJson(res, 200, { status: 'success', message: 'Password updated successfully!' });
+      }
+
+      if (route1 === 'addresses') {
+        if (!route2 && req.method === 'GET') {
+          const rows = await safeQuery(
+            'SELECT * FROM addresses WHERE user_id = $1 ORDER BY is_default DESC, id DESC',
+            [userId]
+          );
+          return sendJson(res, 200, { status: 'success', data: rows });
+        }
+        if (!route2 && req.method === 'POST') {
+          const body = await getBody(req);
+          if (body.is_default) {
+            await sql.query('UPDATE addresses SET is_default = false WHERE user_id = $1', [userId]);
+          }
+          const rows = await sql.query(
+            `INSERT INTO addresses (user_id, label, full_name, phone, address, city, area, postal_code, country, is_default, created_at, updated_at)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NOW(), NOW())
+             RETURNING *`,
+            [
+              userId,
+              body.label || 'Home',
+              body.full_name || '',
+              body.phone || '',
+              body.address || '',
+              body.city || 'Dhaka',
+              body.area || '',
+              body.postal_code || '',
+              body.country || 'Bangladesh',
+              Boolean(body.is_default),
+            ]
+          );
+          return sendJson(res, 201, { status: 'success', data: rows[0] });
+        }
+        if (route2 && req.method === 'PUT') {
+          const addrId = parseInt(route2, 10);
+          const body = await getBody(req);
+          if (body.is_default) {
+            await sql.query('UPDATE addresses SET is_default = false WHERE user_id = $1', [userId]);
+          }
+          const rows = await sql.query(
+            `UPDATE addresses SET
+              label = COALESCE($1, label),
+              full_name = COALESCE($2, full_name),
+              phone = COALESCE($3, phone),
+              address = COALESCE($4, address),
+              city = COALESCE($5, city),
+              area = COALESCE($6, area),
+              postal_code = COALESCE($7, postal_code),
+              is_default = COALESCE($8, is_default),
+              updated_at = NOW()
+             WHERE id = $9 AND user_id = $10
+             RETURNING *`,
+            [
+              body.label ?? null,
+              body.full_name ?? null,
+              body.phone ?? null,
+              body.address ?? null,
+              body.city ?? null,
+              body.area ?? null,
+              body.postal_code ?? null,
+              body.is_default !== undefined ? Boolean(body.is_default) : null,
+              addrId,
+              userId,
+            ]
+          );
+          return sendJson(res, 200, { status: 'success', data: rows[0] || null });
+        }
+        if (route2 && req.method === 'DELETE') {
+          await sql.query('DELETE FROM addresses WHERE id = $1 AND user_id = $2', [parseInt(route2, 10), userId]);
+          return sendJson(res, 200, { status: 'success', message: 'Address deleted.' });
+        }
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // PRODUCT REVIEWS
+    // ------------------------------------------------------------------------
+    if (route0 === 'reviews' && route1 === 'product' && route2) {
+      const productId = parseInt(route2, 10);
+      if (req.method === 'GET') {
+        const rows = await safeQuery(
+          `SELECT r.*, u.name AS user_name
+           FROM reviews r
+           LEFT JOIN users u ON r.user_id = u.id
+           WHERE r.product_id = $1 AND r.is_visible = true
+           ORDER BY r.created_at DESC, r.id DESC`,
+          [productId]
+        );
+        return sendJson(res, 200, { status: 'success', data: rows });
+      }
+      if (req.method === 'POST') {
+        const userId = getRequestUserId(req);
+        if (!userId) {
+          return sendJson(res, 401, { status: 'fail', message: 'Please log in to submit a review.' });
+        }
+        const body = await getBody(req);
+        const rows = await sql.query(
+          `INSERT INTO reviews (user_id, product_id, order_id, rating, comment, is_visible, created_at, updated_at)
+           VALUES ($1, $2, $3, $4, $5, true, NOW(), NOW())
+           RETURNING *`,
+          [
+            userId,
+            productId,
+            body.order_id ? parseInt(body.order_id, 10) : null,
+            Math.max(1, Math.min(5, parseInt(body.rating, 10) || 5)),
+            (body.comment || '').trim(),
+          ]
+        );
+        return sendJson(res, 201, { status: 'success', data: rows[0] });
+      }
+    }
+
+    // ------------------------------------------------------------------------
     // CART & WISHLIST
     // ------------------------------------------------------------------------
     if (route0 === 'cart' || route0 === 'wishlist') {
@@ -716,27 +1213,35 @@ export default async function handler(req, res) {
     // ------------------------------------------------------------------------
     if (route0 === 'orders') {
       if (req.method === 'POST') {
-        if (!sql) return sendJson(res, 503, { status: 'fail', message: 'DATABASE_URL is not configured.' });
+        const userId = getRequestUserId(req);
         const body = await getBody(req);
         const orderNumber = 'VEC-' + Math.floor(100000 + Math.random() * 900000);
-        const subtotal = parseFloat(body.subtotal || body.total_amount || 0);
-        const shippingFee = parseFloat(body.shipping_fee || 0);
+        const itemsInput = Array.isArray(body.items) ? body.items : [];
+        const computedSubtotal = itemsInput.reduce(
+          (sum, it) => sum + (parseFloat(it.price) || 0) * (parseInt(it.quantity, 10) || 1),
+          0
+        );
+        const subtotal = parseFloat(body.subtotal || body.total_amount || computedSubtotal || 0);
+        const shippingCity = body.shipping_city || body.city || 'Dhaka';
+        const isDhaka = shippingCity.toLowerCase().includes('dhaka');
+        const defaultFee = subtotal >= 5000 ? 0 : (isDhaka ? 60 : 120);
+        const shippingFee = body.shipping_fee !== undefined ? parseFloat(body.shipping_fee) : defaultFee;
         const discount = parseFloat(body.discount || 0);
-        const total = parseFloat(body.total || body.total_amount || (subtotal + shippingFee - discount));
+        const total = parseFloat(body.total || body.total_amount || Math.max(0, subtotal + shippingFee - discount));
         const shippingName = body.shipping_name || body.customer_name || 'Guest Customer';
         const shippingPhone = body.shipping_phone || body.phone || 'N/A';
         const shippingAddress = body.shipping_address || body.address || 'Standard Delivery';
-        const shippingCity = body.shipping_city || body.city || 'Dhaka';
         const paymentMethod = body.payment_method || 'cod';
 
         const orderRows = await sql.query(
           `INSERT INTO orders (
-            order_number, subtotal, discount, shipping_fee, total, 
+            user_id, order_number, subtotal, discount, shipping_fee, total,
             payment_method, shipping_name, shipping_phone, shipping_address, shipping_city,
-            order_status, payment_status
-          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'pending', 'pending')
+            shipping_area, shipping_postal_code, notes, order_status, payment_status
+          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, 'pending', 'pending')
           RETURNING *`,
           [
+            userId,
             orderNumber,
             subtotal,
             discount,
@@ -747,41 +1252,99 @@ export default async function handler(req, res) {
             shippingPhone,
             shippingAddress,
             shippingCity,
+            body.shipping_area || null,
+            body.shipping_postal_code || null,
+            body.notes || null,
           ]
         );
 
         const newOrder = orderRows[0];
+        const createdItems = [];
 
-        // Insert items if present
-        if (Array.isArray(body.items) && body.items.length > 0) {
-          for (const item of body.items) {
-            await sql.query(
-              `INSERT INTO order_items (
-                order_id, product_id, product_name, price, quantity, subtotal, image_url
-              ) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-              [
-                newOrder.id,
-                item.product_id || item.id || null,
-                item.name || item.product_name || 'Optical Item',
-                parseFloat(item.price || 0),
-                parseInt(item.quantity || 1, 10),
-                parseFloat(item.price || 0) * parseInt(item.quantity || 1, 10),
-                item.image || item.image_url || item.primary_image || null,
-              ]
-            );
-          }
+        for (const item of itemsInput) {
+          const itemRows = await sql.query(
+            `INSERT INTO order_items (
+              order_id, product_id, product_name, product_slug, sku, price, quantity, subtotal, image_url
+            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+            RETURNING *`,
+            [
+              newOrder.id,
+              item.product_id || item.id || null,
+              item.name || item.product_name || 'Optical Item',
+              item.slug || null,
+              item.sku || null,
+              parseFloat(item.price || 0),
+              parseInt(item.quantity || 1, 10),
+              parseFloat(item.price || 0) * parseInt(item.quantity || 1, 10),
+              item.image || item.image_url || item.primary_image || null,
+            ]
+          );
+          if (itemRows[0]) createdItems.push(itemRows[0]);
         }
+
+        const fullOrder = {
+          ...newOrder,
+          delivery_fee: newOrder.shipping_fee,
+          discount_amount: newOrder.discount,
+          items: createdItems,
+        };
 
         return sendJson(res, 201, {
           status: 'success',
           message: 'Order placed successfully!',
-          data: newOrder,
+          data: {
+            ...fullOrder,
+            order: fullOrder,
+          },
         });
       }
 
-      if (req.method === 'GET') {
-        const orders = await safeQuery('SELECT * FROM orders ORDER BY id DESC LIMIT 50');
-        return sendJson(res, 200, { status: 'success', data: { orders } });
+      if (route1 && route2 === 'cancel' && req.method === 'PUT') {
+        const idNum = parseInt(route1, 10);
+        const rows = await sql.query(
+          `UPDATE orders SET order_status = 'cancelled', updated_at = NOW()
+           WHERE (id = $1 OR UPPER(order_number) = UPPER($2)) AND order_status = 'pending'
+           RETURNING *`,
+          [Number.isFinite(idNum) ? idNum : -1, route1]
+        );
+        if (rows.length === 0) {
+          return sendJson(res, 400, { status: 'fail', message: 'Order cannot be cancelled.' });
+        }
+        return sendJson(res, 200, { status: 'success', data: rows[0] });
+      }
+
+      if (route1 && req.method === 'GET') {
+        const idNum = parseInt(route1, 10);
+        const orderRows = await safeQuery(
+          'SELECT * FROM orders WHERE id = $1 OR UPPER(order_number) = UPPER($2) LIMIT 1',
+          [Number.isFinite(idNum) ? idNum : -1, route1]
+        );
+        if (orderRows.length === 0) {
+          return sendJson(res, 404, { status: 'fail', message: 'Order not found' });
+        }
+        const ord = orderRows[0];
+        const items = await safeQuery('SELECT * FROM order_items WHERE order_id = $1 ORDER BY id ASC', [ord.id]);
+        return sendJson(res, 200, {
+          status: 'success',
+          data: {
+            ...ord,
+            delivery_fee: ord.shipping_fee,
+            discount_amount: ord.discount,
+            items,
+          },
+        });
+      }
+
+      if (!route1 && req.method === 'GET') {
+        const userId = getRequestUserId(req);
+        if (!userId) {
+          return sendJson(res, 401, { status: 'fail', message: 'Not authenticated' });
+        }
+        const orders = await safeQuery(
+          'SELECT * FROM orders WHERE user_id = $1 ORDER BY id DESC LIMIT 50',
+          [userId]
+        );
+        return sendJson(res, 200, { status: 'success', data: orders });
       }
     }
 
