@@ -1,33 +1,24 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FiSliders, FiPackage } from 'react-icons/fi';
-import productService, { filterAndPaginateCatalog, normalizePagination } from '../../services/productService';
+import toast from 'react-hot-toast';
+import productService, { normalizePagination } from '../../services/productService';
+import { useBootstrap } from '../../context/BootstrapContext';
 import ProductCard from '../../components/Product/ProductCard';
 import ProductFilters from '../../components/Product/ProductFilters';
 import Pagination from '../../components/Product/Pagination';
-import { realProducts } from '../../data/realProducts';
-
-const fallbackCategories = [
-  { id: 1, name: 'Sunglasses', slug: 'sunglasses', product_count: 38 },
-  { id: 2, name: 'Prescription Glasses', slug: 'prescription-glasses', product_count: 56 },
-  { id: 7, name: 'Kids Eyewear', slug: 'kids', product_count: 8 },
-  { id: 10, name: 'Sports Eyewear', slug: 'sports', product_count: 6 },
-];
 
 const ShopPage = () => {
+  const bootstrap = useBootstrap();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState(fallbackCategories);
-  const getCatalog = () => (productService.getMergedProducts ? productService.getMergedProducts() : realProducts);
-  const catalogList = getCatalog();
-  const [pagination, setPagination] = useState({ total: catalogList.length, page: 1, limit: 12, totalPages: Math.ceil(catalogList.length / 12) });
-  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState(() => bootstrap?.productsPage?.products || []);
+  const [categories, setCategories] = useState(() => bootstrap?.categories || []);
+  const [brands, setBrands] = useState(() => bootstrap?.productsPage?.brands || []);
+  const [pagination, setPagination] = useState(() =>
+    bootstrap?.productsPage?.pagination || { total: 0, page: 1, limit: 12, totalPages: 1 }
+  );
+  const [loading, setLoading] = useState(!bootstrap?.productsPage);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
-
-  // Extract all unique brands from real products
-  const brands = useMemo(() => {
-    return Array.from(new Set(getCatalog().map((p) => p.brand).filter(Boolean))).sort();
-  }, []);
 
   const currentFilters = useMemo(() => ({
     search: searchParams.get('search') || '',
@@ -44,46 +35,75 @@ const ShopPage = () => {
     limit: 12,
   }), [searchParams]);
 
+  const isDefaultUnfilteredPage1 =
+    !currentFilters.search &&
+    !currentFilters.brand &&
+    !currentFilters.category &&
+    !currentFilters.subcategory &&
+    !currentFilters.gender &&
+    !currentFilters.frame_shape &&
+    !currentFilters.min_price &&
+    !currentFilters.max_price &&
+    !currentFilters.in_stock &&
+    currentFilters.sort === 'newest' &&
+    String(currentFilters.page) === '1';
+
   useEffect(() => {
+    if (bootstrap?.categories?.length > 0) return;
     const fetchCats = async () => {
       try {
         const res = await productService.getCategories();
-        if (res.status === 'success' && res.data && res.data.length > 0) {
+        if (res.status === 'success' && Array.isArray(res.data)) {
           setCategories(res.data);
-        } else {
-          setCategories(fallbackCategories);
         }
       } catch {
-        setCategories(fallbackCategories);
+        // Keep empty DB category list cleanly on error
       }
     };
     fetchCats();
-  }, []);
+  }, [bootstrap]);
 
   useEffect(() => {
+    if (isDefaultUnfilteredPage1 && bootstrap?.productsPage?.products?.length > 0) {
+      setProducts(bootstrap.productsPage.products);
+      setPagination(bootstrap.productsPage.pagination);
+      if (bootstrap.productsPage.brands?.length > 0) {
+        setBrands(bootstrap.productsPage.brands);
+      }
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
     const fetchProducts = async () => {
       setLoading(true);
       try {
         const res = await productService.getProducts(currentFilters);
-        if (res.status === 'success' && Array.isArray(res.data?.products) && res.data.products.length > 0) {
+        if (cancelled) return;
+        if (res.status === 'success' && Array.isArray(res.data?.products)) {
           setProducts(res.data.products);
-          setPagination(normalizePagination(res.data.pagination, res.data.products.length, currentFilters.page, currentFilters.limit));
-        } else {
-          const { products: pList, pagination: pMeta } = filterAndPaginateCatalog(currentFilters);
-          setProducts(pList);
-          setPagination(pMeta);
+          setPagination(
+            normalizePagination(res.data.pagination, res.data.products.length, currentFilters.page, currentFilters.limit)
+          );
+          if (Array.isArray(res.data.brands) && res.data.brands.length > 0) {
+            setBrands(res.data.brands);
+          }
         }
-      } catch {
-        const { products: pList, pagination: pMeta } = filterAndPaginateCatalog(currentFilters);
-        setProducts(pList);
-        setPagination(pMeta);
+      } catch (err) {
+        if (!cancelled) {
+          toast.error(err.response?.data?.message || 'Could not load products from database.');
+          setProducts([]);
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchProducts();
-  }, [currentFilters]);
+    return () => {
+      cancelled = true;
+    };
+  }, [currentFilters, isDefaultUnfilteredPage1, bootstrap]);
 
   const handleFilterChange = (key, value) => {
     const newParams = new URLSearchParams(searchParams);
@@ -119,7 +139,7 @@ const ShopPage = () => {
             Eyewear & Frame Catalog
           </h1>
           <p className="text-xs sm:text-sm text-[#666] font-medium max-w-2xl">
-            Explore all {catalogList.length} prescription eyeglasses, computer blue-cut frames &amp; designer sunglasses in BDT (৳).
+            Explore {pagination.total > 0 ? `${pagination.total} ` : ''}prescription eyeglasses, computer blue-cut frames &amp; designer sunglasses in BDT (৳).
           </p>
         </div>
 

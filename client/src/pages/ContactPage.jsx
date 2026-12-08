@@ -60,49 +60,61 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Contact Details Card (Left 5 cols) */}
           <div className="lg:col-span-5 bg-[#1A1A1A] text-white rounded-3xl p-8 space-y-6 shadow-sm">
-            <h2 className="text-xl font-extrabold text-white">VISION EYE CARE Eyewear Studio</h2>
+            <h2 className="text-xl font-extrabold text-white">
+              {settings?.storeName || 'Vision Eye Care'} Eyewear Studio
+            </h2>
             <p className="text-xs text-[#AAA] leading-relaxed">
-              Visit our optical boutique in Banani, Dhaka, or reach us directly via phone, WhatsApp, or email.
+              {settings?.tagline || 'Reach our optical specialists directly via phone, WhatsApp, or email.'}
             </p>
 
             <div className="space-y-4 pt-4 border-t border-[#333] text-xs">
-              <div className="flex items-start gap-3">
-                <FiMapPin className="w-5 h-5 text-[#8B7355] flex-shrink-0 mt-0.5" />
-                <span className="text-[#CCC] whitespace-pre-line">
-                  {settings?.showroomAddress || 'House 45, Road 11, Block D,\nBanani, Dhaka-1213, Bangladesh'}
+              {settings?.showroomAddress && (
+                <div className="flex items-start gap-3">
+                  <FiMapPin className="w-5 h-5 text-[#8B7355] flex-shrink-0 mt-0.5" />
+                  <span className="text-[#CCC] whitespace-pre-line">
+                    {settings.showroomAddress}
+                  </span>
+                </div>
+              )}
+
+              {settings?.hotlinePhone && (
+                <div className="flex items-center gap-3">
+                  <FiPhone className="w-5 h-5 text-[#8B7355] flex-shrink-0" />
+                  <a href={`tel:${settings.hotlinePhone}`} className="text-[#CCC] hover:text-white transition-colors">
+                    {settings.hotlinePhone}
+                  </a>
+                </div>
+              )}
+
+              {(settings?.whatsappNumber || settings?.socialLinks?.whatsapp) && (
+                <div className="flex items-center gap-3">
+                  <FaWhatsapp className="w-5 h-5 text-green-500 flex-shrink-0" />
+                  <a href={settings?.socialLinks?.whatsapp || `https://wa.me/${String(settings.whatsappNumber).replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="text-[#CCC] hover:text-white transition-colors">
+                    {settings?.whatsappNumber || 'WhatsApp'} (WhatsApp)
+                  </a>
+                </div>
+              )}
+
+              {settings?.supportEmail && (
+                <div className="flex items-center gap-3">
+                  <FiMail className="w-5 h-5 text-[#8B7355] flex-shrink-0" />
+                  <a href={`mailto:${settings.supportEmail}`} className="text-[#CCC] hover:text-white transition-colors">
+                    {settings.supportEmail}
+                  </a>
+                </div>
+              )}
+            </div>
+
+            {settings?.businessHours && (
+              <div className="pt-6 border-t border-[#333]">
+                <span className="text-[10px] uppercase font-bold text-[#888] tracking-wider block mb-1">
+                  Studio Hours
                 </span>
+                <p className="text-xs text-[#CCC] whitespace-pre-line">
+                  {settings.businessHours}
+                </p>
               </div>
-
-              <div className="flex items-center gap-3">
-                <FiPhone className="w-5 h-5 text-[#8B7355] flex-shrink-0" />
-                <a href={`tel:${settings?.hotlinePhone || '+8809612888999'}`} className="text-[#CCC] hover:text-white transition-colors">
-                  {settings?.hotlinePhone || '+880 9612-888999'}
-                </a>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <FaWhatsapp className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <a href={settings?.socialLinks?.whatsapp || 'https://wa.me/8801711000000'} target="_blank" rel="noreferrer" className="text-[#CCC] hover:text-white transition-colors">
-                  {settings?.whatsappNumber || '+880 1711-000000'} (WhatsApp)
-                </a>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <FiMail className="w-5 h-5 text-[#8B7355] flex-shrink-0" />
-                <a href={`mailto:${settings?.supportEmail || 'care@VISION EYE CARE.com.bd'}`} className="text-[#CCC] hover:text-white transition-colors">
-                  {settings?.supportEmail || 'care@VISION EYE CARE.com.bd'}
-                </a>
-              </div>
-            </div>
-
-            <div className="pt-6 border-t border-[#333]">
-              <span className="text-[10px] uppercase font-bold text-[#888] tracking-wider block mb-1">
-                Studio Hours
-              </span>
-              <p className="text-xs text-[#CCC] whitespace-pre-line">
-                {settings?.businessHours || 'Saturday – Thursday: 10:00 AM – 8:30 PM\nFriday: 3:00 PM – 9:00 PM'}
-              </p>
-            </div>
+            )}
           </div>
 
           {/* Contact Form (Right 7 cols) */}

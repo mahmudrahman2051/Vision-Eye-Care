@@ -1,16 +1,14 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import bannerService from '../../services/bannerService';
-
-const DEFAULT_BANNERS = [
-  { id: 1, src: '/hero_banner_1.png', alt: 'Premium Eyewear Collection', ctaLink: '/shop' },
-  { id: 2, src: '/hero_banner_2.png', alt: 'Designer Sunglasses', ctaLink: '/shop?category=sunglasses' },
-  { id: 3, src: '/hero_banner_3.png', alt: 'Fashionable Frames', ctaLink: '/contact' },
-];
+import { useBootstrap } from '../../context/BootstrapContext';
 
 const HeroSection = () => {
-  const [banners, setBanners] = useState(DEFAULT_BANNERS);
-  const [intervalMs, setIntervalMs] = useState(5000);
+  const bootstrap = useBootstrap();
+  const [banners, setBanners] = useState(() =>
+    Array.isArray(bootstrap?.banners?.heroBanners) ? bootstrap.banners.heroBanners : []
+  );
+  const [intervalMs, setIntervalMs] = useState(() => bootstrap?.banners?.heroInterval || 5000);
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -19,20 +17,22 @@ const HeroSection = () => {
       try {
         const data = await bannerService.getBanners();
         if (data && isMounted) {
-          if (Array.isArray(data.heroBanners) && data.heroBanners.length > 0) {
-            setBanners(data.heroBanners);
-          }
+          setBanners(Array.isArray(data.heroBanners) ? data.heroBanners : []);
           if (data.heroInterval) {
             setIntervalMs(data.heroInterval);
           }
         }
-      } catch (err) {}
+      } catch {}
     }
-    load();
+
+    if (bootstrap?.banners === undefined) {
+      load();
+    }
 
     const handleUpdate = (e) => {
       if (e.detail?.heroBanners && Array.isArray(e.detail.heroBanners)) {
         setBanners(e.detail.heroBanners);
+        setCurrent(0);
       }
       if (e.detail?.heroInterval) {
         setIntervalMs(e.detail.heroInterval);
@@ -43,7 +43,7 @@ const HeroSection = () => {
       isMounted = false;
       window.removeEventListener('banners-updated', handleUpdate);
     };
-  }, []);
+  }, [bootstrap]);
 
   const next = useCallback(() => {
     setCurrent((prev) => (prev + 1) % (banners.length || 1));
@@ -54,9 +54,14 @@ const HeroSection = () => {
   }, [banners.length]);
 
   useEffect(() => {
+    if (banners.length <= 1) return;
     const timer = setInterval(next, intervalMs || 5000);
     return () => clearInterval(timer);
-  }, [next, intervalMs]);
+  }, [next, intervalMs, banners.length]);
+
+  if (!banners || banners.length === 0) {
+    return null;
+  }
 
   return (
     <section className="relative w-full overflow-hidden bg-neutral-900" id="hero-section">

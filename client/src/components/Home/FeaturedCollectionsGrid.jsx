@@ -1,78 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import bannerService from '../../services/bannerService';
-
-const DEFAULT_COLLECTIONS = [
-  {
-    id: 'computer-glasses',
-    title: 'Computer Glasses',
-    tagline: 'Zero Power Blu-Cut',
-    badge: 'MUST HAVE',
-    dotColor: 'bg-white',
-    link: '/shop?search=computer',
-    image: 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=600&auto=format&fit=crop&q=80',
-  },
-  {
-    id: 'polarized-shades',
-    title: 'Polarized Shades',
-    tagline: '100% UV Protection',
-    badge: 'POPULAR',
-    dotColor: 'bg-white',
-    link: '/shop?category=sunglasses',
-    image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&auto=format&fit=crop&q=80',
-  },
-  {
-    id: 'progressive-lenses',
-    title: 'Progressive Vision',
-    tagline: 'Multi-Focal Comfort',
-    badge: 'PREMIUM',
-    dotColor: 'bg-white',
-    link: '/shop?category=eyeglasses',
-    image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&auto=format&fit=crop&q=80',
-  },
-  {
-    id: 'acetate-frames',
-    title: 'Acetate Frames',
-    tagline: 'Handcrafted Minimal',
-    badge: 'TRENDING',
-    dotColor: 'bg-white',
-    link: '/shop?search=acetate',
-    image: 'https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=600&auto=format&fit=crop&q=80',
-  },
-  {
-    id: 'contact-lenses',
-    title: 'Contact Lenses',
-    tagline: 'Daily & Monthly',
-    badge: 'ESSENTIAL',
-    dotColor: 'bg-white',
-    link: '/shop?search=Contact+Lenses',
-    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&auto=format&fit=crop&q=80',
-  },
-  {
-    id: 'kids-eyewear',
-    title: 'Kids Eyewear',
-    tagline: 'Flexible & Safe',
-    badge: 'NEW',
-    dotColor: 'bg-white',
-    link: '/shop?gender=kids',
-    image: 'https://images.unsplash.com/photo-1508296695146-257a814070b4?w=600&auto=format&fit=crop&q=80',
-  },
-];
+import { useBootstrap } from '../../context/BootstrapContext';
 
 const FeaturedCollectionsGrid = () => {
-  const [collections, setCollections] = useState(DEFAULT_COLLECTIONS);
+  const bootstrap = useBootstrap();
+  const [collections, setCollections] = useState(() =>
+    Array.isArray(bootstrap?.banners?.featuredCollections) ? bootstrap.banners.featuredCollections : []
+  );
 
   useEffect(() => {
     let isMounted = true;
     async function load() {
       try {
         const data = await bannerService.getBanners();
-        if (data?.featuredCollections && Array.isArray(data.featuredCollections) && isMounted) {
-          setCollections(data.featuredCollections);
+        if (isMounted) {
+          setCollections(Array.isArray(data?.featuredCollections) ? data.featuredCollections : []);
         }
-      } catch (err) {}
+      } catch {}
     }
-    load();
+
+    if (bootstrap?.banners === undefined) {
+      load();
+    }
 
     const handleUpdate = (e) => {
       if (e.detail?.featuredCollections && Array.isArray(e.detail.featuredCollections)) {
@@ -84,7 +34,11 @@ const FeaturedCollectionsGrid = () => {
       isMounted = false;
       window.removeEventListener('banners-updated', handleUpdate);
     };
-  }, []);
+  }, [bootstrap]);
+
+  if (!collections || collections.length === 0) {
+    return null;
+  }
 
   return (
     <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white border-b border-neutral-100">

@@ -1,47 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import tickerService from '../../services/tickerService';
-
-const DEFAULT_TICKER = {
-  enabled: true,
-  speed: 28,
-  direction: 'left',
-  backgroundColor: '#000000',
-  textColor: '#FFFFFF',
-  accentColor: '#FFFFFF',
-  pauseOnHover: true,
-  separator: '✦',
-  messages: [
-    {
-      id: '1',
-      text: 'Complimentary Nationwide Express Delivery on all orders over ৳5,000',
-      badge: 'FREE SHIPPING',
-      link: '/shop',
-    },
-    {
-      id: '2',
-      text: 'Custom Japanese CNC Lens Milling & Precision Anti-Reflective Coating in Dhaka',
-      badge: 'PRECISION LAB',
-      link: '/about',
-    },
-    {
-      id: '3',
-      text: 'Experience 100+ Designer Frames in the comfort of your home across Dhaka',
-      badge: 'HOME TRIAL',
-      link: '/contact',
-    },
-    {
-      id: '4',
-      text: '1-Year International Warranty on All Titanium & Handcrafted Acetate Frames',
-      badge: 'WARRANTY',
-      link: '/faq',
-    },
-  ],
-};
+import { useBootstrap } from '../../context/BootstrapContext';
 
 export default function MarqueeTicker() {
-  const [config, setConfig] = useState(DEFAULT_TICKER);
-  const [loaded, setLoaded] = useState(false);
+  const bootstrap = useBootstrap();
+  const [config, setConfig] = useState(() => bootstrap?.mainTicker ?? null);
 
   useEffect(() => {
     let isMounted = true;
@@ -49,22 +13,21 @@ export default function MarqueeTicker() {
     async function loadTicker() {
       try {
         const data = await tickerService.getSettings();
-        if (data && isMounted) {
-          setConfig((prev) => ({ ...prev, ...data }));
+        if (isMounted) {
+          setConfig(data || null);
         }
-      } catch (err) {
-        // Fall back gracefully to defaults
-      } finally {
-        if (isMounted) setLoaded(true);
+      } catch {
+        if (isMounted) setConfig(null);
       }
     }
 
-    loadTicker();
+    if (bootstrap?.mainTicker === undefined) {
+      loadTicker();
+    }
 
-    // Listen for real-time updates broadcast by Admin Panel
     const handleSettingsUpdate = (e) => {
       if (e.detail) {
-        setConfig((prev) => ({ ...prev, ...e.detail }));
+        setConfig(e.detail);
       }
     };
 
@@ -73,10 +36,10 @@ export default function MarqueeTicker() {
       isMounted = false;
       window.removeEventListener('ticker-updated', handleSettingsUpdate);
     };
-  }, []);
+  }, [bootstrap]);
 
-  // If disabled or no messages, do not render ticker
-  if (!config.enabled || !config.messages || config.messages.length === 0) {
+  // Render strictly what the database enables; never render hardcoded defaults
+  if (!config || !config.enabled || !Array.isArray(config.messages) || config.messages.length === 0) {
     return null;
   }
 

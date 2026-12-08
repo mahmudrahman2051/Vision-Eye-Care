@@ -1,22 +1,37 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-const SplashScreen = ({ onFinish }) => {
+const SplashScreen = ({
+  onFinish,
+  progress = 0,
+  statusMessage = 'Connecting to database...',
+  errorMessage = '',
+  retryIn = 0,
+  onRetry,
+  readyToDismiss = false,
+}) => {
   const [fadeOut, setFadeOut] = useState(false);
+  const [animDone, setAnimDone] = useState(false);
   const stageRef = useRef(null);
   const dotRef = useRef(null);
   const rafRef = useRef(0);
 
   useEffect(() => {
-    // Start fade out after 1.6s, call onFinish after animation completes (~2s total)
-    const fadeTimer = setTimeout(() => setFadeOut(true), 1600);
-    const finishTimer = setTimeout(() => onFinish(), 2000);
+    const animTimer = setTimeout(() => setAnimDone(true), 1650);
+    return () => {
+      clearTimeout(animTimer);
+      cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
+  useEffect(() => {
+    if (!animDone || !readyToDismiss) return;
+    const fadeTimer = setTimeout(() => setFadeOut(true), 180);
+    const finishTimer = setTimeout(() => onFinish?.(), 560);
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(finishTimer);
-      cancelAnimationFrame(rafRef.current);
     };
-  }, [onFinish]);
+  }, [animDone, readyToDismiss, onFinish]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -306,6 +321,62 @@ const SplashScreen = ({ onFinish }) => {
       <p className="mt-6 text-[11px] sm:text-xs font-light tracking-[0.42em] uppercase text-[#E7B84A]/90 select-none">
         VISION EYE CARE
       </p>
+
+      {/* Database & Content Bootstrap Progress Bar */}
+      <div className="mt-7 w-[78vw] max-w-[340px] flex flex-col items-center gap-2.5 px-2 select-none">
+        <div
+          className="w-full h-1.5 rounded-full overflow-hidden border border-white/10"
+          style={{ background: 'rgba(255, 255, 255, 0.08)' }}
+          role="progressbar"
+          aria-valuenow={Math.round(Math.max(0, Math.min(100, progress)))}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
+          <div
+            className="h-full rounded-full transition-all duration-300 ease-out"
+            style={{
+              width: `${Math.max(4, Math.min(100, progress))}%`,
+              background: errorMessage
+                ? 'linear-gradient(90deg, #b45309 0%, #f59e0b 100%)'
+                : 'linear-gradient(90deg, #C88A1A 0%, #E7B84A 55%, #FFF0B3 100%)',
+              boxShadow: '0 0 12px rgba(231, 184, 74, 0.45)',
+            }}
+          />
+        </div>
+
+        <div className="w-full flex items-center justify-between text-[10px] sm:text-[11px] tracking-wider uppercase font-medium">
+          <span className={errorMessage ? 'text-amber-300 truncate pr-2' : 'text-neutral-400 truncate pr-2'}>
+            {statusMessage}
+          </span>
+          <span className="text-[#E7B84A] font-mono font-bold tabular-nums flex-shrink-0">
+            {Math.round(Math.max(0, Math.min(100, progress)))}%
+          </span>
+        </div>
+
+        {errorMessage && (
+          <div className="mt-2 w-full rounded-xl border border-amber-500/25 bg-black/40 px-4 py-3 text-center space-y-2.5">
+            <p className="text-[11px] text-amber-200/90 leading-relaxed">
+              {errorMessage}
+            </p>
+            <div className="flex items-center justify-center gap-3">
+              {retryIn > 0 && (
+                <span className="text-[10px] font-mono text-neutral-400">
+                  Retrying in {retryIn}s...
+                </span>
+              )}
+              {typeof onRetry === 'function' && (
+                <button
+                  type="button"
+                  onClick={onRetry}
+                  className="px-3.5 py-1.5 rounded-lg bg-[#E7B84A] hover:bg-[#FFF0B3] text-[#14161a] text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  Retry Now
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

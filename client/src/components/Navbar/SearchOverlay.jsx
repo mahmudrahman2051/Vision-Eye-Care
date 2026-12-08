@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { FiSearch, FiX, FiTrendingUp, FiArrowRight } from 'react-icons/fi';
 import productService from '../../services/productService';
-import { realProducts } from '../../data/realProducts';
 
 const popularSearches = ['MRM-001', 'Ray-Ban', 'Moscot', 'Tom Ford', 'Oakley', 'Dior', 'Titan', 'Kids'];
 
@@ -28,32 +27,15 @@ const SearchOverlay = ({ isOpen, onClose }) => {
 
     const timer = setTimeout(async () => {
       setLoading(true);
-      const q = query.trim().toLowerCase();
-      const catalog = productService.getMergedProducts ? productService.getMergedProducts() : realProducts;
       try {
         const res = await productService.getProducts({ search: query.trim(), limit: 6 });
-        if (res.status === 'success' && res.data.products && res.data.products.length > 0) {
+        if (res.status === 'success' && Array.isArray(res.data?.products)) {
           setResults(res.data.products);
         } else {
-          // Fallback to local real catalog
-          const localResults = catalog.filter((p) =>
-            (p.name && p.name.toLowerCase().includes(q)) ||
-            (p.brand && p.brand.toLowerCase().includes(q)) ||
-            (p.product_code && p.product_code.toLowerCase().includes(q)) ||
-            (p.sku && p.sku.toLowerCase().includes(q)) ||
-            (p.model_no && p.model_no.toLowerCase().includes(q))
-          ).slice(0, 6);
-          setResults(localResults);
+          setResults([]);
         }
       } catch {
-        const localResults = catalog.filter((p) =>
-          (p.name && p.name.toLowerCase().includes(q)) ||
-          (p.brand && p.brand.toLowerCase().includes(q)) ||
-          (p.product_code && p.product_code.toLowerCase().includes(q)) ||
-          (p.sku && p.sku.toLowerCase().includes(q)) ||
-          (p.model_no && p.model_no.toLowerCase().includes(q))
-        ).slice(0, 6);
-        setResults(localResults);
+        setResults([]);
       } finally {
         setLoading(false);
       }

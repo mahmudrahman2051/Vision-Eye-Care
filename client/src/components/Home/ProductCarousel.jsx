@@ -3,44 +3,34 @@ import { Link } from 'react-router-dom';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import productService from '../../services/productService';
 import ProductCard from '../Product/ProductCard';
-import { realProducts } from '../../data/realProducts';
 
 const ProductCarousel = ({ title = 'Featured Products', fetchParams = {}, viewAllLink = '/shop', productCount = 10 }) => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeDot, setActiveDot] = useState(0);
   const scrollRef = useRef(null);
-
-  const getFilteredRealProducts = () => {
-    let list = productService.getMergedProducts ? productService.getMergedProducts() : [...realProducts];
-    if (fetchParams.featured) {
-      list = list.filter((p) => p.featured);
-    } else if (fetchParams.bestseller) {
-      list = list.filter((p) => p.bestseller);
-    } else if (fetchParams.new_arrival) {
-      list = list.filter((p) => p.new_arrival);
-    }
-    return list.slice(0, productCount);
-  };
+  const paramsKey = JSON.stringify(fetchParams);
 
   useEffect(() => {
+    let cancelled = false;
     const loadProducts = async () => {
       setLoading(true);
       try {
         const res = await productService.getProducts({ limit: productCount, ...fetchParams });
-        if (res.status === 'success' && res.data.products && res.data.products.length > 0) {
-          setProducts(res.data.products);
-        } else {
-          setProducts(getFilteredRealProducts());
+        if (!cancelled) {
+          setProducts(Array.isArray(res.data?.products) ? res.data.products : []);
         }
       } catch {
-        setProducts(getFilteredRealProducts());
+        if (!cancelled) setProducts([]);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
     loadProducts();
-  }, [productCount, JSON.stringify(fetchParams)]);
+    return () => {
+      cancelled = true;
+    };
+  }, [productCount, paramsKey]);
 
   const handleScrollEvent = () => {
     if (scrollRef.current) {
@@ -58,7 +48,11 @@ const ProductCarousel = ({ title = 'Featured Products', fetchParams = {}, viewAl
     }
   };
 
-  const displayProducts = products.length > 0 ? products : getFilteredRealProducts();
+  if (!loading && products.length === 0) {
+    return null;
+  }
+
+  const displayProducts = products;
 
   return (
     <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white relative">

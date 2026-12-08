@@ -17,15 +17,14 @@ const DATABASE_URL =
 
 const sql = DATABASE_URL ? neon(DATABASE_URL) : null;
 
-// Safe SQL query helper that never crashes cold-start reads
+// Query helper that surfaces DB connectivity errors rather than faking empty results
 async function safeQuery(queryString, params = []) {
-  if (!sql) return [];
-  try {
-    return await sql.query(queryString, params);
-  } catch (err) {
-    console.error('SQL Query Error:', err.message);
-    return [];
+  if (!sql) {
+    const err = new Error('DATABASE_URL is not configured.');
+    err.statusCode = 503;
+    throw err;
   }
+  return await sql.query(queryString, params);
 }
 
 // Dynamic password verification helper (Zero top-level dependencies)
@@ -42,67 +41,6 @@ async function verifyPassword(password, hash) {
   }
   return false;
 }
-
-// Default Ticker Settings (Factory Fallback)
-const DEFAULT_MAIN_TICKER = {
-  enabled: true,
-  speed: 28,
-  direction: 'left',
-  backgroundColor: '#000000',
-  textColor: '#FFFFFF',
-  accentColor: '#FFFFFF',
-  pauseOnHover: true,
-  separator: '✦',
-  messages: [
-    {
-      id: '1',
-      text: 'Complimentary Nationwide Express Delivery on all orders over ৳5,000',
-      badge: 'FREE SHIPPING',
-      link: '/shop',
-    },
-    {
-      id: '2',
-      text: 'Custom Japanese CNC Lens Milling & Precision Anti-Reflective Coating in Dhaka',
-      badge: 'PRECISION LAB',
-      link: '/about',
-    },
-    {
-      id: '3',
-      text: 'Experience 100+ Designer Frames in the comfort of your home across Dhaka',
-      badge: 'HOME TRIAL',
-      link: '/contact',
-    },
-    {
-      id: '4',
-      text: '1-Year International Warranty on All Titanium & Handcrafted Acetate Frames',
-      badge: 'WARRANTY',
-      link: '/faq',
-    },
-  ],
-};
-
-const DEFAULT_COUPON_TICKER = {
-  enabled: true,
-  speed: 24,
-  direction: 'left',
-  pauseOnHover: true,
-  backgroundColor: '#000000',
-  textColor: '#FFFFFF',
-  accentColor: '#FFFFFF',
-  separator: '✦',
-  promptText: '[Click to Copy]',
-};
-
-const DEFAULT_CATEGORIES = [
-  { id: 1, name: 'Sunglasses', slug: 'sunglasses', product_count: 38 },
-  { id: 2, name: 'Prescription Glasses', slug: 'prescription-glasses', product_count: 56 },
-  { id: 3, name: 'Blue Light Glasses', slug: 'blue-light-glasses', product_count: 0 },
-  { id: 4, name: 'Men', slug: 'men', product_count: 0 },
-  { id: 5, name: 'Women', slug: 'women', product_count: 0 },
-  { id: 6, name: 'Unisex', slug: 'unisex', product_count: 0 },
-  { id: 7, name: 'Kids Eyewear', slug: 'kids', product_count: 8 },
-  { id: 10, name: 'Sports Eyewear', slug: 'sports', product_count: 6 },
-];
 
 // Never expose wholesale_price on public or storefront API responses
 function sanitizeProduct(product) {
@@ -171,11 +109,30 @@ export default async function handler(req, res) {
     // HEALTH CHECK
     // ------------------------------------------------------------------------
     if (route0 === 'health') {
+      let dbConnected = false;
+      if (sql) {
+        try {
+          await sql.query('SELECT 1 AS ok');
+          dbConnected = true;
+        } catch (err) {
+          console.error('Database health ping failed:', err.message);
+        }
+      }
       return sendJson(res, 200, {
         status: 'success',
         message: 'Vision Eye Care Neon Serverless API Online',
-        database_connected: Boolean(sql),
+        database_connected: dbConnected,
         timestamp: new Date().toISOString(),
+      });
+    }
+
+    // Require active Neon DB connection for every operational endpoint
+    if (!sql) {
+      return sendJson(res, 503, {
+        status: 'fail',
+        code: 'DB_NOT_CONNECTED',
+        message:
+          'Database connection is not yet configured. Please set the DATABASE_URL environment variable in your Vercel Project Settings.',
       });
     }
 
@@ -186,7 +143,7 @@ export default async function handler(req, res) {
       // GET /api/ticker/coupon - Coupon Marquee Ticker Settings
       if (route1 === 'coupon') {
         if (req.method === 'GET') {
-          let data = DEFAULT_COUPON_TICKER;
+          let data = null;
           const rows = await safeQuery("SELECT value FROM site_settings WHERE key = 'coupon_ticker' LIMIT 1");
           if (rows.length > 0 && rows[0].value) {
             try {
@@ -214,7 +171,7 @@ export default async function handler(req, res) {
 
       // GET /api/ticker - Main Announcement Marquee Ticker Settings
       if (!route1 && req.method === 'GET') {
-        let data = DEFAULT_MAIN_TICKER;
+        let data = null;
         const rows = await safeQuery("SELECT value FROM site_settings WHERE key = 'marquee_ticker' LIMIT 1");
         if (rows.length > 0 && rows[0].value) {
           try {
@@ -251,13 +208,6 @@ export default async function handler(req, res) {
         const body = await getBody(req);
         const code = (body.code || '').trim().toUpperCase();
         const amount = parseFloat(body.amount || 0);
-
-        if (!sql) {
-          return sendJson(res, 200, {
-            status: 'success',
-            data: { code, discount_amount: 0, description: 'Offline mode' },
-          });
-        }
 
         const rows = await safeQuery('SELECT * FROM coupons WHERE UPPER(code) = $1 LIMIT 1', [code]);
         if (rows.length === 0) {
@@ -359,7 +309,7 @@ export default async function handler(req, res) {
       // ADMIN MAIN ANNOUNCEMENT TICKER: GET & PUT /api/admin/ticker
       if (route1 === 'ticker') {
         if (req.method === 'GET') {
-          let data = DEFAULT_MAIN_TICKER;
+          let data = null;
           const rows = await safeQuery("SELECT value FROM site_settings WHERE key = 'marquee_ticker' LIMIT 1");
           if (rows.length > 0 && rows[0].value) {
             try {
@@ -388,7 +338,7 @@ export default async function handler(req, res) {
       // ADMIN COUPON TICKER: GET & PUT /api/admin/coupon-ticker
       if (route1 === 'coupon-ticker') {
         if (req.method === 'GET') {
-          let data = DEFAULT_COUPON_TICKER;
+          let data = null;
           const rows = await safeQuery("SELECT value FROM site_settings WHERE key = 'coupon_ticker' LIMIT 1");
           if (rows.length > 0 && rows[0].value) {
             try {
@@ -531,19 +481,37 @@ export default async function handler(req, res) {
       if (route1 === 'dashboard') {
         const orderCountRes = await safeQuery('SELECT COUNT(*) as count, COALESCE(SUM(total), 0) as revenue FROM orders');
         const pendingCountRes = await safeQuery("SELECT COUNT(*) as count FROM orders WHERE order_status = 'pending'");
+        const userCountRes = await safeQuery('SELECT COUNT(*) as count FROM users');
         const productCountRes = await safeQuery('SELECT COUNT(*) as count FROM products');
-        const recentOrders = await safeQuery('SELECT * FROM orders ORDER BY id DESC LIMIT 5');
+        const lowStockRes = await safeQuery('SELECT COUNT(*) as count FROM products WHERE stock <= COALESCE(low_stock_threshold, 1)');
+        const recentOrders = await safeQuery('SELECT * FROM orders ORDER BY id DESC LIMIT 10');
+
+        const totalOrders = parseInt(orderCountRes[0]?.count || 0, 10);
+        const totalRevenue = parseFloat(orderCountRes[0]?.revenue || 0);
+        const pendingOrders = parseInt(pendingCountRes[0]?.count || 0, 10);
+        const totalCustomers = parseInt(userCountRes[0]?.count || 0, 10);
+        const totalProducts = parseInt(productCountRes[0]?.count || 0, 10);
+        const lowStockCount = parseInt(lowStockRes[0]?.count || 0, 10);
 
         return sendJson(res, 200, {
           status: 'success',
           data: {
+            summary: {
+              total_sales: totalRevenue,
+              total_orders: totalOrders,
+              total_customers: totalCustomers,
+              total_products: totalProducts,
+              low_stock_count: lowStockCount,
+              pending_orders_count: pendingOrders,
+            },
             metrics: {
-              totalOrders: parseInt(orderCountRes[0]?.count || 0, 10),
-              totalRevenue: parseFloat(orderCountRes[0]?.revenue || 0),
-              pendingOrders: parseInt(pendingCountRes[0]?.count || 0, 10),
-              totalProducts: parseInt(productCountRes[0]?.count || 0, 10),
+              totalOrders,
+              totalRevenue,
+              pendingOrders,
+              totalProducts,
             },
             recentOrders,
+            recent_orders: recentOrders,
           },
         });
       }
@@ -631,7 +599,7 @@ export default async function handler(req, res) {
          GROUP BY c.id
          ORDER BY c.id ASC`
       );
-      return sendJson(res, 200, { status: 'success', data: rows.length > 0 ? rows : DEFAULT_CATEGORIES });
+      return sendJson(res, 200, { status: 'success', data: rows });
     }
 
     // ------------------------------------------------------------------------
@@ -1268,12 +1236,17 @@ export default async function handler(req, res) {
           return clean;
         });
 
+        const brandRows = await safeQuery(
+          "SELECT DISTINCT brand FROM products WHERE status = 'active' AND brand IS NOT NULL AND brand <> '' ORDER BY brand ASC"
+        );
+        const brands = brandRows.map((b) => b.brand);
         const totalPages = Math.ceil(total / limit) || 1;
 
         return sendJson(res, 200, {
           status: 'success',
           data: {
             products: cleanProducts,
+            brands,
             pagination: {
               page,
               totalPages,
@@ -1292,6 +1265,7 @@ export default async function handler(req, res) {
     return sendJson(res, 404, { status: 'fail', message: `Route not found: ${pathname}` });
   } catch (error) {
     console.error('API Error:', error);
-    return sendJson(res, 500, { status: 'error', message: error.message || 'Server error' });
+    const statusCode = error?.statusCode || 500;
+    return sendJson(res, statusCode, { status: 'error', message: error.message || 'Server error' });
   }
 }

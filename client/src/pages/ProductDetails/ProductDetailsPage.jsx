@@ -18,7 +18,6 @@ import ProductCard from '../../components/Product/ProductCard';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { trackViewContent } from '../../utils/facebookPixel';
-import { realProducts } from '../../data/realProducts';
 
 const defaultImage = '';
 
@@ -79,41 +78,11 @@ const ProductDetailsPage = () => {
             }
           }
         } else {
-          throw new Error('Not found in API');
+          setProduct(null);
         }
-      } catch {
-        // Fallback to merged catalog with user-customized/uploaded images
-        const catalog = productService.getMergedProducts ? productService.getMergedProducts() : realProducts;
-        const query = String(id).toLowerCase().trim();
-        const match = catalog.find(
-          (p) =>
-            String(p.id).toLowerCase() === query ||
-            (p.slug && p.slug.toLowerCase() === query) ||
-            (p.product_code && p.product_code.toLowerCase() === query) ||
-            (p.sku && p.sku.toLowerCase() === query)
-        );
-        if (match) {
-          setProduct(match);
-          const rawImages = (Array.isArray(match.images) && match.images.length > 0)
-            ? match.images
-            : (match.primary_image || match.image_url
-                ? [{ id: 'primary', url: match.primary_image || match.image_url, image_url: match.primary_image || match.image_url, is_primary: true }]
-                : []);
-
-          const primary =
-            match.images?.find((img) => img.is_primary)?.image_url ||
-            match.images?.find((img) => img.is_primary)?.url ||
-            rawImages[0]?.image_url ||
-            rawImages[0]?.url ||
-            (typeof rawImages[0] === 'string' ? rawImages[0] : null) ||
-            match.primary_image ||
-            match.image_url ||
-            null;
-
-          setSelectedImage(primary);
-          const rel = catalog.filter((p) => p.category_id === match.category_id && p.id !== match.id).slice(0, 4);
-          setRelatedProducts(rel);
-        }
+      } catch (err) {
+        toast.error(err.response?.data?.message || 'Could not load product from database.');
+        setProduct(null);
       } finally {
         setLoading(false);
       }

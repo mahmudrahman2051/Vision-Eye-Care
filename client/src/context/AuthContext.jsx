@@ -12,7 +12,6 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const initAuth = async () => {
       const storedToken = localStorage.getItem('token');
-      const storedUser = localStorage.getItem('user');
 
       if (storedToken) {
         try {
@@ -21,29 +20,15 @@ export const AuthProvider = ({ children }) => {
           if (currentUser) {
             setUser(currentUser);
             setToken(storedToken);
-            localStorage.setItem('user', JSON.stringify(currentUser));
           } else {
             localStorage.removeItem('token');
-            localStorage.removeItem('user');
             setToken(null);
             setUser(null);
           }
         } catch {
-          if (storedUser) {
-            try {
-              setUser(JSON.parse(storedUser));
-              setToken(storedToken);
-            } catch {
-              localStorage.removeItem('token');
-              localStorage.removeItem('user');
-              setToken(null);
-              setUser(null);
-            }
-          } else {
-            localStorage.removeItem('token');
-            setToken(null);
-            setUser(null);
-          }
+          localStorage.removeItem('token');
+          setToken(null);
+          setUser(null);
         }
       }
       setLoading(false);
@@ -53,28 +38,22 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (email, password) => {
-    try {
-      const data = await authService.login({ email, password });
-      const user = data.user || data.data?.user;
-      const token = data.token || data.data?.token;
+    const data = await authService.login({ email, password });
+    const loggedInUser = data.user || data.data?.user;
+    const authToken = data.token || data.data?.token;
 
-      if (user && token) {
-        localStorage.setItem('token', token);
-        localStorage.setItem('user', JSON.stringify(user));
-        setToken(token);
-        setUser(user);
-      }
-      return data;
-    } catch (err) {
-      throw err;
+    if (loggedInUser && authToken) {
+      localStorage.setItem('token', authToken);
+      setToken(authToken);
+      setUser(loggedInUser);
     }
+    return data;
   };
 
   const register = async (userData) => {
     const data = await authService.register(userData);
     if (data.status === 'success' && data.token) {
       localStorage.setItem('token', data.token);
-      localStorage.setItem('user', JSON.stringify(data.user));
       setToken(data.token);
       setUser(data.user);
     }
@@ -95,11 +74,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const updateUser = (updatedUser) => {
-    setUser((prev) => {
-      const next = { ...prev, ...updatedUser };
-      localStorage.setItem('user', JSON.stringify(next));
-      return next;
-    });
+    setUser((prev) => ({ ...prev, ...updatedUser }));
   };
 
   const value = {

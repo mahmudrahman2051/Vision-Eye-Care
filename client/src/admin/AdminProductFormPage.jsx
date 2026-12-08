@@ -3,7 +3,6 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { FiArrowLeft, FiSave } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import productService from '../services/productService';
-import { realProducts } from '../data/realProducts';
 import MultiImageUploadBox from '../components/Common/MultiImageUploadBox';
 
 export default function AdminProductFormPage() {
@@ -104,67 +103,11 @@ export default function AdminProductFormPage() {
               images: initialImages,
             });
           } else {
-            throw new Error('Not found');
+            toast.error('Product not found in database.');
           }
         })
-        .catch(() => {
-          // Fallback to merged catalog with user-customized/uploaded images
-          const catalog = productService.getMergedProducts ? productService.getMergedProducts() : realProducts;
-          const query = String(id).toLowerCase().trim();
-          const local = catalog.find(
-            (p) =>
-              String(p.id).toLowerCase() === query ||
-              (p.slug && p.slug.toLowerCase() === query) ||
-              (p.product_code && p.product_code.toLowerCase() === query) ||
-              (p.sku && p.sku.toLowerCase() === query)
-          );
-          if (local) {
-            const localPrimary =
-              local.images?.find((img) => img.is_primary)?.image_url ||
-              local.images?.find((img) => img.is_primary)?.url ||
-              local.images?.[0]?.image_url ||
-              local.images?.[0]?.url ||
-              local.primary_image ||
-              local.image_url ||
-              '';
-            const localImages = (Array.isArray(local.images) && local.images.length > 0)
-              ? local.images.map((img, idx) => ({
-                  id: `local-img-${idx}`,
-                  url: typeof img === 'string' ? img : (img.image_url || img.url),
-                  is_primary: idx === 0,
-                })).filter(i => Boolean(i.url))
-              : (localPrimary ? [{ id: 'primary', url: localPrimary, is_primary: true }] : []);
-
-            setForm({
-              id: local.id,
-              slug: local.slug || '',
-              name: local.name || '',
-              brand: local.brand || '',
-              product_code: local.product_code || '',
-              sku: local.sku || '',
-              price: local.price || '',
-              compare_price: local.compare_price || '',
-              stock: local.stock ?? 1,
-              low_stock_threshold: local.low_stock_threshold || 1,
-              category_id: local.category_id || '',
-              subcategory_id: local.subcategory_id || '',
-              frame_material: local.frame_material || '',
-              frame_shape: local.frame_shape || '',
-              frame_color: local.frame_color || '',
-              size: local.size || 'Standard',
-              gender: local.gender || 'unisex',
-              status: local.status || 'active',
-              featured: Boolean(local.featured),
-              bestseller: Boolean(local.bestseller),
-              new_arrival: Boolean(local.new_arrival),
-              short_description: local.short_description || '',
-              description: local.description || '',
-              image_url: localPrimary,
-              images: localImages,
-            });
-          } else {
-            toast.error('Could not load product details.');
-          }
+        .catch((err) => {
+          toast.error(err.response?.data?.message || 'Could not load product from database.');
         })
         .finally(() => setLoading(false));
     }

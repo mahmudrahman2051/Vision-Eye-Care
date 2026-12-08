@@ -1,10 +1,12 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
+import { BootstrapProvider } from './context/BootstrapContext';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
 import { SettingsProvider } from './context/SettingsContext';
+import { bootstrapApplication } from './services/bootstrapService';
 
 // Layouts
 import MainLayout from './layouts/MainLayout';
@@ -55,15 +57,113 @@ import ScrollRestoration from './components/Common/ScrollRestoration';
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [retryToken, setRetryToken] = useState(0);
+  const [retryIn, setRetryIn] = useState(0);
+  const [bootState, setBootState] = useState({
+    status: 'loading',
+    progress: 6,
+    statusMessage: 'Connecting to database...',
+    errorMessage: '',
+    data: null,
+  });
+  const attemptRef = useRef(0);
+
   const handleSplashFinish = useCallback(() => setShowSplash(false), []);
+  const handleManualRetry = useCallback(() => {
+    setRetryIn(0);
+    setRetryToken((n) => n + 1);
+  }, []);
+
+  useEffect(() => {
+    const attemptId = ++attemptRef.current;
+    let cancelled = false;
+
+    setBootState((prev) => ({
+      ...prev,
+      status: 'loading',
+      progress: 8,
+      statusMessage: 'Connecting to database...',
+      errorMessage: '',
+    }));
+
+    bootstrapApplication(({ progress, statusMessage }) => {
+      if (cancelled || attemptRef.current !== attemptId) return;
+      setBootState((prev) => ({
+        ...prev,
+        progress,
+        statusMessage,
+      }));
+    })
+      .then((data) => {
+        if (cancelled || attemptRef.current !== attemptId) return;
+        setBootState({
+          status: 'ready',
+          progress: 100,
+          statusMessage: 'Storefront ready',
+          errorMessage: '',
+          data,
+        });
+      })
+      .catch((err) => {
+        if (cancelled || attemptRef.current !== attemptId) return;
+        const msg =
+          err?.response?.data?.message ||
+          err?.message ||
+          'Database is not connected yet. Waiting for connection...';
+        setBootState({
+          status: 'error',
+          progress: 24,
+          statusMessage: 'Waiting for database connection',
+          errorMessage: msg,
+          data: null,
+        });
+        setRetryIn(5);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [retryToken]);
+
+  useEffect(() => {
+    if (bootState.status !== 'error') return;
+    if (retryIn <= 0) {
+      setRetryToken((n) => n + 1);
+      return;
+    }
+    const timer = setTimeout(() => setRetryIn((s) => s - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [bootState.status, retryIn]);
+
+  if (bootState.status !== 'ready' || !bootState.data) {
+    return (
+      <SplashScreen
+        progress={bootState.progress}
+        statusMessage={bootState.statusMessage}
+        errorMessage={bootState.errorMessage}
+        retryIn={retryIn}
+        onRetry={handleManualRetry}
+        readyToDismiss={false}
+        onFinish={handleSplashFinish}
+      />
+    );
+  }
 
   return (
-    <AuthProvider>
-      <SettingsProvider>
-        <WishlistProvider>
-          <CartProvider>
-          {showSplash && <SplashScreen onFinish={handleSplashFinish} />}
-          <BrowserRouter>
+    <BootstrapProvider value={bootState.data}>
+      <AuthProvider>
+        <SettingsProvider>
+          <WishlistProvider>
+            <CartProvider>
+              {showSplash && (
+                <SplashScreen
+                  progress={bootState.progress}
+                  statusMessage={bootState.statusMessage}
+                  readyToDismiss={true}
+                  onFinish={handleSplashFinish}
+                />
+              )}
+              <BrowserRouter>
             <ScrollRestoration />
             <FacebookPixelTracker />
             <Toaster
@@ -178,5 +278,6 @@ export default function App() {
       </WishlistProvider>
     </SettingsProvider>
   </AuthProvider>
+</BootstrapProvider>
 );
 }

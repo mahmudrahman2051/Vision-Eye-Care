@@ -1,47 +1,40 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import bannerService from '../../services/bannerService';
+import { useBootstrap } from '../../context/BootstrapContext';
 
-const DEFAULT_BANNER = {
-  image: '/lower_banner.png',
-  alt: 'Vision Eye Care Special Bangladesh Offer',
-  link: '/shop?sort=popular',
-  enabled: true,
-};
+function pickLowerPromos(data) {
+  if (!data) return [];
+  if (Array.isArray(data.promoBanners)) {
+    const active = data.promoBanners.filter((b) => b.enabled !== false && b.image);
+    return active.slice(1);
+  }
+  if (data.lowerPromoBanner && data.lowerPromoBanner.enabled !== false && data.lowerPromoBanner.image) {
+    return [data.lowerPromoBanner];
+  }
+  return [];
+}
 
 const LowerPromoBanner = () => {
-  const [banners, setBanners] = useState([DEFAULT_BANNER]);
+  const bootstrap = useBootstrap();
+  const [banners, setBanners] = useState(() => pickLowerPromos(bootstrap?.banners));
 
   useEffect(() => {
     let isMounted = true;
     async function load() {
       try {
         const data = await bannerService.getBanners();
-        if (isMounted && data) {
-          if (Array.isArray(data.promoBanners)) {
-            const active = data.promoBanners.filter((b) => b.enabled !== false && b.image);
-            // CategoryPromoBanner renders active[0], LowerPromoBanner renders subsequent active promo banners (active.slice(1))
-            setBanners(active.slice(1));
-          } else if (data.lowerPromoBanner && data.lowerPromoBanner.enabled !== false && data.lowerPromoBanner.image) {
-            setBanners([data.lowerPromoBanner]);
-          } else {
-            setBanners([]);
-          }
-        }
-      } catch (err) {}
+        if (isMounted) setBanners(pickLowerPromos(data));
+      } catch {}
     }
-    load();
+
+    if (bootstrap?.banners === undefined) {
+      load();
+    }
 
     const handleUpdate = (e) => {
       if (e.detail) {
-        if (Array.isArray(e.detail.promoBanners)) {
-          const active = e.detail.promoBanners.filter((b) => b.enabled !== false && b.image);
-          setBanners(active.slice(1));
-        } else if (e.detail.lowerPromoBanner && e.detail.lowerPromoBanner.enabled !== false && e.detail.lowerPromoBanner.image) {
-          setBanners([e.detail.lowerPromoBanner]);
-        } else {
-          setBanners([]);
-        }
+        setBanners(pickLowerPromos(e.detail));
       }
     };
     window.addEventListener('banners-updated', handleUpdate);
@@ -49,7 +42,7 @@ const LowerPromoBanner = () => {
       isMounted = false;
       window.removeEventListener('banners-updated', handleUpdate);
     };
-  }, []);
+  }, [bootstrap]);
 
   if (!banners || banners.length === 0) {
     return null;

@@ -14,10 +14,9 @@ import {
 } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import productService from '../services/productService';
-import { realProducts } from '../data/realProducts';
 
 export default function AdminProductsPage() {
-  const [apiProducts, setApiProducts] = useState(null);
+  const [apiProducts, setApiProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('');
@@ -34,15 +33,14 @@ export default function AdminProductsPage() {
         brand: selectedBrand,
         limit: 200, // get all for admin management
       });
-      if (res.status === 'success' && res.data?.products?.length > 0) {
+      if (res.status === 'success' && Array.isArray(res.data?.products)) {
         setApiProducts(res.data.products);
       } else {
-        // Fallback to merged catalog with user customized overrides
-        setApiProducts(productService.getMergedProducts ? productService.getMergedProducts() : realProducts);
+        setApiProducts([]);
       }
-    } catch {
-      // Backend offline or error - use real merged catalog
-      setApiProducts(productService.getMergedProducts ? productService.getMergedProducts() : realProducts);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to load products from database.');
+      setApiProducts([]);
     } finally {
       setLoading(false);
     }
@@ -54,14 +52,14 @@ export default function AdminProductsPage() {
 
   // Compute available unique brands
   const brandOptions = useMemo(() => {
-    const source = apiProducts || (productService.getMergedProducts ? productService.getMergedProducts() : realProducts);
+    const source = apiProducts || [];
     const brands = Array.from(new Set(source.map((p) => p.brand))).filter(Boolean);
     return brands.sort((a, b) => a.localeCompare(b));
   }, [apiProducts]);
 
   // Filter and sort items locally
   const filteredProducts = useMemo(() => {
-    let list = [...(apiProducts || (productService.getMergedProducts ? productService.getMergedProducts() : realProducts))];
+    let list = [...(apiProducts || [])];
 
     // Search filter
     if (searchTerm.trim()) {
@@ -126,7 +124,7 @@ export default function AdminProductsPage() {
 
   // Overall catalog stats
   const catalogStats = useMemo(() => {
-    const source = apiProducts || (productService.getMergedProducts ? productService.getMergedProducts() : realProducts);
+    const source = apiProducts || [];
     const total = source.length;
     const needsImage = source.filter((p) => !p.primary_image && (!p.images || p.images.length === 0)).length;
     const hasImage = total - needsImage;
@@ -150,11 +148,11 @@ export default function AdminProductsPage() {
       const res = await productService.deleteProduct(id);
       if (res.status === 'success') {
         toast.success('Product deleted.');
+        setApiProducts((prev) => (prev || []).filter((p) => p.id !== id));
       }
-    } catch {
-      toast.success('Product removed from catalog.');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to delete product from database.');
     }
-    setApiProducts((prev) => (prev || (productService.getMergedProducts ? productService.getMergedProducts() : realProducts)).filter((p) => p.id !== id));
   };
 
   return (

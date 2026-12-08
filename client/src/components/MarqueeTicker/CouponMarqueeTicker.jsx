@@ -2,11 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { FiCopy, FiCheck } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import couponService from '../../services/couponService';
-import tickerService, { DEFAULT_COUPON_TICKER_SETTINGS } from '../../services/tickerService';
+import tickerService from '../../services/tickerService';
+import { useBootstrap } from '../../context/BootstrapContext';
 
 export default function CouponMarqueeTicker() {
-  const [coupons, setCoupons] = useState([]);
-  const [settings, setSettings] = useState(DEFAULT_COUPON_TICKER_SETTINGS);
+  const bootstrap = useBootstrap();
+  const [coupons, setCoupons] = useState(() => (Array.isArray(bootstrap?.coupons) ? bootstrap.coupons : []));
+  const [settings, setSettings] = useState(() => bootstrap?.couponTicker ?? null);
   const [copiedCode, setCopiedCode] = useState(null);
 
   useEffect(() => {
@@ -20,19 +22,20 @@ export default function CouponMarqueeTicker() {
         ]);
 
         if (isMounted) {
-          if (Array.isArray(activeList)) {
-            setCoupons(activeList);
-          }
-          if (tickerConfig) {
-            setSettings({ ...DEFAULT_COUPON_TICKER_SETTINGS, ...tickerConfig });
-          }
+          setCoupons(Array.isArray(activeList) ? activeList : []);
+          setSettings(tickerConfig || null);
         }
       } catch {
-        // Silent catch
+        if (isMounted) {
+          setCoupons([]);
+          setSettings(null);
+        }
       }
     }
 
-    loadData();
+    if (bootstrap?.couponTicker === undefined) {
+      loadData();
+    }
 
     const handleCouponsUpdate = (e) => {
       if (Array.isArray(e.detail)) {
@@ -43,7 +46,7 @@ export default function CouponMarqueeTicker() {
 
     const handleSettingsUpdate = (e) => {
       if (e.detail) {
-        setSettings((prev) => ({ ...prev, ...e.detail }));
+        setSettings(e.detail);
       }
     };
 
@@ -55,10 +58,10 @@ export default function CouponMarqueeTicker() {
       window.removeEventListener('coupons-updated', handleCouponsUpdate);
       window.removeEventListener('coupon-ticker-updated', handleSettingsUpdate);
     };
-  }, []);
+  }, [bootstrap]);
 
-  // If disabled by admin or no active coupons are available, do not render
-  if (!settings.enabled || !coupons || coupons.length === 0) {
+  // If disabled by admin or no active coupons in database, do not render
+  if (!settings?.enabled || !coupons || coupons.length === 0) {
     return null;
   }
 

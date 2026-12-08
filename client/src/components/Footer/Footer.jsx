@@ -151,24 +151,30 @@ export default function Footer() {
               CONTACT
             </h4>
             <div className="space-y-2.5 text-xs text-neutral-600">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-black">Phone:</span>
-                <a href={`tel:${settings?.hotlinePhone || '+8809612888999'}`} className="hover:text-black transition-colors">
-                  {settings?.hotlinePhone || '+880 9612-888999'}
-                </a>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-black">Email:</span>
-                <a href={`mailto:${settings?.supportEmail || 'care@visioneyecare.com.bd'}`} className="hover:text-black transition-colors">
-                  {settings?.supportEmail || 'care@visioneyecare.com.bd'}
-                </a>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="font-semibold text-black flex-shrink-0">Address:</span>
-                <span className="whitespace-pre-line">
-                  {settings?.showroomAddress || 'House 45, Road 11, Block D, Banani, Dhaka-1213, Bangladesh'}
-                </span>
-              </div>
+              {settings?.hotlinePhone && (
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold text-black">Phone:</span>
+                  <a href={`tel:${settings.hotlinePhone}`} className="hover:text-black transition-colors">
+                    {settings.hotlinePhone}
+                  </a>
+                </div>
+              )}
+              {settings?.supportEmail && (
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold text-black">Email:</span>
+                  <a href={`mailto:${settings.supportEmail}`} className="hover:text-black transition-colors">
+                    {settings.supportEmail}
+                  </a>
+                </div>
+              )}
+              {settings?.showroomAddress && (
+                <div className="flex items-start gap-2">
+                  <span className="font-semibold text-black flex-shrink-0">Address:</span>
+                  <span className="whitespace-pre-line">
+                    {settings.showroomAddress}
+                  </span>
+                </div>
+              )}
 
               {/* Social Media Links */}
               <div className="pt-3">
