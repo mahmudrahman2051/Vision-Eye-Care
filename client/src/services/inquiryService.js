@@ -15,16 +15,6 @@ export const inquiryService = {
     const response = await api.delete(`/admin/inquiries/${id}`);
     return response.data;
   },
-
-  async getSubscribers() {
-    const response = await api.get('/admin/subscribers');
-    return response.data?.data || [];
-  },
-
-  async deleteSubscriber(id) {
-    const response = await api.delete(`/admin/subscribers/${id}`);
-    return response.data;
-  },
 };
 
 export default inquiryService;

@@ -51,7 +51,6 @@ import AdminTickerPage from './admin/AdminTickerPage';
 import AdminSettingsPage from './admin/AdminSettingsPage';
 import AdminBannersPage from './admin/AdminBannersPage';
 import AdminInquiriesPage from './admin/AdminInquiriesPage';
-import AdminSubscribersPage from './admin/AdminSubscribersPage';
 import FacebookPixelTracker from './components/Tracking/FacebookPixelTracker';
 import ScrollRestoration from './components/Common/ScrollRestoration';
 
@@ -277,7 +276,6 @@ export default function App() {
                 <Route path="settings" element={<AdminSettingsPage />} />
                 <Route path="banners" element={<AdminBannersPage />} />
                 <Route path="inquiries" element={<AdminInquiriesPage />} />
-                <Route path="subscribers" element={<AdminSubscribersPage />} />
               </Route>
             </Routes>
           </BrowserRouter>

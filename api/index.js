@@ -910,18 +910,6 @@ export default async function handler(req, res) {
         }
       }
 
-      // ADMIN SUBSCRIBERS: GET, DELETE /:id
-      if (route1 === 'subscribers') {
-        if (!route2 && req.method === 'GET') {
-          const rows = await safeQuery('SELECT * FROM newsletter_subscribers ORDER BY subscribed_at DESC, id DESC');
-          return sendJson(res, 200, { status: 'success', data: rows });
-        }
-        if (route2 && req.method === 'DELETE') {
-          await sql.query('DELETE FROM newsletter_subscribers WHERE id = $1', [parseInt(route2, 10)]);
-          return sendJson(res, 200, { status: 'success', message: 'Subscriber deleted.' });
-        }
-      }
-
       // ADMIN STORE SETTINGS: GET & PUT /api/admin/settings
       if (route1 === 'settings') {
         if (req.method === 'GET') {
@@ -1130,7 +1118,7 @@ export default async function handler(req, res) {
     }
 
     // ------------------------------------------------------------------------
-    // CONTACT & NEWSLETTER
+    // CONTACT INQUIRIES
     // ------------------------------------------------------------------------
     if (route0 === 'contact' && req.method === 'POST') {
       const body = await getBody(req);
@@ -1148,30 +1136,6 @@ export default async function handler(req, res) {
         [name, email, (body.phone || '').trim() || null, subject, message]
       );
       return sendJson(res, 201, { status: 'success', data: rows[0] });
-    }
-
-    if (route0 === 'newsletter' && req.method === 'POST') {
-      const body = await getBody(req);
-      const email = (body.email || '').trim().toLowerCase();
-      if (!email) {
-        return sendJson(res, 400, { status: 'fail', message: 'Email is required.' });
-      }
-      const existing = await safeQuery(
-        'SELECT id FROM newsletter_subscribers WHERE LOWER(email) = LOWER($1) LIMIT 1',
-        [email]
-      );
-      if (existing.length > 0) {
-        await sql.query(
-          'UPDATE newsletter_subscribers SET is_subscribed = true, subscribed_at = NOW(), unsubscribed_at = NULL WHERE id = $1',
-          [existing[0].id]
-        );
-      } else {
-        await sql.query(
-          'INSERT INTO newsletter_subscribers (email, is_subscribed, subscribed_at) VALUES ($1, true, NOW())',
-          [email]
-        );
-      }
-      return sendJson(res, 200, { status: 'success', message: 'Subscribed successfully!' });
     }
 
     // ------------------------------------------------------------------------

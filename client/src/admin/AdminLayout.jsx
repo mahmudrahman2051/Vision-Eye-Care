@@ -11,7 +11,6 @@ import {
   FiSliders,
   FiImage,
   FiMail,
-  FiSend,
   FiSettings,
   FiLogOut,
   FiArrowLeft,
@@ -31,7 +30,6 @@ const NAV_ITEMS = [
   { to: '/admin/ticker', label: 'Marquee Ticker', icon: FiSliders },
   { to: '/admin/banners', label: 'Homepage Banners', icon: FiImage },
   { to: '/admin/inquiries', label: 'Customer Inquiries', icon: FiMail },
-  { to: '/admin/subscribers', label: 'Subscribers', icon: FiSend },
   { to: '/admin/settings', label: 'Store Settings', icon: FiSettings },
   { to: '/admin/users', label: 'Users', icon: FiUsers },
 ];
