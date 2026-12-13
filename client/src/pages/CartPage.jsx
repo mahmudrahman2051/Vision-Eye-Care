@@ -3,10 +3,15 @@ import { Link } from 'react-router-dom';
 import { FiTrash2, FiShoppingBag, FiArrowRight, FiPlus, FiMinus, FiTag, FiCheck } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import { useCart } from '../context/CartContext';
+import { useSettings } from '../context/SettingsContext';
 import couponService from '../services/couponService';
+import { toBoolSetting } from '../utils/messengerCheckout';
 
 const CartPage = () => {
   const { cartItems, updateQuantity, removeFromCart, subtotal, deliveryFee, total, cartCount } = useCart();
+  const { settings } = useSettings();
+  const checkoutEnabled = toBoolSetting(settings?.checkoutEnabled, true);
+  const messengerEnabled = toBoolSetting(settings?.messengerCheckoutEnabled, true);
 
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
@@ -303,7 +308,11 @@ const CartPage = () => {
                 </Link>
 
                 <div className="text-[11px] text-[#888] text-center pt-2">
-                  🔒 Safe & Secure Checkout with bKash, Nagad, Visa, Mastercard or Cash on Delivery.
+                  {checkoutEnabled
+                    ? '🔒 Safe & Secure Checkout with bKash, Nagad, Visa, Mastercard or Cash on Delivery.'
+                    : messengerEnabled
+                    ? '💬 Direct Order via Facebook Page Messenger available on the Checkout page.'
+                    : '📞 Contact support for assistance placing your order.'}
                 </div>
               </div>
             </div>

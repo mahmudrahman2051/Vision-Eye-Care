@@ -2,18 +2,22 @@ import React, { useState, useEffect } from 'react';
 import {
   FiSettings,
   FiPhone,
-  FiMail,
-  FiMapPin,
   FiTruck,
   FiShare2,
   FiSave,
   FiRotateCcw,
-  FiDollarSign,
-  FiClock,
   FiTarget,
+  FiCreditCard,
 } from 'react-icons/fi';
+import { FaFacebookMessenger } from 'react-icons/fa6';
 import toast from 'react-hot-toast';
 import settingsService from '../services/settingsService';
+import {
+  CHECKOUT_SETTING_DEFAULTS,
+  resolveMessengerTargetUrl,
+  buildMessengerCartMessage,
+  toBoolSetting,
+} from '../utils/messengerCheckout';
 
 const DEFAULT_SETTINGS = {
   storeName: 'Vision Eye Care',
@@ -32,6 +36,7 @@ const DEFAULT_SETTINGS = {
   pixelEnabled: true,
   metaDomainVerification: '',
   googleAnalyticsId: '',
+  ...CHECKOUT_SETTING_DEFAULTS,
   socialLinks: {
     facebook: 'https://facebook.com/visioneyecare',
     instagram: 'https://instagram.com/visioneyecare',
@@ -40,6 +45,13 @@ const DEFAULT_SETTINGS = {
     tiktok: 'https://tiktok.com/@visioneyecare',
   },
 };
+
+const MESSENGER_COLOR_PRESETS = [
+  { label: 'Messenger Blue', hex: '#0084FF' },
+  { label: 'Atelier Black', hex: '#1A1A1A' },
+  { label: 'Warm Bronze', hex: '#8B7355' },
+  { label: 'Emerald', hex: '#059669' },
+];
 
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
@@ -51,8 +63,30 @@ export default function AdminSettingsPage() {
       try {
         setLoading(true);
         const data = await settingsService.getSettings();
-        if (data) setSettings({ ...DEFAULT_SETTINGS, ...data });
-      } catch (err) {
+        if (data) {
+          setSettings({
+            ...DEFAULT_SETTINGS,
+            ...data,
+            checkoutEnabled: toBoolSetting(data.checkoutEnabled, true),
+            messengerCheckoutEnabled: toBoolSetting(data.messengerCheckoutEnabled, true),
+            messengerIncludeProductLinks: toBoolSetting(data.messengerIncludeProductLinks, true),
+            messengerIncludeCustomerDetails: toBoolSetting(data.messengerIncludeCustomerDetails, true),
+            messengerOpenInNewTab: toBoolSetting(data.messengerOpenInNewTab, false),
+            enabledPaymentMethods: {
+              ...CHECKOUT_SETTING_DEFAULTS.enabledPaymentMethods,
+              ...(data.enabledPaymentMethods && typeof data.enabledPaymentMethods === 'object'
+                ? data.enabledPaymentMethods
+                : {}),
+            },
+            socialLinks: {
+              ...DEFAULT_SETTINGS.socialLinks,
+              ...(data.socialLinks && typeof data.socialLinks === 'object'
+                ? data.socialLinks
+                : {}),
+            },
+          });
+        }
+      } catch {
         toast.error('Failed to load store settings, using defaults');
       } finally {
         setLoading(false);
@@ -65,12 +99,53 @@ export default function AdminSettingsPage() {
     setSettings((prev) => ({ ...prev, [field]: value }));
   };
 
+  const handlePaymentMethodToggle = (method, checked) => {
+    setSettings((prev) => ({
+      ...prev,
+      enabledPaymentMethods: {
+        ...CHECKOUT_SETTING_DEFAULTS.enabledPaymentMethods,
+        ...(prev.enabledPaymentMethods || {}),
+        [method]: checked,
+      },
+    }));
+  };
+
   const handleSocialChange = (platform, value) => {
     setSettings((prev) => ({
       ...prev,
       socialLinks: { ...prev.socialLinks, [platform]: value },
     }));
   };
+
+  const resolvedMessengerTarget = resolveMessengerTargetUrl(
+    settings.messengerUrl,
+    settings.socialLinks?.facebook
+  );
+
+  const sampleMessengerPreview = buildMessengerCartMessage({
+    cartItems: [
+      {
+        name: 'Titanium Heritage Aviator',
+        brand: 'VISION EYE CARE',
+        product_code: 'MRM-016',
+        price: 2450,
+        quantity: 1,
+        slug: 'titanium-heritage-aviator',
+      },
+    ],
+    subtotal: 2450,
+    discountAmount: 0,
+    deliveryFee: settings.insideDhakaFee ?? 60,
+    finalTotal: 2450 + Number(settings.insideDhakaFee ?? 60),
+    customerDetails: {
+      shipping_name: 'Tariq Ahmed',
+      shipping_phone: '+880 1711-000000',
+      shipping_address: 'Banani Road 11',
+      shipping_city: 'Dhaka',
+    },
+    settings,
+    origin: typeof window !== 'undefined' ? window.location.origin : 'https://vision-eye-care-sooty.vercel.app',
+  });
 
   const handleSave = async (e) => {
     e?.preventDefault();
@@ -267,6 +342,282 @@ export default function AdminSettingsPage() {
               />
               <span className="text-[10px] text-[#888] mt-1 block">Orders equal or above qualify for ৳0 delivery</span>
             </div>
+          </div>
+        </div>
+
+        {/* Section 4: Payment Checkout & Facebook Messenger Ordering */}
+        <div className="bg-white rounded-2xl border border-[#E8DFD0] p-6 shadow-sm space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F5EFE3] pb-3">
+            <div>
+              <h2 className="text-sm font-black text-[#1A1A1A] flex items-center gap-2">
+                <FiCreditCard className="w-4 h-4 text-[#8B7355]" />
+                Payment Checkout &amp; Facebook Messenger Orders
+              </h2>
+              <p className="text-[11px] text-[#777] mt-0.5">
+                Enable or disable standard payment checkout and customize the Facebook Messenger redirect button on the checkout page.
+              </p>
+            </div>
+          </div>
+
+          {/* Payment System Checkout Toggle & Methods */}
+          <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8DFD0] space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 className="text-xs font-black text-[#1A1A1A] uppercase tracking-wider">
+                  Payment System Checkout
+                </h3>
+                <p className="text-[11px] text-[#666] mt-0.5">
+                  When disabled, payment methods and standard order submission are turned off on Checkout and in the API.
+                </p>
+              </div>
+              <label className="inline-flex items-center gap-2.5 text-xs font-bold text-[#1A1A1A] cursor-pointer flex-shrink-0 bg-white px-3.5 py-2 rounded-xl border border-[#E8DFD0]">
+                <input
+                  type="checkbox"
+                  checked={settings.checkoutEnabled !== false}
+                  onChange={(e) => handleChange('checkoutEnabled', e.target.checked)}
+                  className="w-4 h-4 accent-[#8B7355] rounded"
+                />
+                <span>
+                  {settings.checkoutEnabled !== false ? 'Enabled' : 'Disabled'}
+                </span>
+              </label>
+            </div>
+
+            {settings.checkoutEnabled !== false ? (
+              <div className="pt-2 border-t border-[#E8DFD0]">
+                <p className="text-[11px] font-bold text-[#555] mb-2">
+                  Active Payment Methods on Checkout:
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  {[
+                    { id: 'cod', label: 'Cash on Delivery (COD)' },
+                    { id: 'bkash', label: 'bKash / Nagad' },
+                    { id: 'card', label: 'Debit / Credit Card' },
+                  ].map((method) => (
+                    <label
+                      key={method.id}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#E8DFD0] text-xs font-semibold text-[#1A1A1A] cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={settings.enabledPaymentMethods?.[method.id] !== false}
+                        onChange={(e) => handlePaymentMethodToggle(method.id, e.target.checked)}
+                        className="w-3.5 h-3.5 accent-[#8B7355] rounded"
+                      />
+                      <span>{method.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="pt-2 border-t border-[#E8DFD0]">
+                <label className="text-xs font-bold text-[#444] block mb-1">
+                  Notice Shown When Payment Checkout Is Disabled
+                </label>
+                <input
+                  type="text"
+                  value={settings.checkoutDisabledMessage || ''}
+                  onChange={(e) => handleChange('checkoutDisabledMessage', e.target.value)}
+                  placeholder="Direct online payment checkout is currently paused..."
+                  className="w-full bg-white text-[#1A1A1A] text-xs px-3.5 py-2.5 rounded-xl border border-[#E8DFD0] focus:outline-none focus:border-[#8B7355]"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Messenger Order Button Customization */}
+          <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8DFD0] space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 className="text-xs font-black text-[#1A1A1A] uppercase tracking-wider flex items-center gap-1.5">
+                  <FaFacebookMessenger className="w-3.5 h-3.5 text-[#0084FF]" />
+                  Facebook Messenger Checkout Redirect
+                </h3>
+                <p className="text-[11px] text-[#666] mt-0.5">
+                  Shows a customizable Messenger button on the Checkout page that sends cart product details directly to your Page inbox.
+                </p>
+              </div>
+              <label className="inline-flex items-center gap-2.5 text-xs font-bold text-[#1A1A1A] cursor-pointer flex-shrink-0 bg-white px-3.5 py-2 rounded-xl border border-[#E8DFD0]">
+                <input
+                  type="checkbox"
+                  checked={settings.messengerCheckoutEnabled !== false}
+                  onChange={(e) => handleChange('messengerCheckoutEnabled', e.target.checked)}
+                  className="w-4 h-4 accent-[#8B7355] rounded"
+                />
+                <span>
+                  {settings.messengerCheckoutEnabled !== false ? 'Enabled' : 'Disabled'}
+                </span>
+              </label>
+            </div>
+
+            {settings.messengerCheckoutEnabled !== false && (
+              <div className="space-y-4 pt-2 border-t border-[#E8DFD0]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs font-bold text-[#444] block mb-1">
+                      Facebook Page Username, ID, or m.me URL
+                    </label>
+                    <input
+                      type="text"
+                      value={settings.messengerUrl || ''}
+                      onChange={(e) => handleChange('messengerUrl', e.target.value)}
+                      placeholder="Leave blank to use Social Links Facebook URL (or enter m.me/...)"
+                      className="w-full bg-white text-[#1A1A1A] text-xs px-3.5 py-2.5 rounded-xl border border-[#E8DFD0] focus:outline-none focus:border-[#8B7355]"
+                    />
+                    <span className="text-[10px] text-[#777] mt-1 block break-all">
+                      Resolved Messenger link:{' '}
+                      <strong className="text-[#1A1A1A]">
+                        {resolvedMessengerTarget || 'Not configured yet (add URL above or in Facebook URL below)'}
+                      </strong>
+                    </span>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-[#444] block mb-1">
+                      Button Text
+                    </label>
+                    <input
+                      type="text"
+                      value={settings.messengerButtonText || ''}
+                      onChange={(e) => handleChange('messengerButtonText', e.target.value)}
+                      placeholder="Order via Facebook Messenger"
+                      className="w-full bg-white text-[#1A1A1A] text-xs px-3.5 py-2.5 rounded-xl border border-[#E8DFD0] focus:outline-none focus:border-[#8B7355]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-[#444] block mb-1">
+                      Button Color
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="color"
+                        value={settings.messengerButtonColor || '#0084FF'}
+                        onChange={(e) => handleChange('messengerButtonColor', e.target.value)}
+                        className="w-9 h-9 rounded-lg border border-[#E8DFD0] cursor-pointer bg-white p-0.5"
+                      />
+                      <input
+                        type="text"
+                        value={settings.messengerButtonColor || '#0084FF'}
+                        onChange={(e) => handleChange('messengerButtonColor', e.target.value)}
+                        className="w-28 bg-white text-[#1A1A1A] font-mono text-xs px-2.5 py-2 rounded-lg border border-[#E8DFD0] focus:outline-none focus:border-[#8B7355]"
+                      />
+                      <div className="flex items-center gap-1.5">
+                        {MESSENGER_COLOR_PRESETS.map((preset) => (
+                          <button
+                            key={preset.hex}
+                            type="button"
+                            title={preset.label}
+                            onClick={() => handleChange('messengerButtonColor', preset.hex)}
+                            className={`w-6 h-6 rounded-full border-2 transition-transform ${
+                              (settings.messengerButtonColor || '#0084FF').toLowerCase() ===
+                              preset.hex.toLowerCase()
+                                ? 'border-[#1A1A1A] scale-110'
+                                : 'border-white'
+                            }`}
+                            style={{ backgroundColor: preset.hex }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-[#444] block mb-1">
+                      Helper Text Below Button
+                    </label>
+                    <input
+                      type="text"
+                      value={settings.messengerHelperText || ''}
+                      onChange={(e) => handleChange('messengerHelperText', e.target.value)}
+                      placeholder="Redirects directly to our Facebook Page Messenger..."
+                      className="w-full bg-white text-[#1A1A1A] text-xs px-3.5 py-2.5 rounded-xl border border-[#E8DFD0] focus:outline-none focus:border-[#8B7355]"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="text-xs font-bold text-[#444] block mb-1">
+                      Message Greeting Header
+                    </label>
+                    <input
+                      type="text"
+                      value={settings.messengerGreeting || ''}
+                      onChange={(e) => handleChange('messengerGreeting', e.target.value)}
+                      placeholder="Hello! I would like to order the following items from Vision Eye Care:"
+                      className="w-full bg-white text-[#1A1A1A] text-xs px-3.5 py-2.5 rounded-xl border border-[#E8DFD0] focus:outline-none focus:border-[#8B7355]"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-4 pt-1">
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#1A1A1A] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={settings.messengerIncludeProductLinks !== false}
+                      onChange={(e) =>
+                        handleChange('messengerIncludeProductLinks', e.target.checked)
+                      }
+                      className="w-3.5 h-3.5 accent-[#8B7355] rounded"
+                    />
+                    <span>Include product links in message</span>
+                  </label>
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#1A1A1A] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={settings.messengerIncludeCustomerDetails !== false}
+                      onChange={(e) =>
+                        handleChange('messengerIncludeCustomerDetails', e.target.checked)
+                      }
+                      className="w-3.5 h-3.5 accent-[#8B7355] rounded"
+                    />
+                    <span>Include customer shipping details (if entered)</span>
+                  </label>
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#1A1A1A] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(settings.messengerOpenInNewTab)}
+                      onChange={(e) =>
+                        handleChange('messengerOpenInNewTab', e.target.checked)
+                      }
+                      className="w-3.5 h-3.5 accent-[#8B7355] rounded"
+                    />
+                    <span>Open Messenger in new tab</span>
+                  </label>
+                </div>
+
+                {/* Live Button & Prefill Preview */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-[#E8DFD0]">
+                  <div className="bg-white rounded-xl border border-[#E8DFD0] p-4 space-y-2">
+                    <p className="text-[10px] font-black uppercase tracking-wider text-[#8B7355]">
+                      Live Checkout Button Preview
+                    </p>
+                    <button
+                      type="button"
+                      disabled
+                      className="w-full py-3 px-4 text-white font-bold rounded-xl text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 opacity-95"
+                      style={{ backgroundColor: settings.messengerButtonColor || '#0084FF' }}
+                    >
+                      <FaFacebookMessenger className="w-4 h-4" />
+                      <span>{settings.messengerButtonText || 'Order via Facebook Messenger'}</span>
+                    </button>
+                    {settings.messengerHelperText && (
+                      <p className="text-[10px] text-[#777] text-center">
+                        {settings.messengerHelperText}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="bg-white rounded-xl border border-[#E8DFD0] p-4 space-y-1.5">
+                    <p className="text-[10px] font-black uppercase tracking-wider text-[#8B7355]">
+                      Sample Pre-Filled Cart Message
+                    </p>
+                    <pre className="text-[10px] text-[#444] whitespace-pre-wrap font-mono leading-relaxed max-h-36 overflow-y-auto">
+                      {sampleMessengerPreview}
+                    </pre>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

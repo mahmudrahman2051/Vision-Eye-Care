@@ -1,10 +1,15 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import settingsService from '../services/settingsService';
 import { useBootstrap } from './BootstrapContext';
+import { CHECKOUT_SETTING_DEFAULTS, toBoolSetting } from '../utils/messengerCheckout';
 
 function normalizeSettings(raw = {}) {
   if (!raw || typeof raw !== 'object') return {};
   const waNum = raw.whatsappNumber || raw.contact_whatsapp || '';
+  const rawMethods =
+    raw.enabledPaymentMethods && typeof raw.enabledPaymentMethods === 'object'
+      ? raw.enabledPaymentMethods
+      : {};
   return {
     ...raw,
     storeName: raw.storeName ?? raw.site_name ?? '',
@@ -19,6 +24,42 @@ function normalizeSettings(raw = {}) {
     freeShippingThreshold: Number(raw.freeShippingThreshold ?? raw.free_shipping_threshold ?? 5000),
     currency: raw.currency ?? 'BDT',
     currencySymbol: raw.currencySymbol ?? '৳',
+    checkoutEnabled: toBoolSetting(
+      raw.checkoutEnabled,
+      CHECKOUT_SETTING_DEFAULTS.checkoutEnabled
+    ),
+    checkoutDisabledMessage:
+      raw.checkoutDisabledMessage ?? CHECKOUT_SETTING_DEFAULTS.checkoutDisabledMessage,
+    enabledPaymentMethods: {
+      cod: toBoolSetting(rawMethods.cod, true),
+      bkash: toBoolSetting(rawMethods.bkash, true),
+      card: toBoolSetting(rawMethods.card, true),
+    },
+    messengerCheckoutEnabled: toBoolSetting(
+      raw.messengerCheckoutEnabled,
+      CHECKOUT_SETTING_DEFAULTS.messengerCheckoutEnabled
+    ),
+    messengerUrl: raw.messengerUrl ?? CHECKOUT_SETTING_DEFAULTS.messengerUrl,
+    messengerButtonText:
+      raw.messengerButtonText || CHECKOUT_SETTING_DEFAULTS.messengerButtonText,
+    messengerButtonColor:
+      raw.messengerButtonColor || CHECKOUT_SETTING_DEFAULTS.messengerButtonColor,
+    messengerHelperText:
+      raw.messengerHelperText ?? CHECKOUT_SETTING_DEFAULTS.messengerHelperText,
+    messengerGreeting:
+      raw.messengerGreeting ?? CHECKOUT_SETTING_DEFAULTS.messengerGreeting,
+    messengerIncludeProductLinks: toBoolSetting(
+      raw.messengerIncludeProductLinks,
+      CHECKOUT_SETTING_DEFAULTS.messengerIncludeProductLinks
+    ),
+    messengerIncludeCustomerDetails: toBoolSetting(
+      raw.messengerIncludeCustomerDetails,
+      CHECKOUT_SETTING_DEFAULTS.messengerIncludeCustomerDetails
+    ),
+    messengerOpenInNewTab: toBoolSetting(
+      raw.messengerOpenInNewTab,
+      CHECKOUT_SETTING_DEFAULTS.messengerOpenInNewTab
+    ),
     socialLinks: raw.socialLinks || {
       facebook: raw.social_facebook || '',
       instagram: raw.social_instagram || '',

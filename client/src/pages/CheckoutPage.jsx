@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { FiCheckCircle, FiTruck, FiShield, FiTag, FiShoppingBag, FiArrowLeft } from 'react-icons/fi';
+import { FiCheckCircle, FiTruck, FiShield, FiTag, FiShoppingBag, FiArrowLeft, FiAlertCircle } from 'react-icons/fi';
+import { FaFacebookMessenger } from 'react-icons/fa6';
 import toast from 'react-hot-toast';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -9,6 +10,31 @@ import orderService from '../services/orderService';
 import couponService from '../services/couponService';
 import userService from '../services/userService';
 import { trackInitiateCheckout } from '../utils/facebookPixel';
+import {
+  CHECKOUT_SETTING_DEFAULTS,
+  resolveMessengerTargetUrl,
+  buildMessengerCartMessage,
+  buildMessengerRedirectUrl,
+  toBoolSetting,
+} from '../utils/messengerCheckout';
+
+const PAYMENT_OPTIONS = [
+  {
+    id: 'cod',
+    label: 'Cash on Delivery',
+    desc: 'Pay in cash when frames are delivered to your door.',
+  },
+  {
+    id: 'bkash',
+    label: 'bKash / Nagad',
+    desc: 'Fast mobile wallet checkout (Bangladesh).',
+  },
+  {
+    id: 'card',
+    label: 'Debit / Credit Card',
+    desc: 'Visa, Mastercard, American Express.',
+  },
+];
 
 export default function CheckoutPage() {
   const navigate = useNavigate();
@@ -171,8 +197,85 @@ export default function CheckoutPage() {
   const discountAmount = appliedCoupon ? appliedCoupon.discount_amount : 0;
   const finalTotal = Math.max(0, subtotal - discountAmount + deliveryFee);
 
+  // Payment Checkout & Messenger config from Store Settings
+  const checkoutEnabled = toBoolSetting(
+    settings?.checkoutEnabled,
+    CHECKOUT_SETTING_DEFAULTS.checkoutEnabled
+  );
+  const enabledPaymentMethods =
+    settings?.enabledPaymentMethods || CHECKOUT_SETTING_DEFAULTS.enabledPaymentMethods;
+  const activePaymentMethods = PAYMENT_OPTIONS.filter((m) =>
+    toBoolSetting(enabledPaymentMethods[m.id], true)
+  );
+  const hasPaymentCheckout = checkoutEnabled && activePaymentMethods.length > 0;
+  const effectivePaymentMethod = activePaymentMethods.some((m) => m.id === formData.payment_method)
+    ? formData.payment_method
+    : activePaymentMethods[0]?.id || 'cod';
+
+  const messengerEnabled = toBoolSetting(
+    settings?.messengerCheckoutEnabled,
+    CHECKOUT_SETTING_DEFAULTS.messengerCheckoutEnabled
+  );
+  const messengerBaseUrl = resolveMessengerTargetUrl(
+    settings?.messengerUrl,
+    settings?.socialLinks?.facebook
+  );
+  const messengerButtonText =
+    settings?.messengerButtonText || CHECKOUT_SETTING_DEFAULTS.messengerButtonText;
+  const messengerButtonColor =
+    settings?.messengerButtonColor || CHECKOUT_SETTING_DEFAULTS.messengerButtonColor;
+  const messengerHelperText =
+    settings?.messengerHelperText ?? CHECKOUT_SETTING_DEFAULTS.messengerHelperText;
+
+  const handleMessengerRedirect = () => {
+    if (cartItems.length === 0) {
+      toast.error('Your cart is empty.');
+      return;
+    }
+    if (!messengerBaseUrl) {
+      toast.error('Facebook Page Messenger URL is not configured yet.');
+      return;
+    }
+
+    const message = buildMessengerCartMessage({
+      cartItems,
+      subtotal,
+      discountAmount,
+      deliveryFee,
+      finalTotal,
+      appliedCoupon,
+      customerDetails: formData,
+      settings,
+      origin: typeof window !== 'undefined' ? window.location.origin : '',
+    });
+
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(message).catch(() => {});
+    }
+
+    const redirectUrl = buildMessengerRedirectUrl(messengerBaseUrl, message);
+    toast.success('Redirecting to Facebook Messenger with your cart details...');
+
+    if (toBoolSetting(settings?.messengerOpenInNewTab, false)) {
+      const win = window.open(redirectUrl, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        window.location.assign(redirectUrl);
+      }
+    } else {
+      window.location.assign(redirectUrl);
+    }
+  };
+
   const handleSubmitOrder = async (e) => {
     e.preventDefault();
+
+    if (!hasPaymentCheckout) {
+      toast.error(
+        settings?.checkoutDisabledMessage ||
+          CHECKOUT_SETTING_DEFAULTS.checkoutDisabledMessage
+      );
+      return;
+    }
 
     if (cartItems.length === 0) {
       toast.error('Your cart is empty.');
@@ -196,6 +299,7 @@ export default function CheckoutPage() {
     try {
       const orderPayload = {
         ...formData,
+        payment_method: effectivePaymentMethod,
         coupon_code: appliedCoupon ? appliedCoupon.code : null,
         items: cartItems.map((item) => ({
           product_id: item.product_id || item.id,
@@ -268,10 +372,26 @@ export default function CheckoutPage() {
           {/* Left Column: Delivery & Payment Details */}
           <div className="lg:col-span-7 space-y-6">
             {/* Delivery Address Card */}
+            {!hasPaymentCheckout && (
+              <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-xs text-amber-900">
+                <FiAlertCircle className="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold">Online Payment Checkout Paused</p>
+                  <p className="text-[11px] text-amber-800 mt-0.5">
+                    {settings?.checkoutDisabledMessage ||
+                      CHECKOUT_SETTING_DEFAULTS.checkoutDisabledMessage}
+                  </p>
+                </div>
+              </div>
+            )}
+
             <div className="bg-white border border-[#E8DFD0] rounded-2xl p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-[#F5EFE3]">
                 <h2 className="text-sm font-bold uppercase tracking-wider text-[#1A1A1A] flex items-center gap-2">
-                  <FiTruck className="text-[#8B7355]" /> 1. Delivery Information
+                  <FiTruck className="text-[#8B7355]" />{' '}
+                  {hasPaymentCheckout
+                    ? '1. Delivery Information'
+                    : 'Delivery Details (Optional for Messenger)'}
                 </h2>
                 {!isAuthenticated && (
                   <span className="text-xs text-[#888]">
@@ -304,12 +424,12 @@ export default function CheckoutPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#555] mb-1">
-                    Full Name *
+                    Full Name {hasPaymentCheckout ? '*' : ''}
                   </label>
                   <input
                     type="text"
                     name="shipping_name"
-                    required
+                    required={hasPaymentCheckout}
                     value={formData.shipping_name}
                     onChange={handleChange}
                     placeholder="Recipient's Name"
@@ -318,12 +438,12 @@ export default function CheckoutPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-[#555] mb-1">
-                    Phone Number (BD) *
+                    Phone Number (BD) {hasPaymentCheckout ? '*' : ''}
                   </label>
                   <input
                     type="tel"
                     name="shipping_phone"
-                    required
+                    required={hasPaymentCheckout}
                     value={formData.shipping_phone}
                     onChange={handleChange}
                     placeholder="+880 1700-000000"
@@ -334,11 +454,11 @@ export default function CheckoutPage() {
 
               <div>
                 <label className="block text-xs font-bold text-[#555] mb-1">
-                  Full Street Address *
+                  Full Street Address {hasPaymentCheckout ? '*' : ''}
                 </label>
                 <textarea
                   name="shipping_address"
-                  required
+                  required={hasPaymentCheckout}
                   rows={2}
                   value={formData.shipping_address}
                   onChange={handleChange}
@@ -349,11 +469,13 @@ export default function CheckoutPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#555] mb-1">City *</label>
+                  <label className="block text-xs font-bold text-[#555] mb-1">
+                    City {hasPaymentCheckout ? '*' : ''}
+                  </label>
                   <input
                     type="text"
                     name="shipping_city"
-                    required
+                    required={hasPaymentCheckout}
                     value={formData.shipping_city}
                     onChange={handleChange}
                     placeholder="e.g. Dhaka, Chittagong"
@@ -400,79 +522,47 @@ export default function CheckoutPage() {
             </div>
 
             {/* Payment Method Card */}
-            <div className="bg-white border border-[#E8DFD0] rounded-2xl p-6 shadow-sm space-y-4">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-[#1A1A1A] pb-3 border-b border-[#F5EFE3] flex items-center gap-2">
-                <FiCheckCircle className="text-[#8B7355]" /> 2. Payment Method
-              </h2>
+            {hasPaymentCheckout && (
+              <div className="bg-white border border-[#E8DFD0] rounded-2xl p-6 shadow-sm space-y-4">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-[#1A1A1A] pb-3 border-b border-[#F5EFE3] flex items-center gap-2">
+                  <FiCheckCircle className="text-[#8B7355]" /> 2. Payment Method
+                </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {/* Cash on Delivery */}
-                <label
-                  className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
-                    formData.payment_method === 'cod'
-                      ? 'border-[#8B7355] bg-[#F5EFE3]/40 shadow-sm'
-                      : 'border-[#E8DFD0] hover:border-[#8B7355]/40'
+                <div
+                  className={`grid grid-cols-1 gap-3 ${
+                    activePaymentMethods.length === 2
+                      ? 'sm:grid-cols-2'
+                      : activePaymentMethods.length >= 3
+                      ? 'sm:grid-cols-3'
+                      : ''
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-[#1A1A1A]">Cash on Delivery</span>
-                    <input
-                      type="radio"
-                      name="payment_method"
-                      value="cod"
-                      checked={formData.payment_method === 'cod'}
-                      onChange={handleChange}
-                      className="accent-[#8B7355]"
-                    />
-                  </div>
-                  <p className="text-[10px] text-[#777]">Pay in cash when frames are delivered to your door.</p>
-                </label>
-
-                {/* bKash / Nagad */}
-                <label
-                  className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
-                    formData.payment_method === 'bkash'
-                      ? 'border-[#8B7355] bg-[#F5EFE3]/40 shadow-sm'
-                      : 'border-[#E8DFD0] hover:border-[#8B7355]/40'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-[#1A1A1A]">bKash / Nagad</span>
-                    <input
-                      type="radio"
-                      name="payment_method"
-                      value="bkash"
-                      checked={formData.payment_method === 'bkash'}
-                      onChange={handleChange}
-                      className="accent-[#8B7355]"
-                    />
-                  </div>
-                  <p className="text-[10px] text-[#777]">Fast mobile wallet checkout (Bangladesh).</p>
-                </label>
-
-                {/* Card */}
-                <label
-                  className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
-                    formData.payment_method === 'card'
-                      ? 'border-[#8B7355] bg-[#F5EFE3]/40 shadow-sm'
-                      : 'border-[#E8DFD0] hover:border-[#8B7355]/40'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-[#1A1A1A]">Debit / Credit Card</span>
-                    <input
-                      type="radio"
-                      name="payment_method"
-                      value="card"
-                      checked={formData.payment_method === 'card'}
-                      onChange={handleChange}
-                      className="accent-[#8B7355]"
-                    />
-                  </div>
-                  <p className="text-[10px] text-[#777]">Visa, Mastercard, American Express.</p>
-                </label>
+                  {activePaymentMethods.map((method) => (
+                    <label
+                      key={method.id}
+                      className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
+                        effectivePaymentMethod === method.id
+                          ? 'border-[#8B7355] bg-[#F5EFE3]/40 shadow-sm'
+                          : 'border-[#E8DFD0] hover:border-[#8B7355]/40'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xs font-bold text-[#1A1A1A]">{method.label}</span>
+                        <input
+                          type="radio"
+                          name="payment_method"
+                          value={method.id}
+                          checked={effectivePaymentMethod === method.id}
+                          onChange={handleChange}
+                          className="accent-[#8B7355]"
+                        />
+                      </div>
+                      <p className="text-[10px] text-[#777]">{method.desc}</p>
+                    </label>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Right Column: Order Summary & Coupon */}
@@ -631,13 +721,59 @@ export default function CheckoutPage() {
               </div>
 
               {/* Place Order CTA */}
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full py-3.5 px-4 bg-[#1A1A1A] hover:bg-[#8B7355] text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
-              >
-                {submitting ? 'Placing Your Order...' : `Confirm & Place Order (৳${finalTotal.toLocaleString()})`}
-              </button>
+              {hasPaymentCheckout && (
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-3.5 px-4 bg-[#1A1A1A] hover:bg-[#8B7355] text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                >
+                  {submitting
+                    ? 'Placing Your Order...'
+                    : `Confirm & Place Order (৳${finalTotal.toLocaleString()})`}
+                </button>
+              )}
+
+              {/* Messenger Checkout CTA */}
+              {messengerEnabled && messengerBaseUrl && (
+                <div className="space-y-2">
+                  {hasPaymentCheckout && (
+                    <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-[#999]">
+                      <span className="flex-1 h-px bg-[#E8DFD0]" />
+                      <span>Or</span>
+                      <span className="flex-1 h-px bg-[#E8DFD0]" />
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleMessengerRedirect}
+                    className="w-full py-3.5 px-4 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-opacity hover:opacity-90 shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                    style={{ backgroundColor: messengerButtonColor }}
+                  >
+                    <FaFacebookMessenger className="w-4 h-4 flex-shrink-0" />
+                    <span>{messengerButtonText}</span>
+                  </button>
+                  {messengerHelperText && (
+                    <p className="text-[10px] text-[#777] text-center leading-relaxed">
+                      {messengerHelperText}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {!hasPaymentCheckout && (!messengerEnabled || !messengerBaseUrl) && (
+                <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8DFD0] text-center space-y-2">
+                  <p className="text-xs font-semibold text-[#555]">
+                    {settings?.checkoutDisabledMessage ||
+                      CHECKOUT_SETTING_DEFAULTS.checkoutDisabledMessage}
+                  </p>
+                  <Link
+                    to="/contact"
+                    className="inline-block px-4 py-2 bg-[#1A1A1A] text-white text-xs font-bold rounded-lg uppercase tracking-wider"
+                  >
+                    Contact Support
+                  </Link>
+                </div>
+              )}
 
               <p className="text-[10px] text-[#888] text-center">
                 📦 24-48 Hours Delivery Across Bangladesh with Hassle-Free Exchange.

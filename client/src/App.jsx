@@ -143,8 +143,20 @@ export default function App() {
           : prev
       );
     };
+    const handleSettingsUpdated = (e) => {
+      if (!e?.detail) return;
+      setBootState((prev) =>
+        prev.data
+          ? { ...prev, data: { ...prev.data, settings: e.detail } }
+          : prev
+      );
+    };
     window.addEventListener('banners-updated', handleBannersUpdated);
-    return () => window.removeEventListener('banners-updated', handleBannersUpdated);
+    window.addEventListener('settings-updated', handleSettingsUpdated);
+    return () => {
+      window.removeEventListener('banners-updated', handleBannersUpdated);
+      window.removeEventListener('settings-updated', handleSettingsUpdated);
+    };
   }, []);
 
   const isReady = bootState.status === 'ready' && Boolean(bootState.data);

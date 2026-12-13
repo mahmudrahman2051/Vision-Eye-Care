@@ -929,7 +929,13 @@ export default async function handler(req, res) {
           const body = await getBody(req);
           if (typeof body === 'object' && body !== null) {
             for (const [key, val] of Object.entries(body)) {
-              const valStr = typeof val === 'object' ? JSON.stringify(val) : String(val);
+              if (val === undefined) continue;
+              const valStr =
+                val === null
+                  ? 'null'
+                  : typeof val === 'object'
+                  ? JSON.stringify(val)
+                  : String(val);
               await sql.query(
                 `INSERT INTO site_settings (key, value, category, label, updated_at)
                  VALUES ($1, $2, 'store', $1, NOW())
@@ -1312,6 +1318,42 @@ export default async function handler(req, res) {
       if (req.method === 'POST') {
         const userId = getRequestUserId(req);
         const body = await getBody(req);
+        const cfgRows = await safeQuery(
+          `SELECT key, value FROM site_settings
+           WHERE key IN (
+             'checkoutEnabled', 'checkoutDisabledMessage', 'enabledPaymentMethods',
+             'insideDhakaFee', 'outsideDhakaFee', 'freeShippingThreshold',
+             'shipping_fee_dhaka', 'shipping_fee_outside', 'free_shipping_threshold'
+           )`
+        );
+        const cfg = {};
+        for (const row of cfgRows) {
+          try {
+            cfg[row.key] = JSON.parse(row.value);
+          } catch {
+            cfg[row.key] = row.value;
+          }
+        }
+        if (cfg.checkoutEnabled === false || String(cfg.checkoutEnabled).toLowerCase() === 'false') {
+          return sendJson(res, 403, {
+            status: 'fail',
+            message:
+              cfg.checkoutDisabledMessage ||
+              'Direct online payment checkout is currently paused. Please order via Facebook Messenger.',
+          });
+        }
+        const paymentMethod = body.payment_method || 'cod';
+        if (
+          cfg.enabledPaymentMethods &&
+          typeof cfg.enabledPaymentMethods === 'object' &&
+          cfg.enabledPaymentMethods[paymentMethod] === false
+        ) {
+          return sendJson(res, 400, {
+            status: 'fail',
+            message: 'The selected payment method is currently disabled.',
+          });
+        }
+
         const orderNumber = 'VEC-' + Math.floor(100000 + Math.random() * 900000);
         const itemsInput = Array.isArray(body.items) ? body.items : [];
         const computedSubtotal = itemsInput.reduce(
@@ -1321,14 +1363,16 @@ export default async function handler(req, res) {
         const subtotal = parseFloat(body.subtotal || body.total_amount || computedSubtotal || 0);
         const shippingCity = body.shipping_city || body.city || 'Dhaka';
         const isDhaka = shippingCity.toLowerCase().includes('dhaka');
-        const defaultFee = subtotal >= 5000 ? 0 : (isDhaka ? 60 : 120);
+        const freeThresh = Number(cfg.freeShippingThreshold ?? cfg.free_shipping_threshold ?? 5000);
+        const inDhakaFee = Number(cfg.insideDhakaFee ?? cfg.shipping_fee_dhaka ?? 60);
+        const outDhakaFee = Number(cfg.outsideDhakaFee ?? cfg.shipping_fee_outside ?? 120);
+        const defaultFee = subtotal >= freeThresh ? 0 : (isDhaka ? inDhakaFee : outDhakaFee);
         const shippingFee = body.shipping_fee !== undefined ? parseFloat(body.shipping_fee) : defaultFee;
         const discount = parseFloat(body.discount || 0);
         const total = parseFloat(body.total || body.total_amount || Math.max(0, subtotal + shippingFee - discount));
         const shippingName = body.shipping_name || body.customer_name || 'Guest Customer';
         const shippingPhone = body.shipping_phone || body.phone || 'N/A';
         const shippingAddress = body.shipping_address || body.address || 'Standard Delivery';
-        const paymentMethod = body.payment_method || 'cod';
 
         const orderRows = await sql.query(
           `INSERT INTO orders (
